@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point de départ</title>
+<style>
+  :root {
+    --void: #070b18;
+    --deep: #0c1428;
+    --mid: #16233f;
+    --pale-dot: #6fa8dc;      /* le point bleu pâle */
+    --pale-glow: #a9cce8;
+    --amber: #e8b04b;          /* accent chaud = trace humaine */
+    --ink: #e6ecf5;
+    --ink-dim: #8fa0bd;
+    --ink-faint: #56658a;
+    --line: rgba(111,168,220,0.18);
+    --display: 'Georgia', 'Times New Roman', serif;
+    --body: 'Georgia', serif;
+    --mono: 'Courier New', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Starfield ---------- */
+  #stars {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+
+  /* ---------- Language toggle ---------- */
+  .lang-toggle {
+    position: fixed; top: 22px; right: 24px; z-index: 50;
+    display: flex; gap: 2px; font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.15em;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: rgba(7,11,24,0.6); backdrop-filter: blur(8px);
+  }
+  .lang-toggle button {
+    background: none; border: none; color: var(--ink-faint);
+    padding: 7px 12px; cursor: pointer; font-family: var(--mono);
+    font-size: 12px; letter-spacing: 0.15em; transition: color .3s, background .3s;
+  }
+  .lang-toggle button.active { color: var(--void); background: var(--pale-dot); }
+  .lang-toggle button:hover:not(.active) { color: var(--pale-glow); }
+
+  /* ---------- Progress rail ---------- */
+  .rail {
+    position: fixed; left: 26px; top: 50%; transform: translateY(-50%);
+    z-index: 40; display: flex; flex-direction: column; gap: 14px;
+  }
+  .rail a {
+    width: 9px; height: 9px; border-radius: 50%;
+    border: 1px solid var(--ink-faint); background: transparent;
+    transition: all .4s; position: relative;
+  }
+  .rail a.on { background: var(--pale-dot); border-color: var(--pale-dot);
+    box-shadow: 0 0 10px var(--pale-dot); }
+  .rail a:hover::after {
+    content: attr(data-label); position: absolute; left: 20px; top: -4px;
+    white-space: nowrap; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.12em; color: var(--ink-dim); text-transform: uppercase;
+  }
+  @media (max-width: 760px) { .rail { display: none; } }
+
+  /* ---------- Sections ---------- */
+  section {
+    position: relative; z-index: 1;
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 100px 8vw; text-align: center;
+  }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.34em;
+    text-transform: uppercase; color: var(--ink-faint);
+    margin-bottom: 28px;
+  }
+  .eyebrow .num { color: var(--pale-dot); }
+
+  h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 5.4rem); line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 26px;
+  }
+  h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(1.9rem, 4.5vw, 3.4rem); line-height: 1.12;
+    letter-spacing: -0.015em; margin-bottom: 24px; max-width: 16ch;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 1.9vw, 1.4rem); color: var(--ink-dim);
+    max-width: 42ch; margin: 0 auto; font-style: italic;
+  }
+  p.body { max-width: 54ch; margin: 0 auto 18px; color: var(--ink); }
+  .dim { color: var(--ink-dim); }
+
+  /* Hero */
+  .hero-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--pale-dot); margin: 0 auto 40px;
+    box-shadow: 0 0 22px 4px rgba(111,168,220,0.55);
+    animation: breathe 6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100% { transform: scale(1); opacity: .9; }
+    50% { transform: scale(1.35); opacity: 1; }
+  }
+  .hero-sub {
+    margin-top: 34px; font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.2em; color: var(--ink-faint); text-transform: uppercase;
+  }
+  .scroll-cue {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em;
+    color: var(--ink-faint); text-transform: uppercase;
+    animation: nudge 2.4s ease-in-out infinite;
+  }
+  @keyframes nudge { 0%,100%{transform:translateX(-50%) translateY(0);opacity:.5} 50%{transform:translateX(-50%) translateY(6px);opacity:1} }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s, transform 1s; }
+  .reveal.seen { opacity: 1; transform: none; }
+
+  /* ---------- Interactive: Deep-time timeline ---------- */
+  .timeline-wrap { width: 100%; max-width: 900px; margin: 40px auto 0; }
+  .tl-track {
+    position: relative; height: 3px; background: var(--line);
+    margin: 60px 0 50px; border-radius: 2px;
+  }
+  .tl-fill { position:absolute; left:0; top:0; height:100%; width:0;
+    background: linear-gradient(90deg, var(--pale-dot), var(--amber));
+    border-radius:2px; transition: width .6s; }
+  .tl-nodes { display: flex; justify-content: space-between; position: relative; }
+  .tl-node {
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    flex: 1; position: relative;
+  }
+  .tl-dot {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--deep); border: 2px solid var(--ink-faint);
+    transition: all .35s; margin-bottom: 12px; position: relative; z-index: 2;
+  }
+  .tl-node.active .tl-dot { border-color: var(--pale-dot); background: var(--pale-dot);
+    box-shadow: 0 0 14px var(--pale-dot); transform: scale(1.25); }
+  .tl-node:hover .tl-dot { border-color: var(--pale-glow); }
+  .tl-when { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em;
+    color: var(--ink-faint); text-transform: uppercase; }
+  .tl-node.active .tl-when { color: var(--pale-glow); }
+  .tl-panel {
+    min-height: 150px; margin-top: 20px;
+    border: 1px solid var(--line); border-radius: 4px;
+    background: rgba(12,20,40,0.5); padding: 32px 34px; text-align: left;
+  }
+  .tl-panel h3 { font-family: var(--display); font-weight: 400;
+    font-size: 1.6rem; margin-bottom: 6px; color: var(--ink); }
+  .tl-panel .tl-year { font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.16em; color: var(--amber); text-transform: uppercase;
+    margin-bottom: 16px; display: block; }
+  .tl-panel p { color: var(--ink-dim); max-width: 60ch; }
+
+  /* ---------- Interactive: the knowing/acting gap ledger ---------- */
+  .ledger { width: 100%; max-width: 780px; margin: 46px auto 0; }
+  .ledger-row {
+    display: grid; grid-template-columns: 90px 1fr; gap: 22px;
+    align-items: baseline; padding: 20px 0;
+    border-top: 1px solid var(--line); text-align: left;
+    opacity: 0; transform: translateX(-16px);
+    transition: opacity .7s, transform .7s;
+  }
+  .ledger-row.seen { opacity: 1; transform: none; }
+  .ledger-row:last-child { border-bottom: 1px solid var(--line); }
+  .ledger-year { font-family: var(--mono); font-size: 15px; color: var(--amber);
+    letter-spacing: 0.04em; }
+  .ledger-what { color: var(--ink); }
+  .ledger-what span { color: var(--ink-faint); font-style: italic; display:block;
+    font-size: 0.92rem; margin-top: 3px; }
+  a.ledger-row { text-decoration: none; color: inherit; cursor: pointer; }
+  a.ledger-row.has-link:hover { background: rgba(111,168,220,0.06); }
+  a.ledger-row.has-link:hover .ledger-year { color: var(--pale-glow); }
+  .ledger-watch { display: inline-flex; align-items: center; gap: 4px;
+    margin-left: 10px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--pale-dot);
+    border: 1px solid var(--line); border-radius: 2px; padding: 2px 8px;
+    transition: all .3s; white-space: nowrap; }
+  a.ledger-row.has-link:hover .ledger-watch {
+    background: var(--pale-dot); color: var(--void); border-color: var(--pale-dot); }
+  .ledger-caption { text-align: left; margin-top: 30px; font-size: 0.95rem;
+    color: var(--ink-dim); max-width: 60ch; }
+
+  /* ---------- Interactive: signal vs noise ---------- */
+  .toggle-row { display: flex; gap: 10px; justify-content: center; margin: 34px 0 30px; flex-wrap: wrap; }
+  .toggle-row button {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 9px 18px; cursor: pointer;
+    background: transparent; color: var(--ink-dim);
+    border: 1px solid var(--line); border-radius: 2px; transition: all .3s;
+  }
+  .toggle-row button.active { background: var(--pale-dot); color: var(--void); border-color: var(--pale-dot); }
+  .chart-box { max-width: 820px; width: 100%; margin: 0 auto; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
+  .chart-note { font-size: 0.92rem; color: var(--ink-dim); max-width: 56ch;
+    margin: 22px auto 0; min-height: 3em; }
+
+  /* ---------- Closing ---------- */
+  .fork { display: flex; gap: 30px; justify-content: center; margin-top: 40px; flex-wrap: wrap; }
+  .fork-card { border: 1px solid var(--line); border-radius: 4px; padding: 28px 26px;
+    max-width: 260px; text-align: left; background: rgba(12,20,40,0.4); }
+  .fork-card .temp { font-family: var(--mono); font-size: 1.5rem; color: var(--pale-glow); margin-bottom: 10px; }
+  .fork-card.warm .temp { color: var(--amber); }
+  .fork-card p { font-size: 0.95rem; color: var(--ink-dim); }
+
+  .credit { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+    color: var(--ink-faint); text-transform: uppercase; margin-top: 60px; }
+  .credit em { color: var(--ink-dim); font-style: normal; }
+
+  .cite { font-family: var(--mono); font-size: 10px; color: var(--ink-faint);
+    letter-spacing: 0.05em; vertical-align: super; }
+
+  /* section tints for depth */
+  #s-holocene { background: linear-gradient(180deg, transparent, rgba(22,35,63,0.35)); }
+  #s-accel { background: linear-gradient(180deg, rgba(22,35,63,0.35), rgba(232,176,75,0.05)); }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<div class="lang-toggle">
+  <button data-lang="fr" class="active">FR</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="rail" aria-hidden="true">
+  <a href="#s-hero" class="on" data-label="Point de départ"></a>
+  <a href="#s-origin" data-label="Origine"></a>
+  <a href="#s-holocene" data-label="Holocène"></a>
+  <a href="#s-accel" data-label="Accélération"></a>
+  <a href="#s-ledger" data-label="Ce qu'on savait"></a>
+  <a href="#s-signal" data-label="Signal & bruit"></a>
+  <a href="#s-fork" data-label="Le choix"></a>
+</nav>
+
+<!-- HERO -->
+<section id="s-hero">
+  <div class="hero-dot"></div>
+  <div class="eyebrow"><span class="num">◦</span>&nbsp;&nbsp;<span data-t="hero_eyebrow">Un point dans le noir</span></div>
+  <h1 data-t="hero_title">Point de départ</h1>
+  <p class="lede" data-t="hero_lede">Tout ce que nous connaissons, tout ce que nous avons été, sur un grain de lumière suspendu dans l'obscurité.</p>
+  <div class="hero-sub" data-t="hero_sub">La Terre · son histoire · notre empreinte</div>
+  <div class="scroll-cue" data-t="scroll">défiler</div>
+</section>
+
+<!-- ORIGIN -->
+<section id="s-origin">
+  <div class="eyebrow reveal"><span class="num">01</span>&nbsp;&nbsp;<span data-t="o_eyebrow">Origine</span></div>
+  <h2 class="reveal" data-t="o_title">Une planète forgée dans le temps profond</h2>
+  <p class="body reveal" data-t="o_p1">Il y a 4,5 milliards d'années, la poussière d'étoiles mortes s'est assemblée en un monde. Le carbone de nos os, le fer de notre sang, l'oxygène que nous respirons : tout a été cuit au cœur d'étoiles qui ont vécu et sont mortes avant que le Soleil n'existe.</p>
+  <p class="body reveal dim" data-t="o_p2">Nous ne sommes pas des visiteurs sur cette planète. Nous en sommes issus — une manière qu'a trouvée la matière de se contempler elle-même.</p>
+</section>
+
+<!-- HOLOCENE + timeline -->
+<section id="s-holocene">
+  <div class="eyebrow reveal"><span class="num">02</span>&nbsp;&nbsp;<span data-t="h_eyebrow">La fenêtre stable</span></div>
+  <h2 class="reveal" data-t="h_title">Onze mille ans de calme</h2>
+  <p class="body reveal" data-t="h_p1">Presque toute l'histoire humaine tient dans une brève accalmie climatique : l'Holocène. Un climat exceptionnellement stable qui a rendu possibles l'agriculture, les villes, l'écriture, la science. Tout ce que nous appelons civilisation a poussé dans cette fenêtre.</p>
+  <div class="timeline-wrap reveal">
+    <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+    <div class="tl-nodes" id="tlNodes"></div>
+    <div class="tl-panel" id="tlPanel"></div>
+  </div>
+</section>
+
+<!-- GREAT ACCELERATION -->
+<section id="s-accel">
+  <div class="eyebrow reveal"><span class="num">03</span>&nbsp;&nbsp;<span data-t="a_eyebrow">L'accélération</span></div>
+  <h2 class="reveal" data-t="a_title">Le moment où nous sommes devenus une force</h2>
+  <p class="body reveal" data-t="a_p1">Vers 1950, presque toutes les courbes de l'activité humaine se sont redressées d'un coup — population, énergie, transports, engrais, dioxyde de carbone. Les scientifiques appellent cela la Grande Accélération. C'est l'instant où une espèce est devenue une force géologique, capable de modifier l'atmosphère entière.</p>
+  <p class="body reveal dim" data-t="a_p2">La planète n'a pas rétréci. C'est notre empreinte qui a grandi jusqu'à toucher les parois du système.</p>
+</section>
+
+<!-- THE LEDGER: what we knew -->
+<section id="s-ledger">
+  <div class="eyebrow reveal"><span class="num">04</span>&nbsp;&nbsp;<span data-t="l_eyebrow">Ce que nous savions</span></div>
+  <h2 class="reveal" data-t="l_title">Le savoir est arrivé bien avant l'action</h2>
+  <p class="body reveal" data-t="l_p1">L'histoire habituelle dit que nous avons découvert le problème trop tard. Les faits disent autre chose. L'avertissement était là, clair, depuis plus d'un siècle.</p>
+  <div class="ledger" id="ledger"></div>
+  <p class="ledger-caption reveal" data-t="l_caption">Le blocage n'a jamais été un manque de savoir. Il a été l'écart entre savoir et agir — un écart politique et économique, pas scientifique. C'est la leçon la plus dure : le même savoir clair, aujourd'hui, ne suffit pas à lui seul.</p>
+</section>
+
+<!-- SIGNAL VS NOISE -->
+<section id="s-signal">
+  <div class="eyebrow reveal"><span class="num">05</span>&nbsp;&nbsp;<span data-t="sn_eyebrow">Lire les données honnêtement</span></div>
+  <h2 class="reveal" data-t="sn_title">Signal contre bruit</h2>
+  <p class="body reveal" data-t="sn_p1">Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, ne fait que monter. Distinguer les deux, c'est refuser autant le déni que la panique.</p>
+  <div class="toggle-row reveal" id="snToggle">
+    <button data-view="both" class="active" data-t="sn_both">Les deux</button>
+    <button data-view="noise" data-t="sn_noise">Le bruit (air annuel)</button>
+    <button data-view="signal" data-t="sn_signal">Le signal (océan)</button>
+  </div>
+  <div class="chart-box reveal">
+    <svg id="snChart" viewBox="0 0 800 400" role="img" aria-label="Signal vs noise chart"></svg>
+    <p class="chart-note" id="snNote"></p>
+  </div>
+</section>
+
+<!-- FORK -->
+<section id="s-fork">
+  <div class="eyebrow reveal"><span class="num">06</span>&nbsp;&nbsp;<span data-t="f_eyebrow">Le point de départ</span></div>
+  <h2 class="reveal" data-t="f_title">Le futur n'est pas encore écrit</h2>
+  <p class="body reveal" data-t="f_p1">Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.</p>
+  <div class="fork reveal">
+    <div class="fork-card">
+      <div class="temp">+1,5 °C</div>
+      <p data-t="f_low">Difficile, mais gérable. Des étés plus durs, une adaptation coûteuse mais possible.</p>
+    </div>
+    <div class="fork-card warm">
+      <div class="temp">+3 °C</div>
+      <p data-t="f_high">Vraiment dangereux. Des systèmes qui basculent, des changements qui se verrouillent.</p>
+    </div>
+  </div>
+  <p class="body reveal dim" style="margin-top:40px" data-t="f_p2">Entre ces deux mondes, il y a des choix. Regarder les choses telles qu'elles sont, sans détourner le regard et sans en rajouter : c'est là que commence tout le reste.</p>
+  <div class="credit reveal"><em data-t="f_credit">Point de départ</em> — <span data-t="f_credit2">une maquette, dans l'esprit du point bleu pâle</span></div>
+</section>
+
+<script>
+/* ============ DATA ============ */
+const TL = [
+  { when:{fr:"−9000",en:"−9000"}, title:{fr:"L'agriculture",en:"Agriculture"}, year:{fr:"env. 9000 av. n.è.",en:"c. 9000 BCE"},
+    text:{fr:"Dans le climat stable de l'Holocène, l'humanité passe de la cueillette à la culture. Des greniers, des surplus, les premiers villages.",
+          en:"In the stable Holocene climate, humanity shifts from foraging to farming. Granaries, surpluses, the first villages."} },
+  { when:{fr:"−240",en:"−240"}, title:{fr:"Ératosthène mesure la Terre",en:"Eratosthenes measures Earth"}, year:{fr:"env. 240 av. n.è.",en:"c. 240 BCE"},
+    text:{fr:"Deux bâtons, deux villes, l'angle d'une ombre. Avec presque rien — mais les bonnes données et un raisonnement rigoureux — il calcule la circonférence du globe à quelques pour cent près.",
+          en:"Two sticks, two cities, the angle of a shadow. With almost nothing — but the right data and rigorous reasoning — he computes Earth's circumference to within a few percent."} },
+  { when:{fr:"1610",en:"1610"}, title:{fr:"Galilée lève les yeux",en:"Galileo looks up"}, year:{fr:"1610",en:"1610"},
+    text:{fr:"La lunette révèle les lunes de Jupiter. La Terre quitte le centre de tout. Notre place dans le cosmos change de sens.",
+          en:"The telescope reveals Jupiter's moons. Earth leaves the center of everything. Our place in the cosmos is redefined."} },
+  { when:{fr:"1950",en:"1950"}, title:{fr:"La Grande Accélération",en:"The Great Acceleration"}, year:{fr:"env. 1950",en:"c. 1950"},
+    text:{fr:"Population, énergie, carbone : toutes les courbes se redressent ensemble. L'empreinte humaine devient planétaire. On entre dans l'Anthropocène.",
+          en:"Population, energy, carbon: every curve bends upward together. The human footprint goes planetary. The Anthropocene begins."} },
+  { when:{fr:"1990",en:"1990"}, title:{fr:"Le consensus scientifique",en:"Scientific consensus"}, year:{fr:"1990",en:"1990"},
+    text:{fr:"Le premier rapport du GIEC consolide des décennies de recherche : le réchauffement d'origine humaine est réel, mesurable, et à venir. Le savoir est désormais officiel.",
+          en:"The first IPCC report consolidates decades of research: human-caused warming is real, measurable, coming. The knowledge is now official."} },
+];
+
+const LEDGER = [
+  { y:"1856", fr:{a:"Eunice Foote",b:"montre en laboratoire que l'air chargé de CO₂ piège davantage la chaleur du Soleil."},
+             en:{a:"Eunice Foote",b:"shows in the lab that CO₂-rich air traps more of the Sun's heat."} },
+  { y:"1896", fr:{a:"Svante Arrhenius",b:"calcule que brûler du charbon réchaufferait le climat — avec un ordre de grandeur proche des estimations modernes."},
+             en:{a:"Svante Arrhenius",b:"calculates that burning coal would warm the climate — with a magnitude close to modern estimates."} },
+  { y:"1912", fr:{a:"La presse grand public",b:"explique déjà que la combustion du charbon ajoute du CO₂ à l'air et pourrait, à terme, réchauffer la planète."},
+             en:{a:"The popular press",b:"already explains that burning coal adds CO₂ to the air and could, in time, warm the planet."} },
+  { y:"1985", link:"https://youtu.be/Wp-WiNXH6hI",
+             fr:{a:"Carl Sagan",b:"témoigne devant le Congrès américain, expliquant l'effet de serre avec une clarté limpide, sans dramatisation."},
+             en:{a:"Carl Sagan",b:"testifies before the U.S. Congress, explaining the greenhouse effect with lucid clarity, without dramatization."} },
+  { y:"1988", fr:{a:"James Hansen",b:"déclare devant le Sénat que le réchauffement est déjà là. Le sujet entre pleinement dans le débat public."},
+             en:{a:"James Hansen",b:"tells the Senate that warming is already here. The subject fully enters public debate."} },
+];
+
+/* stylized illustrative series — clearly schematic, not presented as precise data */
+const YEARS = [2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+const AIR   = [0.45,0.55,0.51,0.60,0.62,0.48,0.53,0.72,0.78,0.68,0.70]; // wiggly
+const OCEAN = [0.30,0.36,0.41,0.47,0.52,0.57,0.63,0.70,0.78,0.86,0.93]; // monotonic
+
+const I18N = {
+  hero_eyebrow:{fr:"Un point dans le noir",en:"A point in the dark"},
+  hero_title:{fr:"Point de départ",en:"Starting Point"},
+  hero_lede:{fr:"Tout ce que nous connaissons, tout ce que nous avons été, sur un grain de lumière suspendu dans l'obscurité.",
+             en:"Everything we know, everything we have ever been, on a mote of light suspended in the dark."},
+  hero_sub:{fr:"La Terre · son histoire · notre empreinte",en:"The Earth · its history · our footprint"},
+  scroll:{fr:"défiler",en:"scroll"},
+  o_eyebrow:{fr:"Origine",en:"Origin"},
+  o_title:{fr:"Une planète forgée dans le temps profond",en:"A planet forged in deep time"},
+  o_p1:{fr:"Il y a 4,5 milliards d'années, la poussière d'étoiles mortes s'est assemblée en un monde. Le carbone de nos os, le fer de notre sang, l'oxygène que nous respirons : tout a été cuit au cœur d'étoiles qui ont vécu et sont mortes avant que le Soleil n'existe.",
+        en:"4.5 billion years ago, the dust of dead stars gathered into a world. The carbon in our bones, the iron in our blood, the oxygen we breathe: all of it was cooked in stars that lived and died before the Sun existed."},
+  o_p2:{fr:"Nous ne sommes pas des visiteurs sur cette planète. Nous en sommes issus — une manière qu'a trouvée la matière de se contempler elle-même.",
+        en:"We are not visitors on this planet. We are of it — a way that matter has found to contemplate itself."},
+  h_eyebrow:{fr:"La fenêtre stable",en:"The stable window"},
+  h_title:{fr:"Onze mille ans de calme",en:"Eleven thousand calm years"},
+  h_p1:{fr:"Presque toute l'histoire humaine tient dans une brève accalmie climatique : l'Holocène. Un climat exceptionnellement stable qui a rendu possibles l'agriculture, les villes, l'écriture, la science. Tout ce que nous appelons civilisation a poussé dans cette fenêtre.",
+        en:"Almost all of human history fits inside a brief climatic lull: the Holocene. An exceptionally stable climate that made agriculture, cities, writing and science possible. Everything we call civilization grew inside this window."},
+  a_eyebrow:{fr:"L'accélération",en:"The acceleration"},
+  a_title:{fr:"Le moment où nous sommes devenus une force",en:"The moment we became a force"},
+  a_p1:{fr:"Vers 1950, presque toutes les courbes de l'activité humaine se sont redressées d'un coup — population, énergie, transports, engrais, dioxyde de carbone. Les scientifiques appellent cela la Grande Accélération. C'est l'instant où une espèce est devenue une force géologique, capable de modifier l'atmosphère entière.",
+        en:"Around 1950, nearly every curve of human activity bent sharply upward at once — population, energy, transport, fertilizer, carbon dioxide. Scientists call it the Great Acceleration. It is the moment a species became a geological force, able to alter the entire atmosphere."},
+  a_p2:{fr:"La planète n'a pas rétréci. C'est notre empreinte qui a grandi jusqu'à toucher les parois du système.",
+        en:"The planet did not shrink. It is our footprint that grew until it touched the walls of the system."},
+  l_eyebrow:{fr:"Ce que nous savions",en:"What we knew"},
+  l_title:{fr:"Le savoir est arrivé bien avant l'action",en:"Knowledge came long before action"},
+  l_p1:{fr:"L'histoire habituelle dit que nous avons découvert le problème trop tard. Les faits disent autre chose. L'avertissement était là, clair, depuis plus d'un siècle.",
+        en:"The usual story says we discovered the problem too late. The facts say otherwise. The warning was there, clear, for more than a century."},
+  l_caption:{fr:"Le blocage n'a jamais été un manque de savoir. Il a été l'écart entre savoir et agir — un écart politique et économique, pas scientifique. C'est la leçon la plus dure : le même savoir clair, aujourd'hui, ne suffit pas à lui seul.",
+        en:"The blockage was never a lack of knowledge. It was the gap between knowing and acting — a political and economic gap, not a scientific one. That is the hardest lesson: the same clear knowledge, today, is not enough on its own."},
+  sn_eyebrow:{fr:"Lire les données honnêtement",en:"Reading the data honestly"},
+  sn_title:{fr:"Signal contre bruit",en:"Signal versus noise"},
+  sn_p1:{fr:"Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, ne fait que monter. Distinguer les deux, c'est refuser autant le déni que la panique.",
+        en:"A year cooler than the last disproves nothing. Air temperature wobbles year to year with El Niño; the heat accumulating in the ocean only climbs. Telling them apart means refusing both denial and panic."},
+  sn_both:{fr:"Les deux",en:"Both"},
+  sn_noise:{fr:"Le bruit (air annuel)",en:"The noise (yearly air)"},
+  sn_signal:{fr:"Le signal (océan)",en:"The signal (ocean)"},
+  f_eyebrow:{fr:"Le point de départ",en:"The starting point"},
+  f_title:{fr:"Le futur n'est pas encore écrit",en:"The future is not yet written"},
+  f_p1:{fr:"Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.",
+        en:"The already-warmed world is locked in — the carbon emitted guarantees that. But the gap between possible futures stays wide, and it is being decided now, within the lifetime of those who inherit this world."},
+  f_low:{fr:"Difficile, mais gérable. Des étés plus durs, une adaptation coûteuse mais possible.",
+        en:"Hard, but manageable. Harsher summers, costly but possible adaptation."},
+  f_high:{fr:"Vraiment dangereux. Des systèmes qui basculent, des changements qui se verrouillent.",
+        en:"Genuinely dangerous. Systems tipping, changes locking in."},
+  f_p2:{fr:"Entre ces deux mondes, il y a des choix. Regarder les choses telles qu'elles sont, sans détourner le regard et sans en rajouter : c'est là que commence tout le reste.",
+        en:"Between these two worlds lie choices. To see things as they are, without looking away and without overstating: that is where everything else begins."},
+  f_credit:{fr:"Point de départ",en:"Starting Point"},
+  f_credit2:{fr:"une maquette, dans l'esprit du point bleu pâle",en:"a mockup, in the spirit of the pale blue dot"},
+  sn_note_both:{fr:"Ensemble, le contraste saute aux yeux : l'air zigzague, l'océan grimpe sans dévier.",
+        en:"Together, the contrast is obvious: the air zigzags, the ocean climbs without deviating."},
+  sn_note_noise:{fr:"Seul, le bruit annuel de l'air se prête à toutes les lectures — « il a fait plus frais, donc… ». C'est là que naissent les malentendus.",
+        en:"On its own, the yearly air noise invites every reading — “it got cooler, so…”. That is where misunderstandings are born."},
+  sn_note_signal:{fr:"Le contenu thermique de l'océan est la vraie mesure de fond. Il ne dépend pas d'El Niño : il monte tant que nous émettons.",
+        en:"Ocean heat content is the true underlying measure. It does not depend on El Niño: it rises as long as we emit."},
+};
+
+let LANG = 'fr';
+
+/* ============ RENDER ============ */
+function t(key){ return (I18N[key] && I18N[key][LANG]) || ''; }
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k = el.getAttribute('data-t');
+    if(I18N[k]) el.textContent = I18N[k][LANG];
+  });
+  buildTimeline(); buildLedger(); drawChart(currentView); updateNote();
+}
+
+/* Timeline */
+let tlActive = 0;
+function buildTimeline(){
+  const nodes = document.getElementById('tlNodes');
+  nodes.innerHTML = '';
+  TL.forEach((d,i)=>{
+    const b = document.createElement('button');
+    b.className = 'tl-node' + (i===tlActive?' active':'');
+    b.innerHTML = `<span class="tl-dot"></span><span class="tl-when">${d.when[LANG]}</span>`;
+    b.onclick = ()=>{ tlActive=i; buildTimeline(); };
+    nodes.appendChild(b);
+  });
+  document.getElementById('tlFill').style.width = (tlActive/(TL.length-1)*100)+'%';
+  const d = TL[tlActive];
+  document.getElementById('tlPanel').innerHTML =
+    `<span class="tl-year">${d.year[LANG]}</span><h3>${d.title[LANG]}</h3><p>${d.text[LANG]}</p>`;
+}
+
+/* Ledger */
+function buildLedger(){
+  const box = document.getElementById('ledger');
+  box.innerHTML = '';
+  LEDGER.forEach(d=>{
+    const row = document.createElement(d.link ? 'a' : 'div');
+    row.className = 'ledger-row' + (d.link ? ' has-link' : '');
+    if(d.link){ row.href = d.link; row.target = '_blank'; row.rel = 'noopener'; }
+    const o = d[LANG];
+    const watchLabel = LANG==='fr' ? 'voir le témoignage' : 'watch the testimony';
+    const linkMark = d.link ? `<span class="ledger-watch">▸ ${watchLabel}</span>` : '';
+    row.innerHTML = `<div class="ledger-year">${d.y}</div>
+      <div class="ledger-what"><strong>${o.a}</strong> ${o.b}${linkMark}</div>`;
+    box.appendChild(row);
+  });
+  observeLedger();
+}
+
+/* Chart */
+let currentView = 'both';
+function drawChart(view){
+  currentView = view;
+  const svg = document.getElementById('snChart');
+  const W=800,H=400,padL=54,padR=20,padT=24,padB=46;
+  const x = i => padL + i*(W-padL-padR)/(YEARS.length-1);
+  const y = v => padT + (1-v)*(H-padT-padB);
+  let out = '';
+  // axes
+  out += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="rgba(111,168,220,0.25)" stroke-width="1"/>`;
+  out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="rgba(111,168,220,0.25)" stroke-width="1"/>`;
+  YEARS.forEach((yr,i)=>{ if(i%2===0) out += `<text x="${x(i)}" y="${H-padB+22}" fill="#56658a" font-size="12" font-family="Courier New, monospace" text-anchor="middle">${yr}</text>`; });
+  const line = (arr,color,w,dash)=>{
+    let dpath = arr.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    let s = `<path d="${dpath}" fill="none" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    arr.forEach((v,i)=> s += `<circle cx="${x(i)}" cy="${y(v)}" r="${w>2?3.5:2.5}" fill="${color}"/>`);
+    return s;
+  };
+  if(view==='both'||view==='noise') out += line(AIR, '#8fa0bd', 2, '5,5');
+  if(view==='both'||view==='signal') out += line(OCEAN, '#e8b04b', 3.2, null);
+  // legend
+  if(view==='both'||view==='noise') out += `<circle cx="${padL+6}" cy="${padT+2}" r="4" fill="#8fa0bd"/><text x="${padL+16}" y="${padT+6}" fill="#8fa0bd" font-size="12" font-family="Courier New, monospace">${LANG==='fr'?'air (annuel)':'air (yearly)'}</text>`;
+  if(view==='both'||view==='signal') out += `<circle cx="${padL+150}" cy="${padT+2}" r="4" fill="#e8b04b"/><text x="${padL+160}" y="${padT+6}" fill="#e8b04b" font-size="12" font-family="Courier New, monospace">${LANG==='fr'?'océan (cumulé)':'ocean (accumulated)'}</text>`;
+  out += `<text x="${padL-8}" y="${padT+4}" fill="#56658a" font-size="10" font-family="Courier New, monospace" text-anchor="end">+</text>`;
+  svg.innerHTML = out;
+}
+function updateNote(){
+  document.getElementById('snNote').textContent = t('sn_note_'+currentView);
+}
+
+/* ============ INTERACTIONS ============ */
+document.querySelectorAll('.lang-toggle button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.lang-toggle button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); LANG=b.dataset.lang; applyLang();
+  };
+});
+document.getElementById('snToggle').addEventListener('click', e=>{
+  if(e.target.tagName!=='BUTTON') return;
+  document.querySelectorAll('#snToggle button').forEach(x=>x.classList.remove('active'));
+  e.target.classList.add('active');
+  drawChart(e.target.dataset.view); updateNote();
+});
+
+/* Reveal on scroll */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('seen'); io.unobserve(en.target); } });
+},{threshold:0.18});
+function observeReveals(){ document.querySelectorAll('.reveal:not(.seen)').forEach(el=>io.observe(el)); }
+let ledgerIO;
+function observeLedger(){
+  if(ledgerIO) ledgerIO.disconnect();
+  ledgerIO = new IntersectionObserver((entries)=>{
+    entries.forEach((en,i)=>{ if(en.isIntersecting){ setTimeout(()=>en.target.classList.add('seen'), i*120); ledgerIO.unobserve(en.target);} });
+  },{threshold:0.3});
+  document.querySelectorAll('.ledger-row').forEach(el=>ledgerIO.observe(el));
+}
+
+/* Rail active state */
+const railLinks = [...document.querySelectorAll('.rail a')];
+const sections = railLinks.map(a=>document.querySelector(a.getAttribute('href')));
+const railIO = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const idx = sections.indexOf(en.target);
+      railLinks.forEach((l,i)=>l.classList.toggle('on', i===idx));
+    }
+  });
+},{threshold:0.5});
+sections.forEach(s=>s&&railIO.observe(s));
+
+/* Starfield */
+const cv = document.getElementById('stars'), cx = cv.getContext('2d');
+let stars=[];
+function initStars(){
+  cv.width=innerWidth; cv.height=innerHeight;
+  const n = Math.min(220, Math.floor(innerWidth*innerHeight/9000));
+  stars = Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+0.2,tw:Math.random()*Math.PI*2,sp:Math.random()*0.02+0.005}));
+}
+let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawStars(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  stars.forEach(s=>{
+    s.tw += s.sp; const a = 0.35 + Math.sin(s.tw)*0.35;
+    cx.beginPath(); cx.arc(s.x,s.y,s.r,0,7); cx.fillStyle=`rgba(200,220,255,${a})`; cx.fill();
+  });
+  if(!reduced) requestAnimationFrame(drawStars);
+}
+addEventListener('resize', initStars);
+initStars(); drawStars();
+
+/* init */
+applyLang();
+observeReveals();
+</script>
+</body>
+</html>
