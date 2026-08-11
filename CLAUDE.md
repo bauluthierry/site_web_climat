@@ -2,6 +2,12 @@
 
 Ce fichier oriente Claude Code (claude.ai/code) pour travailler sur ce dépôt.
 
+> **Avant toute modification de fond (texte, structure, thèse éditoriale) :**
+> lire `docs/GENESE.md`. C'est la note de fondation du projet — elle retrace la
+> discussion qui a mené à sa création, fixe le cadre éditorial non négociable et
+> le "pourquoi" derrière chaque choix repris ci-dessous. Ce présent fichier en
+> est un résumé opérationnel ; `docs/GENESE.md` en est la source.
+
 ## Le projet
 
 Un site de vulgarisation scientifique dans l'esprit du *pale blue dot* de Carl Sagan :
