@@ -174,6 +174,11 @@
     letter-spacing: 0.16em; color: var(--amber); text-transform: uppercase;
     margin-bottom: 16px; display: block; }
   .tl-panel p { color: var(--ink-dim); max-width: 60ch; }
+  .tl-watch { display: inline-flex; align-items: center; gap: 4px; margin-top: 16px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pale-dot); border: 1px solid var(--line); border-radius: 2px; padding: 4px 10px;
+    text-decoration: none; transition: all .3s; }
+  .tl-watch:hover { background: var(--pale-dot); color: var(--void); border-color: var(--pale-dot); }
 
   /* ---------- Interactive: the knowing/acting gap ledger ---------- */
   .ledger { width: 100%; max-width: 780px; margin: 46px auto 0; }
@@ -203,6 +208,105 @@
     background: var(--pale-dot); color: var(--void); border-color: var(--pale-dot); }
   .ledger-caption { text-align: left; margin-top: 30px; font-size: 0.95rem;
     color: var(--ink-dim); max-width: 60ch; }
+
+  /* ---------- Interactive: cosmic calendar (both timelines, compressed) ---------- */
+  .cal-wrap { width: 100%; max-width: 900px; margin: 46px auto 0; }
+  .cal-track { position: relative; height: 3px; background: var(--line);
+    border-radius: 2px; margin: 46px 0; }
+  .cal-marker { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--deep); border: 2px solid var(--ink-faint);
+    transform: translate(-50%, -50%); transition: all .3s; }
+  .cal-marker:hover { border-color: var(--pale-glow); }
+  .cal-marker:first-child, .cal-marker:last-child { background: var(--pale-dot); border-color: var(--pale-dot); }
+  .cal-marker-label { position: absolute; left: 50%; transform: translateX(-50%);
+    white-space: nowrap; font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em;
+    color: var(--ink-dim); text-transform: uppercase; }
+  .cal-marker-label.above { bottom: 16px; }
+  .cal-marker-label.below { top: 16px; }
+  .cal-months { position: relative; height: 16px; margin-top: 6px; }
+  .cal-month-tick { position: absolute; top: 0; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 9px; color: var(--ink-faint); text-transform: uppercase; }
+  .cal-final-wrap { width: 100%; max-width: 640px; margin: 44px auto 0; }
+  .cal-figure { width: 100%; max-width: 640px; margin: 34px auto 0; text-align: left; }
+  .cal-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line);
+    border-radius: 4px; cursor: zoom-in; transition: border-color .3s; }
+  .cal-figure img:hover { border-color: var(--pale-dot); }
+  .cal-figure figcaption { margin-top: 10px; font-family: var(--mono); font-size: 0.78rem;
+    line-height: 1.6; color: var(--ink-faint); }
+  .cal-figure figcaption a, .figure figcaption a { color: var(--ink-dim); }
+  .cal-figure figcaption a:hover, .figure figcaption a:hover { color: var(--pale-glow); }
+  .figure { width: 100%; max-width: 640px; margin: 34px auto 0; text-align: left; }
+  .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line);
+    border-radius: 4px; cursor: zoom-in; transition: border-color .3s; }
+  .figure img:hover { border-color: var(--pale-dot); }
+  .figure figcaption { margin-top: 10px; font-family: var(--mono); font-size: 0.78rem;
+    line-height: 1.6; color: var(--ink-faint); }
+
+  /* ---------- Shared: stat cards, quotes, pairs, rate bars, link cards ---------- */
+  .stat-grid { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
+    margin: 38px auto 0; max-width: 820px; }
+  .stat-card { border: 1px solid var(--line); border-radius: 4px; padding: 22px 24px;
+    min-width: 160px; max-width: 230px; background: rgba(12,20,40,0.4); text-align: left; }
+  .stat-card .num { font-family: var(--mono); font-size: 1.6rem; color: var(--pale-glow); margin-bottom: 8px; }
+  .stat-card.warm .num { color: var(--amber); }
+  .stat-card p { font-size: 0.85rem; color: var(--ink-dim); }
+
+  .quote { max-width: 58ch; margin: 36px auto 0; padding-left: 22px;
+    border-left: 2px solid var(--amber); text-align: left; }
+  .quote p { font-style: italic; color: var(--ink); font-size: 1.05rem; }
+  .quote cite { display: block; margin-top: 10px; font-family: var(--mono); font-size: 0.78rem;
+    color: var(--ink-faint); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .pair-grid { display: flex; gap: 24px; justify-content: center; margin-top: 38px;
+    flex-wrap: wrap; max-width: 820px; }
+  .pair-card { flex: 1; min-width: 240px; max-width: 340px; border: 1px solid var(--line);
+    border-radius: 4px; padding: 26px 24px; text-align: left; background: rgba(12,20,40,0.35); }
+  .pair-card h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; }
+  .pair-card.pos h4 { color: var(--pale-dot); }
+  .pair-card.warn h4 { color: var(--amber); }
+  .pair-card p { font-size: 0.92rem; color: var(--ink-dim); }
+
+  .rate-compare { max-width: 560px; margin: 38px auto 0; text-align: left; }
+  .rate-row { margin-bottom: 22px; }
+  .rate-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;
+    display: flex; justify-content: space-between; gap: 10px; }
+  .rate-bar-bg { height: 10px; background: rgba(111,168,220,0.1); border-radius: 6px; overflow: hidden; }
+  .rate-bar { height: 100%; border-radius: 6px; }
+  .rate-bar.slow { background: var(--pale-dot); }
+  .rate-bar.fast { background: var(--amber); }
+
+  .case { max-width: 640px; margin: 34px auto 0; text-align: left; border-top: 1px solid var(--line);
+    padding-top: 26px; }
+  .case h4 { font-family: var(--display); font-size: 1.25rem; margin-bottom: 10px;
+    color: var(--ink); font-weight: 400; }
+  .case p { color: var(--ink-dim); font-size: 0.95rem; max-width: 60ch; }
+
+  .link-card { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    max-width: 480px; margin: 36px auto 0; padding: 26px 28px; border: 1px solid var(--line);
+    border-radius: 4px; background: rgba(12,20,40,0.4); text-decoration: none; transition: all .3s;
+    text-align: left; }
+  .link-card:hover { border-color: var(--pale-dot); background: rgba(111,168,220,0.06); }
+  .link-card .link-card-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--pale-dot); }
+  .link-card h4 { font-family: var(--display); font-size: 1.3rem; color: var(--ink); font-weight: 400; }
+  .link-card p { font-size: 0.88rem; color: var(--ink-dim); }
+
+  a.src-link { color: var(--pale-dot); text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+  a.src-link:hover { color: var(--pale-glow); border-color: var(--pale-dot); }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(3,5,12,0.92);
+    display: flex; align-items: center; justify-content: center; padding: 6vh 5vw;
+    opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 4px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+  .lightbox-close { position: absolute; top: 22px; right: 26px; width: 38px; height: 38px;
+    border: 1px solid var(--line); border-radius: 50%; background: rgba(7,11,24,0.6);
+    color: var(--ink-dim); font-family: var(--mono); font-size: 16px; cursor: pointer; }
+  .lightbox-close:hover { color: var(--pale-glow); border-color: var(--pale-dot); }
 
   /* ---------- Interactive: signal vs noise ---------- */
   .toggle-row { display: flex; gap: 10px; justify-content: center; margin: 34px 0 30px; flex-wrap: wrap; }
@@ -235,7 +339,11 @@
 
   /* section tints for depth */
   #s-holocene { background: linear-gradient(180deg, transparent, rgba(22,35,63,0.35)); }
-  #s-accel { background: linear-gradient(180deg, rgba(22,35,63,0.35), rgba(232,176,75,0.05)); }
+  #s-calendar { background: linear-gradient(180deg, rgba(22,35,63,0.35), rgba(111,168,220,0.06)); }
+  #s-accel { background: linear-gradient(180deg, rgba(111,168,220,0.06), rgba(232,176,75,0.05)); }
+  #s-water { background: linear-gradient(180deg, transparent, rgba(111,168,220,0.07)); }
+  #s-tipping { background: linear-gradient(180deg, rgba(111,168,220,0.07), rgba(22,35,63,0.4)); }
+  #s-nature { background: linear-gradient(180deg, transparent, rgba(232,176,75,0.06)); }
 </style>
 </head>
 <body>
@@ -250,9 +358,15 @@
   <a href="#s-hero" class="on" data-label="Point de départ"></a>
   <a href="#s-origin" data-label="Origine"></a>
   <a href="#s-holocene" data-label="Holocène"></a>
+  <a href="#s-calendar" data-label="Calendrier cosmique"></a>
   <a href="#s-accel" data-label="Accélération"></a>
   <a href="#s-ledger" data-label="Ce qu'on savait"></a>
   <a href="#s-signal" data-label="Signal & bruit"></a>
+  <a href="#s-water" data-label="L'eau"></a>
+  <a href="#s-tipping" data-label="Points de bascule"></a>
+  <a href="#s-infra" data-label="Infrastructures"></a>
+  <a href="#s-spiral" data-label="La spirale"></a>
+  <a href="#s-nature" data-label="Travailler avec la nature"></a>
   <a href="#s-fork" data-label="Le choix"></a>
 </nav>
 
@@ -272,6 +386,11 @@
   <h2 class="reveal" data-t="o_title">Une planète forgée dans le temps profond</h2>
   <p class="body reveal" data-t="o_p1">Il y a 4,5 milliards d'années, la poussière d'étoiles mortes s'est assemblée en un monde. Le carbone de nos os, le fer de notre sang, l'oxygène que nous respirons : tout a été cuit au cœur d'étoiles qui ont vécu et sont mortes avant que le Soleil n'existe.</p>
   <p class="body reveal dim" data-t="o_p2">Nous ne sommes pas des visiteurs sur cette planète. Nous en sommes issus — une manière qu'a trouvée la matière de se contempler elle-même.</p>
+  <div class="timeline-wrap reveal">
+    <div class="tl-track"><div class="tl-fill" id="tlFillOrigin"></div></div>
+    <div class="tl-nodes" id="tlNodesOrigin"></div>
+    <div class="tl-panel" id="tlPanelOrigin"></div>
+  </div>
 </section>
 
 <!-- HOLOCENE + timeline -->
@@ -286,9 +405,33 @@
   </div>
 </section>
 
+<!-- COSMIC CALENDAR: both timelines integrated into one compressed year -->
+<section id="s-calendar">
+  <div class="eyebrow reveal"><span class="num">03</span>&nbsp;&nbsp;<span data-t="cal_eyebrow">Le calendrier cosmique</span></div>
+  <h2 class="reveal" data-t="cal_title">4,54 milliards d'années, condensées en un an</h2>
+  <p class="body reveal" data-t="cal_p1">Carl Sagan popularisa un outil simple : condenser une durée immense dans le format d'une seule année, pour rendre l'échelle sensible plutôt qu'abstraite. Son « calendrier cosmique » comprimait l'âge de l'univers ; celui-ci comprime seulement l'âge de la Terre — 4,54 milliards d'années tenant dans 365 jours. À cette échelle, une seconde vaut environ 144 ans.</p>
+
+  <figure class="cal-figure reveal">
+    <img id="calFigImg" src="assets/cosmic-calendar-sagan.png" alt="">
+    <figcaption id="calFigCaption"></figcaption>
+  </figure>
+
+  <div class="cal-wrap reveal">
+    <div class="cal-track" id="calTrack"></div>
+    <div class="cal-months" id="calMonths"></div>
+  </div>
+
+  <p class="body reveal dim" data-t="cal_p2">Sur cette échelle, notre espèce apparaît à 23 h 25 le 31 décembre — et tout ce que racontait la section précédente, de l'agriculture au GIEC, tient dans la toute dernière minute de l'année.</p>
+
+  <div class="cal-final-wrap reveal">
+    <div class="ledger" id="calFinal"></div>
+    <p class="ledger-caption reveal" data-t="cal_caption">Les dates profondes (vie, oxygénation, extinction) sont des estimations scientifiques arrondies ; seule la conversion en calendrier — un an pour 4,54 milliards d'années — est un calcul exact.</p>
+  </div>
+</section>
+
 <!-- GREAT ACCELERATION -->
 <section id="s-accel">
-  <div class="eyebrow reveal"><span class="num">03</span>&nbsp;&nbsp;<span data-t="a_eyebrow">L'accélération</span></div>
+  <div class="eyebrow reveal"><span class="num">04</span>&nbsp;&nbsp;<span data-t="a_eyebrow">L'accélération</span></div>
   <h2 class="reveal" data-t="a_title">Le moment où nous sommes devenus une force</h2>
   <p class="body reveal" data-t="a_p1">Vers 1950, presque toutes les courbes de l'activité humaine se sont redressées d'un coup — population, énergie, transports, engrais, dioxyde de carbone. Les scientifiques appellent cela la Grande Accélération. C'est l'instant où une espèce est devenue une force géologique, capable de modifier l'atmosphère entière.</p>
   <p class="body reveal dim" data-t="a_p2">La planète n'a pas rétréci. C'est notre empreinte qui a grandi jusqu'à toucher les parois du système.</p>
@@ -296,7 +439,7 @@
 
 <!-- THE LEDGER: what we knew -->
 <section id="s-ledger">
-  <div class="eyebrow reveal"><span class="num">04</span>&nbsp;&nbsp;<span data-t="l_eyebrow">Ce que nous savions</span></div>
+  <div class="eyebrow reveal"><span class="num">05</span>&nbsp;&nbsp;<span data-t="l_eyebrow">Ce que nous savions</span></div>
   <h2 class="reveal" data-t="l_title">Le savoir est arrivé bien avant l'action</h2>
   <p class="body reveal" data-t="l_p1">L'histoire habituelle dit que nous avons découvert le problème trop tard. Les faits disent autre chose. L'avertissement était là, clair, depuis plus d'un siècle.</p>
   <div class="ledger" id="ledger"></div>
@@ -305,7 +448,7 @@
 
 <!-- SIGNAL VS NOISE -->
 <section id="s-signal">
-  <div class="eyebrow reveal"><span class="num">05</span>&nbsp;&nbsp;<span data-t="sn_eyebrow">Lire les données honnêtement</span></div>
+  <div class="eyebrow reveal"><span class="num">06</span>&nbsp;&nbsp;<span data-t="sn_eyebrow">Lire les données honnêtement</span></div>
   <h2 class="reveal" data-t="sn_title">Signal contre bruit</h2>
   <p class="body reveal" data-t="sn_p1">Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, ne fait que monter. Distinguer les deux, c'est refuser autant le déni que la panique.</p>
   <div class="toggle-row reveal" id="snToggle">
@@ -317,11 +460,204 @@
     <svg id="snChart" viewBox="0 0 800 400" role="img" aria-label="Signal vs noise chart"></svg>
     <p class="chart-note" id="snNote"></p>
   </div>
+  <p class="ledger-caption reveal" data-t="sn_ref_note">Échelle illustrative : ce graphique n'utilise pas encore les vraies données. Une fois les séries réelles branchées (Copernicus pour l'air, NOAA pour la chaleur océanique), l'anomalie sera calculée par rapport à une période de référence explicite, citée directement ici.</p>
+</section>
+
+<!-- WATER: flux vs stock -->
+<section id="s-water">
+  <div class="eyebrow reveal"><span class="num">07</span>&nbsp;&nbsp;<span data-t="w_eyebrow">L'eau</span></div>
+  <h2 class="reveal" data-t="w_title">Vivre sur un capital, ou sur un revenu</h2>
+  <p class="body reveal" data-t="w_p1">Le langage courant confond deux eaux très différentes. L'eau de pluie et de rivière est un flux — un revenu qui se renouvelle chaque saison, tant qu'on ne prélève pas plus vite qu'il ne se remplit. L'eau souterraine profonde est souvent un stock — un capital accumulé sur des milliers, parfois des dizaines de milliers d'années, à une vitesse de recharge presque nulle à l'échelle d'une vie humaine. Les hydrogéologues appellent d'ailleurs son épuisement par son nom exact : le minage.</p>
+
+  <div class="pair-grid reveal">
+    <div class="pair-card pos">
+      <h4 data-t="w_flux_h">Le flux</h4>
+      <p data-t="w_flux_p">Pluie, rivières, ruissellement. Se renouvelle en quelques saisons. Y puiser à son rythme, c'est vivre de ses intérêts.</p>
+    </div>
+    <div class="pair-card warn">
+      <h4 data-t="w_stock_h">Le stock</h4>
+      <p data-t="w_stock_p">Des nappes profondes remplies sur des millénaires. Y puiser plus vite qu'elles ne se rechargent, c'est liquider un capital — pas récolter un revenu.</p>
+    </div>
+  </div>
+
+  <figure class="figure reveal">
+    <img id="waterPhotoImg" src="assets/poland-san-joaquin-subsidence.jpg" data-full="assets/poland-san-joaquin-subsidence.jpg" data-t-alt="w_photo_alt" alt="">
+    <figcaption><span data-t="w_photo_note"></span><br>Photo: Dr. Joseph F. Poland, U.S. Geological Survey — public domain. <a class="src-link" href="https://www.usgs.gov/media/images/location-maximum-land-subsidence-us-levels-1925-and-1977" target="_blank" rel="noopener">usgs.gov</a></figcaption>
+  </figure>
+
+  <p class="body reveal" style="margin-top:30px" data-t="w_p2">L'affaissement n'est pas qu'une perte de niveau. Quand l'argile qui composait l'aquifère se compacte, elle perd pour de bon sa capacité à stocker de l'eau : l'eau, incompressible, est remplacée par de l'air, qui ne l'est pas ; les pores s'écrasent. Certains aquifères sont dits « in a state of no return ». Le coffre lui-même est brisé, pas seulement vidé.</p>
+
+  <div class="case reveal">
+    <h4 data-t="w_mex_h">Mexico : l'eau urbaine qui s'effondre</h4>
+    <p data-t="w_mex_p">Bâtie sur le lit d'un lac asséché, la capitale mexicaine tire environ 60 % de son eau potable d'une nappe pompée deux fois plus vite qu'elle ne se recharge, pour vingt-deux millions d'habitants. Le sol s'enfonce — jusqu'à plus de 2 cm par mois par endroits, mesuré depuis l'espace par la mission radar NISAR (NASA-ISRO). Le concept médiatique de « Day Zero », le jour où les robinets seraient à sec, trompe sur la nature du problème : pour environ un quart de la zone métropolitaine, ce jour est déjà arrivé, quartier par quartier, depuis des années — d'abord dans les quartiers pauvres, bien avant les quartiers aisés. Pas une date, une dégradation inégale.</p>
+  </div>
+
+  <div class="case reveal">
+    <h4 data-t="w_oga_h">L'Ogallala : l'eau agricole qui s'évapore en silence</h4>
+    <p data-t="w_oga_p">La plus grande nappe souterraine des États-Unis, sous huit États, fournit au moins un cinquième de la récolte agricole annuelle du pays. Dans les années 1950, on la croyait sans fond ; dès 1975, son déficit annuel de pompage égalait le débit entier du fleuve Colorado. Contrairement à Mexico, il n'y a ici aucune image choc : des champs verts à perte de vue, qui semblent pouvoir durer toujours. Une crise de l'eau ne ressemble pas forcément à une crise — Mexico hurle, l'Ogallala chuchote.</p>
+  </div>
+
+  <p class="body reveal dim" style="margin-top:26px; font-size:0.92rem" data-t="w_jak">À Jakarta, le même vidage de nappe se double de la montée de l'océan : la ville s'est enfoncée de plusieurs mètres depuis 1960, et près de 40 % de sa surface est déjà sous le niveau de la mer. L'Indonésie a choisi d'y répondre en construisant sa nouvelle capitale ailleurs, à Nusantara.</p>
+
+  <p class="body reveal" style="margin-top:34px" data-t="w_close">Depuis 2002, deux satellites jumeaux — la mission GRACE de la NASA, poursuivie par GRACE-FO — pèsent l'eau souterraine depuis l'orbite, en mesurant d'infimes variations de la gravité terrestre. Ils ont cartographié le même épuisement ailleurs dans le monde : Moyen-Orient, nord-ouest de l'Inde, plaine de Chine du Nord, bassin Murray-Darling. Rien qu'en une décennie, la Central Valley californienne — celle de la photo de Poland — a perdu environ une fois et demie le volume du lac Mead, le plus grand réservoir des États-Unis. De la mire tenue par Poland en 1977 à la pesée des continents depuis l'espace aujourd'hui, le même geste se répète : rendre visible ce que l'œil ne voit pas. Le problème n'est plus qu'on ne sait pas. On sait, on mesure, on cartographie. Reste à agir.</p>
+
+  <p class="ledger-caption reveal" data-t="w_ref_note">Sources : USGS (photographie et étude de l'affaissement du San Joaquin Valley, domaine public) ; NASA/JPL-Caltech, missions GRACE et GRACE-FO ; NASA-ISRO, mission NISAR pour l'affaissement de Mexico.</p>
+</section>
+
+<!-- TIPPING POINTS: AMOC + El Niño regime shift -->
+<section id="s-tipping">
+  <div class="eyebrow reveal"><span class="num">08</span>&nbsp;&nbsp;<span data-t="t_eyebrow">Points de bascule</span></div>
+  <h2 class="reveal" data-t="t_title">La vitesse, pas le seuil</h2>
+  <p class="body reveal" data-t="t_p1">En 2004, le film Le Jour d'après montre un grand courant océanique s'effondrer en quelques jours, plongeant l'hémisphère nord dans une glaciation instantanée. C'est physiquement absurde. Mais le phénomène qu'il caricature est réel — et la science qui corrige l'exagération hollywoodienne aboutit, ici, à une conclusion plus pressante, pas moins.</p>
+
+  <div class="pair-grid reveal">
+    <div class="pair-card">
+      <h4 data-t="t_film_h">Le film</h4>
+      <p data-t="t_film_p">Effondrement en quelques jours. Glaciation soudaine et mondiale. Aucune base physique pour ni l'un ni l'autre.</p>
+    </div>
+    <div class="pair-card pos">
+      <h4 data-t="t_real_h">Le réel</h4>
+      <p data-t="t_real_p">L'AMOC — la grande circulation qui remonte la chaleur des tropiques vers le Groenland puis plonge en eaux profondes — est un véritable point de bascule. Son affaiblissement se jouerait sur des décennies à des siècles, refroidissant l'Atlantique Nord et l'Europe pendant que la planète, elle, continuerait de se réchauffer.</p>
+    </div>
+  </div>
+
+  <div class="rate-compare reveal">
+    <div class="rate-row">
+      <div class="rate-label"><span data-t="t_rate_slow_cond">CO₂ lent — +0,5 ppm/an</span><span data-t="t_rate_slow_val">stable jusqu'à +5,5 °C</span></div>
+      <div class="rate-bar-bg"><div class="rate-bar slow" style="width:100%"></div></div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-label"><span data-t="t_rate_fast_cond">CO₂ rapide — +2,5 à 5 ppm/an</span><span data-t="t_rate_fast_val">effondrement dès +2 °C</span></div>
+      <div class="rate-bar-bg"><div class="rate-bar fast" style="width:36%"></div></div>
+    </div>
+  </div>
+
+  <div class="stat-grid reveal">
+    <div class="stat-card warm">
+      <div class="num" data-t="t_rate_now_num">+2,6 ppm/an</div>
+      <p data-t="t_rate_now_p">Le taux actuel d'augmentation du CO₂ à Mauna Loa (moyenne 2015-2025). On est déjà dans le régime qui, selon l'étude, fait s'effondrer l'AMOC — pas celui qui la préserve.</p>
+    </div>
+  </div>
+
+  <div class="quote reveal">
+    <p data-t="t_quote">« Il est d'une importance critique de réduire les émissions aussi vite que possible pour limiter le risque d'un effondrement de l'AMOC. »</p>
+    <cite>van Westen, Börner &amp; Dijkstra — Nature Climate Change, 2026</cite>
+  </div>
+
+  <p class="body reveal" style="margin-top:34px" data-t="t_rhythm">Si le danger dépendait d'un seuil de température, on pourrait se dire : tant qu'on reste sous X degrés, ça va. S'il dépend de la vitesse, alors ralentir les émissions devient directement, mécaniquement, ce qui protège le système. La stabilité de l'Holocène n'a jamais été seulement un certain niveau de conditions — c'était aussi un certain rythme de changement, assez lent pour que les océans, les sociétés, les écosystèmes puissent suivre. Ce qu'on met en jeu aujourd'hui n'est pas seulement l'état stable : c'est la lenteur qui permettait de s'y adapter.</p>
+
+  <p class="body reveal dim" style="margin-top:22px; font-size:0.92rem" data-t="t_caveat">Ces seuils reposent sur des modèles (CESM, CMIP6), pas sur des observations du futur : ce sont des projections, à lire au conditionnel. Le débat scientifique reste ouvert sur la proximité réelle du basculement — l'estimation plus ancienne de +4 °C, avec une plage reconnue de +1,4 à +8 °C (Armstrong McKay et al., 2022), n'est pas remplacée mais complétée. Et « effondrement » ne veut pas dire du jour au lendemain : c'est une transition vers un état durablement affaibli, sur des échelles de temps longues.</p>
+
+  <div class="case reveal">
+    <h4 data-t="t_enso_h">Un même motif, ailleurs : le super El Niño 2026-2027</h4>
+    <p data-t="t_enso_p">Au cours de 2026, un El Niño d'une intensité inédite depuis le début des mesures directes, dans les années 1950, s'est développé dans le Pacifique. Une étude parue dans Nature Communications (Xue et al., décembre 2025) alerte sur un risque distinct : les El Niño de très forte intensité augmentent la probabilité de « changements de régime » régionaux — des basculements de température, d'humidité des sols et de conditions océaniques susceptibles de persister des années, voire des décennies, dans des régions vulnérables comme l'Amazonie, l'Afrique de l'Est ou le continent maritime indonésien. Persistant ne veut pas dire permanent ; probabilité accrue ne veut pas dire certitude. Mais l'enseignement rejoint celui de l'AMOC : le danger n'est pas dans la violence d'un épisode isolé, mais dans sa capacité à faire basculer, ici et là, un système déjà fragilisé hors de l'état stable dans lequel les sociétés humaines se sont construites.</p>
+  </div>
+
+  <p class="ledger-caption reveal" data-t="t_ref_note">Sources : van Westen, Börner &amp; Dijkstra, « Failure to track a stable AMOC state under rapid climate change », Nature Climate Change (2026) ; Armstrong McKay et al., Science (2022) ; Xue, Geng, Jin et al., « Super El Niño events drive climate regime shifts with enhanced risks under global warming », Nature Communications (2025).</p>
+</section>
+
+<!-- INFRASTRUCTURE: nuclear power built for a stable climate -->
+<section id="s-infra">
+  <div class="eyebrow reveal"><span class="num">09</span>&nbsp;&nbsp;<span data-t="i_eyebrow">Infrastructures</span></div>
+  <h2 class="reveal" data-t="i_title">Conçu pour un climat qui n'existe plus</h2>
+  <p class="body reveal" data-t="i_p1">Le nucléaire est une des réponses bas-carbone au réchauffement. Mais nos centrales, comme la plupart de nos infrastructures, ont été conçues pour le climat stable de l'Holocène — et rencontrent un monde qui ne l'est plus. L'été 2026 en offre une illustration précise, sans dramatisation : ce n'est pas un problème de sûreté, c'est un problème de fiabilité.</p>
+
+  <div class="pair-grid reveal">
+    <div class="pair-card">
+      <h4 data-t="i_heat_h">Chaleur et sécheresse</h4>
+      <p data-t="i_heat_p">Eau de source trop chaude pour refroidir les réacteurs, et interdiction réglementaire de rejeter une eau trop chaude, pour protéger les écosystèmes en aval. L'été 2026 a vu un record d'indisponibilité du parc nucléaire français lié à la sécheresse et à la canicule — un déficit de production nucléaire de 15,6 % un dimanche d'août.</p>
+    </div>
+    <div class="pair-card">
+      <h4 data-t="i_jelly_h">Biologie : les méduses</h4>
+      <p data-t="i_jelly_p">Une mer plus chaude — combinée à la surpêche et à la pollution plastique — favorise la prolifération des méduses. Le 11 août 2026, un essaim a bouché les stations de pompage d'eau de mer de la centrale de Gravelines, la plus grande d'Europe de l'Ouest, mettant trois réacteurs à l'arrêt automatique. Un incident quasi identique s'était déjà produit un an plus tôt, presque jour pour jour, malgré les mesures prises entre-temps.</p>
+    </div>
+  </div>
+
+  <p class="body reveal dim" style="margin-top:26px; font-size:0.92rem" data-t="i_elsewhere">Le phénomène n'est pas propre à la France : la centrale d'Oskarshamn, en Suède, a connu un arrêt de trois jours en 2013 après un épisode similaire ; celle de Torness, en Écosse, en 2011 puis en 2021.</p>
+
+  <p class="body reveal" style="margin-top:30px" data-t="i_safety">Ce n'est pas un problème de sûreté : les arrêts sont des mises à l'arrêt automatiques de précaution, sans danger pour l'installation ni pour l'environnement. C'est un problème de fiabilité et de production. Temporaire, réversible — le redémarrage prend quelques jours. Cela n'annule pas l'intérêt climatique du nucléaire ; cela révèle une vulnérabilité à intégrer dans sa conception.</p>
+
+  <p class="body reveal" style="margin-top:22px" data-t="i_question">La question reste ouverte, et sérieuse des deux côtés : l'adaptation peut-elle suffire — refroidissement en circuit fermé moins dépendant du débit des rivières, protections anti-méduses, choix d'emplacement — ou bien est-ce une contrainte de fond qui plafonnera la fiabilité du nucléaire dans un climat qui continue de se réchauffer ? Rien n'est tranché. Le nucléaire reste ce qu'il est : sans émissions de gaz à effet de serre, coûteux, et de plus en plus sensible au climat qu'il aide pourtant à combattre.</p>
+
+  <p class="ledger-caption reveal" data-t="i_ref_note">Chiffres rapportés depuis la couverture de l'été 2026 (EDF, presse spécialisée) ; à recouper auprès des sources primaires au moment de la publication.</p>
+</section>
+
+<!-- CLIMATE SPIRAL: a visual, not a number -->
+<section id="s-spiral">
+  <div class="eyebrow reveal"><span class="num">10</span>&nbsp;&nbsp;<span data-t="sp_eyebrow">Une image</span></div>
+  <h2 class="reveal" data-t="sp_title">Une spirale, pas une ligne</h2>
+  <p class="body reveal" data-t="sp_p1">En 2016, le climatologue Ed Hawkins (Université de Reading, auteur principal du sixième rapport du GIEC) a proposé une autre manière de montrer la température mondiale : une spirale plutôt qu'une ligne. Un tour par année, les mois disposés en cercle, le tracé qui s'éloigne du centre à mesure que la température grimpe. Lente et régulière au début du vingtième siècle, la spirale jaillit vers le bord dans les dernières décennies. Elle ne remplace pas le graphique signal contre bruit de tout à l'heure — elle le fait sentir, sans un chiffre à lire.</p>
+
+  <div class="pair-grid reveal">
+    <a class="link-card" href="https://science.nasa.gov/resource/video-climate-spiral-1880-2022" target="_blank" rel="noopener">
+      <span class="link-card-label" data-t="sp_watch">regarder</span>
+      <h4 data-t="sp_nasa_h">Version NASA</h4>
+      <p data-t="sp_nasa_p">Scientific Visualization Studio, données GISTEMP, 1880-2022.</p>
+    </a>
+    <a class="link-card" href="https://ed-hawkins.github.io/climate-visuals/spirals.html" target="_blank" rel="noopener">
+      <span class="link-card-label" data-t="sp_watch">regarder</span>
+      <h4 data-t="sp_hawkins_h">Versions d'Ed Hawkins</h4>
+      <p data-t="sp_hawkins_p">Mises à jour régulièrement ; existe aussi en CO₂ et en étendue de glace de mer arctique.</p>
+    </a>
+  </div>
+
+  <p class="ledger-caption reveal" data-t="sp_ref_note">Visualisation et méthode : Ed Hawkins, University of Reading. Version vidéo officielle : NASA Scientific Visualization Studio.</p>
+</section>
+
+<!-- WORKING WITH NATURE: the demanding optimism -->
+<section id="s-nature">
+  <div class="eyebrow reveal"><span class="num">11</span>&nbsp;&nbsp;<span data-t="n_eyebrow">L'optimisme exigeant</span></div>
+  <h2 class="reveal" data-t="n_title">Un optimisme qui a passé le tri</h2>
+  <p class="body reveal" data-t="n_p1">On pense d'ordinaire la nature comme quelque chose à protéger. Il faut aussi penser à comment elle peut nous protéger, elle. C'est la promesse des solutions fondées sur la nature — et elle est mesurée, pas seulement espérée.</p>
+
+  <div class="stat-grid reveal">
+    <div class="stat-card">
+      <div class="num" data-t="n_stat1_num">jusqu'à −10 °C</div>
+      <p data-t="n_stat1_p">Medellín, Colombie : plus de 800 000 arbres et des corridors verts le long des rues et rivières font baisser la température dans les zones ombragées.</p>
+    </div>
+    <div class="stat-card">
+      <div class="num" data-t="n_stat2_num">~4 000 emplois</div>
+      <p data-t="n_stat2_p">Kigali, Rwanda : la restauration des zones humides du parc Nyandungu absorbe et filtre l'eau des crues, après des inondations répétées.</p>
+    </div>
+    <div class="stat-card">
+      <div class="num" data-t="n_stat3_num">35 000 acres</div>
+      <p data-t="n_stat3_p">Ouest américain : brûlages dirigés et éclaircissage menés par des communautés tribales — une forêt plus résistante au feu, un approvisionnement en eau protégé.</p>
+    </div>
+  </div>
+
+  <div class="stat-grid reveal" style="margin-top:22px">
+    <div class="stat-card warm">
+      <div class="num" data-t="n_ratio1_num">1 $ → 30 $</div>
+      <p data-t="n_ratio1_p">pour chaque dollar investi dans la restauration de la nature, trente sont dépensés à la détruire.</p>
+    </div>
+    <div class="stat-card">
+      <div class="num" data-t="n_ratio2_num">1 $ → 8 $</div>
+      <p data-t="n_ratio2_p">chaque dollar investi dans des solutions fondées sur la nature peut rapporter jusqu'à huit dollars de bénéfices.</p>
+    </div>
+  </div>
+
+  <div class="quote reveal">
+    <p data-t="n_quote">« Ce qu'il faut, ce n'est pas seulement du financement — c'est un changement d'état d'esprit. »</p>
+    <cite data-t="n_quote_cite">Ani Dasgupta, PDG du World Resources Institute</cite>
+  </div>
+
+  <p class="body reveal dim" style="margin-top:26px; font-size:0.92rem" data-t="n_caveat">Ce plaidoyer vient d'une organisation qui promeut ces solutions — le fond est solide et sourcé, mais le genre reste un argumentaire. Et les solutions fondées sur la nature ne sont qu'un complément à la réduction des émissions : jamais un substitut, sous peine de devenir un alibi plutôt qu'une obligation.</p>
+
+  <div class="case reveal">
+    <h4 data-t="n_china_h">La Chine : le plus grand reboisement de l'histoire, et ses leçons</h4>
+    <p data-t="n_china_p">Depuis 1978, le programme chinois des Trois-Nords a planté environ 78 milliards d'arbres, faisant passer la couverture forestière du pays de 10 % en 1949 à environ 25 % en 2024. De vrais succès : dunes stabilisées, tempêtes de sable en recul d'environ un cinquième entre 2009 et 2014. Mais deux effets inattendus se sont révélés. D'abord localement : les arbres boivent deux à trois fois plus d'eau que la végétation native qu'ils remplacent — dans le sud-ouest du pays, le pompage lié au reboisement pourrait représenter jusqu'à 10,7 % de l'eau disponible de la région ; sur le plateau de Lœss, les nappes reculent de un à deux mètres par an dans les bassins les plus reboisés. Ensuite à l'échelle continentale : une étude de 2026 montre que l'humidité relâchée par ces forêts est transportée par les vents sur plus de 6 400 kilomètres avant de retomber — redistribuant les pluies vers des régions parfois très éloignées, sans que cela ait été anticipé. On a combattu la désertification en créant, ailleurs, un nouveau stress hydrique.</p>
+  </div>
+
+  <p class="body reveal" style="margin-top:22px" data-t="n_lesson">La leçon vient de la science elle-même : là où le reboisement a fonctionné, l'approche était adaptée aux conditions locales — parfois, restaurer une prairie vaut mieux que planter des arbres. Le programme a évolué en ce sens. Ni triomphe ni échec : un apprentissage. Le message n'est pas « n'agissez pas », mais « agissez avec discernement ».</p>
+
+  <p class="body reveal" style="margin-top:26px" data-t="n_close">Seule, la promesse du WRI risquerait de verser dans le solutionnisme — plantons, la nature nous sauvera. Seule, la leçon chinoise risquerait de verser dans le fatalisme — même les solutions échouent. Ensemble, elles disent la même chose que tout ce qui précède ici : le savoir existe, la difficulté est de bien agir avec. Un espoir qui a passé le tri est plus solide qu'un espoir qui l'évite.</p>
+
+  <p class="ledger-caption reveal" data-t="n_ref_note">Sources : Dasgupta, World Resources Institute (2026) ; Xiao, Xiao & Sun, Scientific Reports (2020) ; étude 2026 sur la redistribution des pluies, Earth's Future (référence exacte à vérifier) ; Cao et al., Ambio (2011).</p>
 </section>
 
 <!-- FORK -->
 <section id="s-fork">
-  <div class="eyebrow reveal"><span class="num">06</span>&nbsp;&nbsp;<span data-t="f_eyebrow">Le point de départ</span></div>
+  <div class="eyebrow reveal"><span class="num">12</span>&nbsp;&nbsp;<span data-t="f_eyebrow">Le point de départ</span></div>
   <h2 class="reveal" data-t="f_title">Le futur n'est pas encore écrit</h2>
   <p class="body reveal" data-t="f_p1">Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.</p>
   <div class="fork reveal">
@@ -338,6 +674,11 @@
   <div class="credit reveal"><em data-t="f_credit">Point de départ</em> — <span data-t="f_credit2">une maquette, dans l'esprit du point bleu pâle</span></div>
 </section>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
 <script>
 /* ============ DATA ============ */
 const TL = [
@@ -345,6 +686,7 @@ const TL = [
     text:{fr:"Dans le climat stable de l'Holocène, l'humanité passe de la cueillette à la culture. Des greniers, des surplus, les premiers villages.",
           en:"In the stable Holocene climate, humanity shifts from foraging to farming. Granaries, surpluses, the first villages."} },
   { when:{fr:"−240",en:"−240"}, title:{fr:"Ératosthène mesure la Terre",en:"Eratosthenes measures Earth"}, year:{fr:"env. 240 av. n.è.",en:"c. 240 BCE"},
+    link:"https://youtu.be/G8cbIWMv0rI",
     text:{fr:"Deux bâtons, deux villes, l'angle d'une ombre. Avec presque rien — mais les bonnes données et un raisonnement rigoureux — il calcule la circonférence du globe à quelques pour cent près.",
           en:"Two sticks, two cities, the angle of a shadow. With almost nothing — but the right data and rigorous reasoning — he computes Earth's circumference to within a few percent."} },
   { when:{fr:"1610",en:"1610"}, title:{fr:"Galilée lève les yeux",en:"Galileo looks up"}, year:{fr:"1610",en:"1610"},
@@ -358,7 +700,58 @@ const TL = [
           en:"The first IPCC report consolidates decades of research: human-caused warming is real, measurable, coming. The knowledge is now official."} },
 ];
 
+const TL_ORIGIN = [
+  { when:{fr:"−4,54 Ga",en:"−4.54 Ga"}, title:{fr:"Formation de la Terre",en:"Earth forms"}, year:{fr:"il y a 4,54 milliards d'années",en:"4.54 billion years ago"},
+    text:{fr:"Le jeune système solaire s'effondre depuis un nuage de gaz et de poussière. La Terre s'assemble par accrétion, encore en fusion, bombardée de débris — dont l'impact qui formera la Lune.",
+          en:"The young solar system collapses out of a cloud of gas and dust. Earth assembles through accretion, still molten, pounded by debris — including the impact that will form the Moon."} },
+  { when:{fr:"−3,8 Ga",en:"−3.8 Ga"}, title:{fr:"Les premières traces de vie",en:"The first traces of life"}, year:{fr:"il y a env. 3,8 milliards d'années",en:"c. 3.8 billion years ago"},
+    text:{fr:"Les plus anciennes traces chimiques et fossiles de vie microbienne datent de cette période. La vie apparaît tôt dans l'histoire de la Terre, dès que des conditions stables le permettent.",
+          en:"The oldest chemical and fossil traces of microbial life date to this period. Life appears early in Earth's history, as soon as stable conditions allow it."} },
+  { when:{fr:"−2,4 Ga",en:"−2.4 Ga"}, title:{fr:"La Grande Oxydation",en:"The Great Oxidation"}, year:{fr:"il y a 2,4 milliards d'années",en:"2.4 billion years ago"},
+    text:{fr:"Des cyanobactéries produisent de l'oxygène par photosynthèse depuis des centaines de millions d'années ; il s'accumule enfin dans l'atmosphère. Le ciel change de composition — et la vie complexe devient possible.",
+          en:"Cyanobacteria have been producing oxygen through photosynthesis for hundreds of millions of years; it finally accumulates in the atmosphere. The sky changes composition — and complex life becomes possible."} },
+  { when:{fr:"−541 Ma",en:"−541 Ma"}, title:{fr:"L'explosion cambrienne",en:"The Cambrian explosion"}, year:{fr:"il y a 541 millions d'années",en:"541 million years ago"},
+    text:{fr:"En quelques dizaines de millions d'années, la quasi-totalité des grands plans d'organisation animale actuels apparaît. La diversité de la vie complexe explose.",
+          en:"Within a few tens of millions of years, nearly all major animal body plans in existence today appear. Complex life's diversity explodes."} },
+  { when:{fr:"−66 Ma",en:"−66 Ma"}, title:{fr:"La fin des dinosaures",en:"The end of the dinosaurs"}, year:{fr:"il y a 66 millions d'années",en:"66 million years ago"},
+    text:{fr:"Un astéroïde de dix kilomètres percute la Terre. Trois quarts des espèces disparaissent, dont les dinosaures non aviaires. La niche qu'ils libèrent permettra l'essor des mammifères.",
+          en:"A ten-kilometer asteroid strikes Earth. Three-quarters of species vanish, including the non-avian dinosaurs. The niche they leave behind allows mammals to flourish."} },
+  { when:{fr:"−300 ka",en:"−300 ka"}, title:{fr:"Homo sapiens apparaît",en:"Homo sapiens appears"}, year:{fr:"il y a env. 300 000 ans",en:"c. 300,000 years ago"},
+    text:{fr:"Notre espèce apparaît en Afrique. À l'échelle de la Terre, c'est un battement de cils : moins de 0,01 % de son histoire.",
+          en:"Our species appears in Africa. On Earth's timescale, it is the blink of an eye: less than 0.01% of its history."} },
+  { when:{fr:"Aujourd'hui",en:"Today"}, title:{fr:"Vous êtes ici",en:"You are here"}, year:{fr:"maintenant",en:"now"},
+    text:{fr:"Ce que la suite de cette page raconte — l'Holocène, l'accélération, le choix qui reste à faire — tient tout entier dans cette dernière fraction de seconde du temps profond.",
+          en:"Everything the rest of this page tells — the Holocene, the acceleration, the choice still to be made — fits entirely within this last fraction of a second of deep time."} },
+];
+
+/* Cosmic calendar: 4.54 Ga (Earth's age, matching TL_ORIGIN) compressed into one 365-day year.
+   1 compressed second = 4,540,000,000 / 31,536,000 ≈ 144 real years. */
+const CAL_TOTAL_YEARS = 4540000000;
+const CAL_YEAR_SECONDS = 365 * 24 * 3600;
+function calPercent(yearsAgo){ return (1 - yearsAgo / CAL_TOTAL_YEARS) * 100; }
+
+const CAL_MAIN = [
+  { yearsAgo:4540000000, when:{fr:"1er janvier",en:"Jan 1"}, label:{fr:"Formation de la Terre",en:"Earth forms"} },
+  { yearsAgo:3800000000, when:{fr:"~1er mars",en:"~Mar 1"}, label:{fr:"Premières traces de vie",en:"First traces of life"} },
+  { yearsAgo:2400000000, when:{fr:"~21 juin",en:"~Jun 21"}, label:{fr:"Grande Oxydation",en:"Great Oxidation"} },
+  { yearsAgo:541000000, when:{fr:"~17 novembre",en:"~Nov 17"}, label:{fr:"Explosion cambrienne",en:"Cambrian explosion"} },
+  { yearsAgo:66000000, when:{fr:"~25 décembre",en:"~Dec 25"}, label:{fr:"Fin des dinosaures",en:"End of the dinosaurs"} },
+];
+
+const CAL_FINAL = [
+  { yearsAgo:300000, clock:{fr:"23 h 25",en:"23:25"}, what:{fr:"<i>Homo sapiens</i> apparaît en Afrique.",en:"<i>Homo sapiens</i> appears in Africa."} },
+  { yearsAgo:11000, clock:{fr:"23:58:44",en:"23:58:44"}, what:{fr:"L'agriculture commence, dans le calme de l'Holocène.",en:"Agriculture begins, in the calm of the Holocene."} },
+  { yearsAgo:2266, clock:{fr:"23:59:44",en:"23:59:44"}, what:{fr:"Ératosthène mesure la circonférence de la Terre.",en:"Eratosthenes measures Earth's circumference."} },
+  { yearsAgo:416, clock:{fr:"23:59:57",en:"23:59:57"}, what:{fr:"Galilée observe les lunes de Jupiter.",en:"Galileo observes the moons of Jupiter."} },
+  { yearsAgo:76, clock:{fr:"23:59:59,5",en:"23:59:59.5"}, what:{fr:"La Grande Accélération commence.",en:"The Great Acceleration begins."} },
+  { yearsAgo:36, clock:{fr:"23:59:59,8",en:"23:59:59.8"}, what:{fr:"Le premier rapport du GIEC officialise le savoir.",en:"The first IPCC report makes the knowledge official."} },
+  { yearsAgo:0, clock:{fr:"Minuit",en:"Midnight"}, what:{fr:"Aujourd'hui.",en:"Today."} },
+];
+
 const LEDGER = [
+  { y:"−240", link:"https://youtu.be/G8cbIWMv0rI",
+             fr:{a:"Ératosthène",b:"mesure la circonférence de la Terre avec presque rien — deux bâtons, deux villes, et un raisonnement rigoureux."},
+             en:{a:"Eratosthenes",b:"measures Earth's circumference with almost nothing — two sticks, two cities, and rigorous reasoning."} },
   { y:"1856", fr:{a:"Eunice Foote",b:"montre en laboratoire que l'air chargé de CO₂ piège davantage la chaleur du Soleil."},
              en:{a:"Eunice Foote",b:"shows in the lab that CO₂-rich air traps more of the Sun's heat."} },
   { y:"1896", fr:{a:"Svante Arrhenius",b:"calcule que brûler du charbon réchaufferait le climat — avec un ordre de grandeur proche des estimations modernes."},
@@ -394,6 +787,18 @@ const I18N = {
   h_title:{fr:"Onze mille ans de calme",en:"Eleven thousand calm years"},
   h_p1:{fr:"Presque toute l'histoire humaine tient dans une brève accalmie climatique : l'Holocène. Un climat exceptionnellement stable qui a rendu possibles l'agriculture, les villes, l'écriture, la science. Tout ce que nous appelons civilisation a poussé dans cette fenêtre.",
         en:"Almost all of human history fits inside a brief climatic lull: the Holocene. An exceptionally stable climate that made agriculture, cities, writing and science possible. Everything we call civilization grew inside this window."},
+  cal_eyebrow:{fr:"Le calendrier cosmique",en:"The Cosmic Calendar"},
+  cal_title:{fr:"4,54 milliards d'années, condensées en un an",en:"4.54 billion years, condensed into one year"},
+  cal_p1:{fr:"Carl Sagan popularisa un outil simple : condenser une durée immense dans le format d'une seule année, pour rendre l'échelle sensible plutôt qu'abstraite. Son « calendrier cosmique » comprimait l'âge de l'univers ; celui-ci comprime seulement l'âge de la Terre — 4,54 milliards d'années tenant dans 365 jours. À cette échelle, une seconde vaut environ 144 ans.",
+        en:"Carl Sagan popularized a simple device: condensing an immense span of time into the shape of a single year, to make scale felt rather than abstract. His original 'cosmic calendar' compressed the age of the universe; this one compresses only the age of the Earth — 4.54 billion years fit into 365 days. At this scale, one second is worth about 144 years."},
+  cal_p2:{fr:"Sur cette échelle, notre espèce apparaît à 23 h 25 le 31 décembre — et tout ce que racontait la section précédente, de l'agriculture au GIEC, tient dans la toute dernière minute de l'année.",
+        en:"On this scale, our species appears at 23:25 on December 31st — and everything the previous section described, from agriculture to the IPCC, fits within the very last minute of the year."},
+  cal_caption:{fr:"Les dates profondes (vie, oxygénation, extinction) sont des estimations scientifiques arrondies ; seule la conversion en calendrier — un an pour 4,54 milliards d'années — est un calcul exact.",
+        en:"The deep-time dates (life, oxygenation, extinction) are rounded scientific estimates; only the calendar conversion itself — one year for 4.54 billion years — is an exact calculation."},
+  cal_fig_alt:{fr:"Calendrier cosmique de Carl Sagan (étendu par « The Final Second »), compressant les 13,8 milliards d'années de l'univers en une année.",
+        en:"Carl Sagan's Cosmic Calendar (extended by 'The Final Second'), compressing the universe's 13.8 billion years into one year."},
+  cal_fig_note:{fr:"Illustration : le calendrier cosmique original de Sagan compresse l'âge de l'univers (13,8 Ga). Notre propre frise ci-dessous compresse seulement l'âge de la Terre (4,54 Ga) — une autre échelle.",
+        en:"Illustration: Sagan's original cosmic calendar compresses the age of the universe (13.8 Ga). Our own timeline below compresses only the age of the Earth (4.54 Ga) — a different scale."},
   a_eyebrow:{fr:"L'accélération",en:"The acceleration"},
   a_title:{fr:"Le moment où nous sommes devenus une force",en:"The moment we became a force"},
   a_p1:{fr:"Vers 1950, presque toutes les courbes de l'activité humaine se sont redressées d'un coup — population, énergie, transports, engrais, dioxyde de carbone. Les scientifiques appellent cela la Grande Accélération. C'est l'instant où une espèce est devenue une force géologique, capable de modifier l'atmosphère entière.",
@@ -413,6 +818,9 @@ const I18N = {
   sn_both:{fr:"Les deux",en:"Both"},
   sn_noise:{fr:"Le bruit (air annuel)",en:"The noise (yearly air)"},
   sn_signal:{fr:"Le signal (océan)",en:"The signal (ocean)"},
+  sn_yaxis:{fr:"anomalie (échelle relative)",en:"anomaly (relative scale)"},
+  sn_ref_note:{fr:"Échelle illustrative : ce graphique n'utilise pas encore les vraies données. Une fois les séries réelles branchées (Copernicus pour l'air, NOAA pour la chaleur océanique), l'anomalie sera calculée par rapport à une période de référence explicite, citée directement ici.",
+        en:"Illustrative scale: this chart does not yet use real data. Once the real series are connected (Copernicus for air, NOAA for ocean heat), the anomaly will be calculated against an explicit reference period, cited directly here."},
   f_eyebrow:{fr:"Le point de départ",en:"The starting point"},
   f_title:{fr:"Le futur n'est pas encore écrit",en:"The future is not yet written"},
   f_p1:{fr:"Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.",
@@ -431,6 +839,130 @@ const I18N = {
         en:"On its own, the yearly air noise invites every reading — “it got cooler, so…”. That is where misunderstandings are born."},
   sn_note_signal:{fr:"Le contenu thermique de l'océan est la vraie mesure de fond. Il ne dépend pas d'El Niño : il monte tant que nous émettons.",
         en:"Ocean heat content is the true underlying measure. It does not depend on El Niño: it rises as long as we emit."},
+
+  w_eyebrow:{fr:"L'eau",en:"Water"},
+  w_title:{fr:"Vivre sur un capital, ou sur un revenu",en:"Living off a capital, or off an income"},
+  w_p1:{fr:"Le langage courant confond deux eaux très différentes. L'eau de pluie et de rivière est un flux — un revenu qui se renouvelle chaque saison, tant qu'on ne prélève pas plus vite qu'il ne se remplit. L'eau souterraine profonde est souvent un stock — un capital accumulé sur des milliers, parfois des dizaines de milliers d'années, à une vitesse de recharge presque nulle à l'échelle d'une vie humaine. Les hydrogéologues appellent d'ailleurs son épuisement par son nom exact : le minage.",
+        en:"Everyday language blurs together two very different kinds of water. Rain and river water is a flow — a renewable income, as long as withdrawals stay below the rate of recharge. Deep groundwater is often a stock — a capital built up over thousands, sometimes tens of thousands of years, recharging at a rate close to nil within a human lifetime. Hydrogeologists even have the exact word for depleting it: mining."},
+  w_flux_h:{fr:"Le flux",en:"The flow"},
+  w_flux_p:{fr:"Pluie, rivières, ruissellement. Se renouvelle en quelques saisons. Y puiser à son rythme, c'est vivre de ses intérêts.",
+        en:"Rain, rivers, runoff. Renews within a few seasons. Drawing at its pace means living off the interest."},
+  w_stock_h:{fr:"Le stock",en:"The stock"},
+  w_stock_p:{fr:"Des nappes profondes remplies sur des millénaires. Y puiser plus vite qu'elles ne se rechargent, c'est liquider un capital — pas récolter un revenu.",
+        en:"Deep aquifers filled over millennia. Drawing faster than they recharge means liquidating a capital — not harvesting an income."},
+  w_photo_alt:{fr:"Le Dr Joseph F. Poland debout près d'un poteau téléphonique au sud-ouest de Mendota, Californie, avec des repères indiquant le niveau du sol en 1925, 1955 et 1977 — environ neuf mètres d'affaissement par compaction de l'aquifère.",
+        en:"Dr. Joseph F. Poland standing beside a telephone pole near Mendota, California, with markers showing ground level in 1925, 1955, and 1977 — about nine meters of subsidence from aquifer compaction."},
+  w_photo_note:{fr:"Le Dr Joseph F. Poland, au sud-ouest de Mendota, Californie. Les repères marquent le niveau du sol en 1925, 1955 et 1977 : environ 9 mètres d'affaissement par compaction de l'aquifère, en une vie humaine.",
+        en:"Dr. Joseph F. Poland, southwest of Mendota, California. The markers show ground level in 1925, 1955, and 1977: about nine meters of subsidence from aquifer compaction, within one human lifetime."},
+  w_p2:{fr:"L'affaissement n'est pas qu'une perte de niveau. Quand l'argile qui composait l'aquifère se compacte, elle perd pour de bon sa capacité à stocker de l'eau : l'eau, incompressible, est remplacée par de l'air, qui ne l'est pas ; les pores s'écrasent. Certains aquifères sont dits « in a state of no return ». Le coffre lui-même est brisé, pas seulement vidé.",
+        en:"Subsidence is not only a loss of elevation. When the clay that made up the aquifer compacts, it permanently loses its capacity to store water: incompressible water is replaced by compressible air, and the pores collapse. Some aquifers are said to be 'in a state of no return.' The vault itself is broken, not merely emptied."},
+  w_mex_h:{fr:"Mexico : l'eau urbaine qui s'effondre",en:"Mexico City: urban water giving way"},
+  w_mex_p:{fr:"Bâtie sur le lit d'un lac asséché, la capitale mexicaine tire environ 60 % de son eau potable d'une nappe pompée deux fois plus vite qu'elle ne se recharge, pour vingt-deux millions d'habitants. Le sol s'enfonce — jusqu'à plus de 2 cm par mois par endroits, mesuré depuis l'espace par la mission radar NISAR (NASA-ISRO). Le concept médiatique de « Day Zero », le jour où les robinets seraient à sec, trompe sur la nature du problème : pour environ un quart de la zone métropolitaine, ce jour est déjà arrivé, quartier par quartier, depuis des années — d'abord dans les quartiers pauvres, bien avant les quartiers aisés. Pas une date, une dégradation inégale.",
+        en:"Built on the bed of a drained lake, the Mexican capital draws about 60% of its drinking water from an aquifer pumped twice as fast as it recharges, for twenty-two million people. The ground is sinking — over 2 cm a month in places, measured from orbit by the NISAR radar mission (NASA-ISRO). The media concept of 'Day Zero,' the day the taps run dry, misreads the problem: for roughly a quarter of the metropolitan area, that day has already arrived, neighborhood by neighborhood, for years — first in poor neighborhoods, long before wealthy ones. Not a date. An uneven decline."},
+  w_oga_h:{fr:"L'Ogallala : l'eau agricole qui s'évapore en silence",en:"The Ogallala: farmland water fading in silence"},
+  w_oga_p:{fr:"La plus grande nappe souterraine des États-Unis, sous huit États, fournit au moins un cinquième de la récolte agricole annuelle du pays. Dans les années 1950, on la croyait sans fond ; dès 1975, son déficit annuel de pompage égalait le débit entier du fleuve Colorado. Contrairement à Mexico, il n'y a ici aucune image choc : des champs verts à perte de vue, qui semblent pouvoir durer toujours. Une crise de l'eau ne ressemble pas forcément à une crise — Mexico hurle, l'Ogallala chuchote.",
+        en:"The largest groundwater reserve in the United States, beneath eight states, supplies at least a fifth of the country's annual harvest. In the 1950s it was thought bottomless; by 1975, its annual pumping deficit already equaled the entire flow of the Colorado River. Unlike Mexico City, there is no striking image here: green fields stretching to the horizon, seeming like they could last forever. A water crisis does not always look like a crisis — Mexico City screams, the Ogallala whispers."},
+  w_jak:{fr:"À Jakarta, le même vidage de nappe se double de la montée de l'océan : la ville s'est enfoncée de plusieurs mètres depuis 1960, et près de 40 % de sa surface est déjà sous le niveau de la mer. L'Indonésie a choisi d'y répondre en construisant sa nouvelle capitale ailleurs, à Nusantara.",
+        en:"In Jakarta, the same aquifer depletion is compounded by rising seas: the city has sunk several meters since 1960, and nearly 40% of it already lies below sea level. Indonesia has chosen to respond by building its new capital elsewhere, at Nusantara."},
+  w_close:{fr:"Depuis 2002, deux satellites jumeaux — la mission GRACE de la NASA, poursuivie par GRACE-FO — pèsent l'eau souterraine depuis l'orbite, en mesurant d'infimes variations de la gravité terrestre. Ils ont cartographié le même épuisement ailleurs dans le monde : Moyen-Orient, nord-ouest de l'Inde, plaine de Chine du Nord, bassin Murray-Darling. Rien qu'en une décennie, la Central Valley californienne — celle de la photo de Poland — a perdu environ une fois et demie le volume du lac Mead, le plus grand réservoir des États-Unis. De la mire tenue par Poland en 1977 à la pesée des continents depuis l'espace aujourd'hui, le même geste se répète : rendre visible ce que l'œil ne voit pas. Le problème n'est plus qu'on ne sait pas. On sait, on mesure, on cartographie. Reste à agir.",
+        en:"Since 2002, twin satellites — NASA's GRACE mission, continued by GRACE-FO — have weighed groundwater from orbit, detecting tiny variations in Earth's gravity. They have mapped the same depletion elsewhere in the world: the Middle East, northwest India, the North China Plain, the Murray-Darling basin. In a single decade, California's Central Valley — the one in Poland's photograph — lost roughly one and a half times the volume of Lake Mead, the largest reservoir in the United States. From the leveling rod Poland held in 1977 to weighing continents from space today, the same gesture repeats: making visible what the eye cannot see. The problem is no longer that we don't know. We know, we measure, we map. What remains is to act."},
+  w_ref_note:{fr:"Sources : USGS (photographie et étude de l'affaissement du San Joaquin Valley, domaine public) ; NASA/JPL-Caltech, missions GRACE et GRACE-FO ; NASA-ISRO, mission NISAR pour l'affaissement de Mexico.",
+        en:"Sources: USGS (San Joaquin Valley subsidence photograph and study, public domain); NASA/JPL-Caltech, GRACE and GRACE-FO missions; NASA-ISRO, NISAR mission for Mexico City subsidence."},
+
+  t_eyebrow:{fr:"Points de bascule",en:"Tipping points"},
+  t_title:{fr:"La vitesse, pas le seuil",en:"Speed, not threshold"},
+  t_p1:{fr:"En 2004, le film Le Jour d'après montre un grand courant océanique s'effondrer en quelques jours, plongeant l'hémisphère nord dans une glaciation instantanée. C'est physiquement absurde. Mais le phénomène qu'il caricature est réel — et la science qui corrige l'exagération hollywoodienne aboutit, ici, à une conclusion plus pressante, pas moins.",
+        en:"In 2004, the film The Day After Tomorrow shows a major ocean current collapsing within days, plunging the northern hemisphere into instant glaciation. That is physically absurd. But the phenomenon it caricatures is real — and the science that corrects the Hollywood exaggeration arrives, here, at a more urgent conclusion, not a milder one."},
+  t_film_h:{fr:"Le film",en:"The film"},
+  t_film_p:{fr:"Effondrement en quelques jours. Glaciation soudaine et mondiale. Aucune base physique pour ni l'un ni l'autre.",
+        en:"Collapse within days. Sudden, global glaciation. No physical basis for either."},
+  t_real_h:{fr:"Le réel",en:"The real thing"},
+  t_real_p:{fr:"L'AMOC — la grande circulation qui remonte la chaleur des tropiques vers le Groenland puis plonge en eaux profondes — est un véritable point de bascule. Son affaiblissement se jouerait sur des décennies à des siècles, refroidissant l'Atlantique Nord et l'Europe pendant que la planète, elle, continuerait de se réchauffer.",
+        en:"The AMOC — the great circulation that carries heat from the tropics toward Greenland and sinks into the deep ocean — is a genuine tipping element. Its weakening would play out over decades to centuries, cooling the North Atlantic and Europe while the planet as a whole kept warming."},
+  t_rate_slow_cond:{fr:"CO₂ lent — +0,5 ppm/an",en:"Slow CO₂ — +0.5 ppm/yr"},
+  t_rate_slow_val:{fr:"stable jusqu'à +5,5 °C",en:"stable up to +5.5°C"},
+  t_rate_fast_cond:{fr:"CO₂ rapide — +2,5 à 5 ppm/an",en:"Fast CO₂ — +2.5 to 5 ppm/yr"},
+  t_rate_fast_val:{fr:"effondrement dès +2 °C",en:"collapse as low as +2°C"},
+  t_rate_now_num:{fr:"+2,6 ppm/an",en:"+2.6 ppm/yr"},
+  t_rate_now_p:{fr:"Le taux actuel d'augmentation du CO₂ à Mauna Loa (moyenne 2015-2025). On est déjà dans le régime qui, selon l'étude, fait s'effondrer l'AMOC — pas celui qui la préserve.",
+        en:"The current rate of CO₂ rise at Mauna Loa (2015-2025 average). We are already in the regime that, per the study, collapses the AMOC — not the one that preserves it."},
+  t_quote:{fr:"« Il est d'une importance critique de réduire les émissions aussi vite que possible pour limiter le risque d'un effondrement de l'AMOC. »",
+        en:"“It is of critical importance to reduce emissions as fast as possible to limit the risk of an AMOC collapse.”"},
+  t_rhythm:{fr:"Si le danger dépendait d'un seuil de température, on pourrait se dire : tant qu'on reste sous X degrés, ça va. S'il dépend de la vitesse, alors ralentir les émissions devient directement, mécaniquement, ce qui protège le système. La stabilité de l'Holocène n'a jamais été seulement un certain niveau de conditions — c'était aussi un certain rythme de changement, assez lent pour que les océans, les sociétés, les écosystèmes puissent suivre. Ce qu'on met en jeu aujourd'hui n'est pas seulement l'état stable : c'est la lenteur qui permettait de s'y adapter.",
+        en:"If the danger depended on a temperature threshold, one could say: as long as we stay under X degrees, we're fine. If it depends on speed, then slowing emissions becomes directly, mechanically, what protects the system. The Holocene's stability was never only a certain level of conditions — it was also a certain pace of change, slow enough for oceans, societies, and ecosystems to keep up. What is at stake today is not only the stable state: it is the slowness that made adapting to it possible."},
+  t_caveat:{fr:"Ces seuils reposent sur des modèles (CESM, CMIP6), pas sur des observations du futur : ce sont des projections, à lire au conditionnel. Le débat scientifique reste ouvert sur la proximité réelle du basculement — l'estimation plus ancienne de +4 °C, avec une plage reconnue de +1,4 à +8 °C (Armstrong McKay et al., 2022), n'est pas remplacée mais complétée. Et « effondrement » ne veut pas dire du jour au lendemain : c'est une transition vers un état durablement affaibli, sur des échelles de temps longues.",
+        en:"These thresholds rest on models (CESM, CMIP6), not observations of the future: they are projections, to be read in the conditional. Scientific debate remains open on how close the tipping point really is — the older +4°C estimate, with its acknowledged range of +1.4 to +8°C (Armstrong McKay et al., 2022), is not replaced but supplemented. And 'collapse' does not mean overnight: it is a transition toward a durably weakened state, over long timescales."},
+  t_enso_h:{fr:"Un même motif, ailleurs : le super El Niño 2026-2027",en:"The same pattern, elsewhere: the 2026-2027 super El Niño"},
+  t_enso_p:{fr:"Au cours de 2026, un El Niño d'une intensité inédite depuis le début des mesures directes, dans les années 1950, s'est développé dans le Pacifique. Une étude parue dans Nature Communications (Xue et al., décembre 2025) alerte sur un risque distinct : les El Niño de très forte intensité augmentent la probabilité de « changements de régime » régionaux — des basculements de température, d'humidité des sols et de conditions océaniques susceptibles de persister des années, voire des décennies, dans des régions vulnérables comme l'Amazonie, l'Afrique de l'Est ou le continent maritime indonésien. Persistant ne veut pas dire permanent ; probabilité accrue ne veut pas dire certitude. Mais l'enseignement rejoint celui de l'AMOC : le danger n'est pas dans la violence d'un épisode isolé, mais dans sa capacité à faire basculer, ici et là, un système déjà fragilisé hors de l'état stable dans lequel les sociétés humaines se sont construites.",
+        en:"During 2026, an El Niño of an intensity unmatched since direct measurements began in the 1950s developed in the Pacific. A study published in Nature Communications (Xue et al., December 2025) warns of a distinct risk: very strong El Niño events increase the probability of regional 'regime shifts' — lasting changes in temperature, soil moisture, and ocean conditions that can persist for years, even decades, in vulnerable regions such as the Amazon, East Africa, or the Maritime Continent of Indonesia. Persistent does not mean permanent; increased probability does not mean certainty. But the lesson echoes the AMOC's: the danger lies not in the violence of a single episode, but in its capacity to tip an already-destabilized system, here and there, out of the stable state human societies were built within."},
+  t_ref_note:{fr:"Sources : van Westen, Börner & Dijkstra, « Failure to track a stable AMOC state under rapid climate change », Nature Climate Change (2026) ; Armstrong McKay et al., Science (2022) ; Xue, Geng, Jin et al., « Super El Niño events drive climate regime shifts with enhanced risks under global warming », Nature Communications (2025).",
+        en:"Sources: van Westen, Börner & Dijkstra, “Failure to track a stable AMOC state under rapid climate change,” Nature Climate Change (2026); Armstrong McKay et al., Science (2022); Xue, Geng, Jin et al., “Super El Niño events drive climate regime shifts with enhanced risks under global warming,” Nature Communications (2025)."},
+
+  i_eyebrow:{fr:"Infrastructures",en:"Infrastructure"},
+  i_title:{fr:"Conçu pour un climat qui n'existe plus",en:"Built for a climate that no longer exists"},
+  i_p1:{fr:"Le nucléaire est une des réponses bas-carbone au réchauffement. Mais nos centrales, comme la plupart de nos infrastructures, ont été conçues pour le climat stable de l'Holocène — et rencontrent un monde qui ne l'est plus. L'été 2026 en offre une illustration précise, sans dramatisation : ce n'est pas un problème de sûreté, c'est un problème de fiabilité.",
+        en:"Nuclear power is one of the low-carbon responses to warming. But our power plants, like most of our infrastructure, were designed for the stable climate of the Holocene — and are meeting a world that no longer is. The summer of 2026 offers a precise illustration, without dramatization: this is not a safety problem, it is a reliability problem."},
+  i_heat_h:{fr:"Chaleur et sécheresse",en:"Heat and drought"},
+  i_heat_p:{fr:"Eau de source trop chaude pour refroidir les réacteurs, et interdiction réglementaire de rejeter une eau trop chaude, pour protéger les écosystèmes en aval. L'été 2026 a vu un record d'indisponibilité du parc nucléaire français lié à la sécheresse et à la canicule — un déficit de production nucléaire de 15,6 % un dimanche d'août.",
+        en:"Source water too warm to cool reactors, and regulatory limits on discharging overly warm water, to protect downstream ecosystems. The summer of 2026 saw a record level of unavailability across the French nuclear fleet linked to drought and heat — a nuclear output deficit of 15.6% on one Sunday in August."},
+  i_jelly_h:{fr:"Biologie : les méduses",en:"Biology: jellyfish"},
+  i_jelly_p:{fr:"Une mer plus chaude — combinée à la surpêche et à la pollution plastique — favorise la prolifération des méduses. Le 11 août 2026, un essaim a bouché les stations de pompage d'eau de mer de la centrale de Gravelines, la plus grande d'Europe de l'Ouest, mettant trois réacteurs à l'arrêt automatique. Un incident quasi identique s'était déjà produit un an plus tôt, presque jour pour jour, malgré les mesures prises entre-temps.",
+        en:"Warmer seas — combined with overfishing and plastic pollution — favor jellyfish blooms. On August 11, 2026, a swarm clogged the seawater pumping stations at Gravelines, the largest nuclear plant in Western Europe, tripping three reactors into automatic shutdown. A nearly identical incident had already occurred a year earlier, almost to the day, despite measures taken in between."},
+  i_elsewhere:{fr:"Le phénomène n'est pas propre à la France : la centrale d'Oskarshamn, en Suède, a connu un arrêt de trois jours en 2013 après un épisode similaire ; celle de Torness, en Écosse, en 2011 puis en 2021.",
+        en:"The phenomenon is not unique to France: the Oskarshamn plant in Sweden had a three-day shutdown in 2013 after a similar episode; Torness in Scotland, in 2011 and again in 2021."},
+  i_safety:{fr:"Ce n'est pas un problème de sûreté : les arrêts sont des mises à l'arrêt automatiques de précaution, sans danger pour l'installation ni pour l'environnement. C'est un problème de fiabilité et de production. Temporaire, réversible — le redémarrage prend quelques jours. Cela n'annule pas l'intérêt climatique du nucléaire ; cela révèle une vulnérabilité à intégrer dans sa conception.",
+        en:"This is not a safety issue: the shutdowns are automatic, precautionary, with no danger to the plant or the environment. It is a reliability and output problem. Temporary, reversible — restart takes a few days. It does not cancel out nuclear power's climate value; it reveals a vulnerability to be designed for."},
+  i_question:{fr:"La question reste ouverte, et sérieuse des deux côtés : l'adaptation peut-elle suffire — refroidissement en circuit fermé moins dépendant du débit des rivières, protections anti-méduses, choix d'emplacement — ou bien est-ce une contrainte de fond qui plafonnera la fiabilité du nucléaire dans un climat qui continue de se réchauffer ? Rien n'est tranché. Le nucléaire reste ce qu'il est : sans émissions de gaz à effet de serre, coûteux, et de plus en plus sensible au climat qu'il aide pourtant à combattre.",
+        en:"The question stays open, and serious on both sides: can adaptation be enough — closed-loop cooling less dependent on river flow, anti-jellyfish barriers, site selection — or is this a deeper constraint that will cap nuclear reliability in a warming climate? Nothing is settled. Nuclear power remains what it is: free of greenhouse gas emissions, costly, and increasingly sensitive to the climate it nonetheless helps fight."},
+  i_ref_note:{fr:"Chiffres rapportés depuis la couverture de l'été 2026 (EDF, presse spécialisée) ; à recouper auprès des sources primaires au moment de la publication.",
+        en:"Figures reported from summer 2026 coverage (EDF, specialized press); to be cross-checked against primary sources before publication."},
+
+  sp_eyebrow:{fr:"Une image",en:"An image"},
+  sp_title:{fr:"Une spirale, pas une ligne",en:"A spiral, not a line"},
+  sp_p1:{fr:"En 2016, le climatologue Ed Hawkins (Université de Reading, auteur principal du sixième rapport du GIEC) a proposé une autre manière de montrer la température mondiale : une spirale plutôt qu'une ligne. Un tour par année, les mois disposés en cercle, le tracé qui s'éloigne du centre à mesure que la température grimpe. Lente et régulière au début du vingtième siècle, la spirale jaillit vers le bord dans les dernières décennies. Elle ne remplace pas le graphique signal contre bruit de tout à l'heure — elle le fait sentir, sans un chiffre à lire.",
+        en:"In 2016, climatologist Ed Hawkins (University of Reading, a lead author of the IPCC's sixth assessment report) proposed another way to show global temperature: a spiral instead of a line. One loop per year, the months arranged in a circle, the trace moving outward as temperature climbs. Slow and steady in the early twentieth century, the spiral surges toward the edge in recent decades. It does not replace the signal-versus-noise chart from earlier — it makes it felt, without a number to read."},
+  sp_watch:{fr:"regarder",en:"watch"},
+  sp_nasa_h:{fr:"Version NASA",en:"NASA version"},
+  sp_nasa_p:{fr:"Scientific Visualization Studio, données GISTEMP, 1880-2022.",en:"Scientific Visualization Studio, GISTEMP data, 1880-2022."},
+  sp_hawkins_h:{fr:"Versions d'Ed Hawkins",en:"Ed Hawkins's versions"},
+  sp_hawkins_p:{fr:"Mises à jour régulièrement ; existe aussi en CO₂ et en étendue de glace de mer arctique.",
+        en:"Regularly updated; also available for CO₂ and Arctic sea ice extent."},
+  sp_ref_note:{fr:"Visualisation et méthode : Ed Hawkins, University of Reading. Version vidéo officielle : NASA Scientific Visualization Studio.",
+        en:"Visualization and method: Ed Hawkins, University of Reading. Official video version: NASA Scientific Visualization Studio."},
+
+  n_eyebrow:{fr:"L'optimisme exigeant",en:"A demanding optimism"},
+  n_title:{fr:"Un optimisme qui a passé le tri",en:"An optimism that survived the sorting"},
+  n_p1:{fr:"On pense d'ordinaire la nature comme quelque chose à protéger. Il faut aussi penser à comment elle peut nous protéger, elle. C'est la promesse des solutions fondées sur la nature — et elle est mesurée, pas seulement espérée.",
+        en:"We usually think of nature as something to protect. We should also think about how it can protect us. That is the promise of nature-based solutions — and it is measured, not just hoped for."},
+  n_stat1_num:{fr:"jusqu'à −10 °C",en:"up to −10°C"},
+  n_stat1_p:{fr:"Medellín, Colombie : plus de 800 000 arbres et des corridors verts le long des rues et rivières font baisser la température dans les zones ombragées.",
+        en:"Medellín, Colombia: over 800,000 trees and green corridors along streets and rivers lower temperatures in shaded areas."},
+  n_stat2_num:{fr:"~4 000 emplois",en:"~4,000 jobs"},
+  n_stat2_p:{fr:"Kigali, Rwanda : la restauration des zones humides du parc Nyandungu absorbe et filtre l'eau des crues, après des inondations répétées.",
+        en:"Kigali, Rwanda: restoring the wetlands of Nyandungu Park absorbs and filters floodwater, after repeated flooding."},
+  n_stat3_num:{fr:"35 000 acres",en:"35,000 acres"},
+  n_stat3_p:{fr:"Ouest américain : brûlages dirigés et éclaircissage menés par des communautés tribales — une forêt plus résistante au feu, un approvisionnement en eau protégé.",
+        en:"American West: controlled burns and thinning led by tribal communities — a fire-resilient forest, a protected water supply."},
+  n_ratio1_num:{fr:"1 $ → 30 $",en:"$1 → $30"},
+  n_ratio1_p:{fr:"pour chaque dollar investi dans la restauration de la nature, trente sont dépensés à la détruire.",
+        en:"for every dollar invested in restoring nature, thirty are spent destroying it."},
+  n_ratio2_num:{fr:"1 $ → 8 $",en:"$1 → $8"},
+  n_ratio2_p:{fr:"chaque dollar investi dans des solutions fondées sur la nature peut rapporter jusqu'à huit dollars de bénéfices.",
+        en:"every dollar invested in nature-based solutions can return up to eight dollars in benefits."},
+  n_quote:{fr:"« Ce qu'il faut, ce n'est pas seulement du financement — c'est un changement d'état d'esprit. »",
+        en:"“What's needed isn't just financing — it's a change in mindset.”"},
+  n_quote_cite:{fr:"Ani Dasgupta, PDG du World Resources Institute",en:"Ani Dasgupta, President and CEO, World Resources Institute"},
+  n_caveat:{fr:"Ce plaidoyer vient d'une organisation qui promeut ces solutions — le fond est solide et sourcé, mais le genre reste un argumentaire. Et les solutions fondées sur la nature ne sont qu'un complément à la réduction des émissions : jamais un substitut, sous peine de devenir un alibi plutôt qu'une obligation.",
+        en:"This case comes from an organization that promotes these solutions — the substance is solid and sourced, but the genre remains advocacy. And nature-based solutions are only a complement to cutting emissions: never a substitute, on pain of becoming an alibi instead of an obligation."},
+  n_china_h:{fr:"La Chine : le plus grand reboisement de l'histoire, et ses leçons",en:"China: the largest reforestation in history, and its lessons"},
+  n_china_p:{fr:"Depuis 1978, le programme chinois des Trois-Nords a planté environ 78 milliards d'arbres, faisant passer la couverture forestière du pays de 10 % en 1949 à environ 25 % en 2024. De vrais succès : dunes stabilisées, tempêtes de sable en recul d'environ un cinquième entre 2009 et 2014. Mais deux effets inattendus se sont révélés. D'abord localement : les arbres boivent deux à trois fois plus d'eau que la végétation native qu'ils remplacent — dans le sud-ouest du pays, le pompage lié au reboisement pourrait représenter jusqu'à 10,7 % de l'eau disponible de la région ; sur le plateau de Lœss, les nappes reculent de un à deux mètres par an dans les bassins les plus reboisés. Ensuite à l'échelle continentale : une étude de 2026 montre que l'humidité relâchée par ces forêts est transportée par les vents sur plus de 6 400 kilomètres avant de retomber — redistribuant les pluies vers des régions parfois très éloignées, sans que cela ait été anticipé. On a combattu la désertification en créant, ailleurs, un nouveau stress hydrique.",
+        en:"Since 1978, China's Three-North Shelterbelt program has planted roughly 78 billion trees, raising the country's forest cover from about 10% in 1949 to roughly 25% in 2024. Real successes: dunes stabilized, sandstorm frequency down by about a fifth between 2009 and 2014. But two unintended effects emerged. First, locally: trees drink two to three times more water than the native vegetation they replace — in the southwest, reforestation-linked pumping could account for up to 10.7% of the region's available water; on the Loess Plateau, water tables drop one to two meters a year in the most heavily reforested basins. Second, at a continental scale: a 2026 study shows that moisture released by these forests travels over 6,400 kilometers on the wind before falling as rain — redistributing rainfall toward regions sometimes very far away, in ways no one had anticipated. Desertification was fought by creating, elsewhere, a new water stress."},
+  n_lesson:{fr:"La leçon vient de la science elle-même : là où le reboisement a fonctionné, l'approche était adaptée aux conditions locales — parfois, restaurer une prairie vaut mieux que planter des arbres. Le programme a évolué en ce sens. Ni triomphe ni échec : un apprentissage. Le message n'est pas « n'agissez pas », mais « agissez avec discernement ».",
+        en:"The lesson comes from the science itself: where reforestation worked, the approach was adapted to local conditions — sometimes restoring grassland beats planting trees. The program has evolved in that direction. Neither triumph nor failure: a learning curve. The message is not 'don't act,' but 'act with discernment.'"},
+  n_close:{fr:"Seule, la promesse du WRI risquerait de verser dans le solutionnisme — plantons, la nature nous sauvera. Seule, la leçon chinoise risquerait de verser dans le fatalisme — même les solutions échouent. Ensemble, elles disent la même chose que tout ce qui précède ici : le savoir existe, la difficulté est de bien agir avec. Un espoir qui a passé le tri est plus solide qu'un espoir qui l'évite.",
+        en:"On its own, the WRI's promise would risk tipping into solutionism — plant trees, nature will save us. On its own, China's lesson would risk tipping into fatalism — even the solutions fail. Together, they say the same thing as everything that came before here: the knowledge exists, the difficulty is acting well with it. A hope that has survived the sorting is more solid than a hope that avoids it."},
+  n_ref_note:{fr:"Sources : Dasgupta, World Resources Institute (2026) ; Xiao, Xiao & Sun, Scientific Reports (2020) ; étude 2026 sur la redistribution des pluies, Earth's Future (référence exacte à vérifier) ; Cao et al., Ambio (2011).",
+        en:"Sources: Dasgupta, World Resources Institute (2026); Xiao, Xiao & Sun, Scientific Reports (2020); 2026 study on rainfall redistribution, Earth's Future (exact reference to verify); Cao et al., Ambio (2011)."},
 };
 
 let LANG = 'fr';
@@ -444,26 +976,37 @@ function applyLang(){
     const k = el.getAttribute('data-t');
     if(I18N[k]) el.textContent = I18N[k][LANG];
   });
-  buildTimeline(); buildLedger(); drawChart(currentView); updateNote();
+  document.querySelectorAll('[data-t-alt]').forEach(el=>{
+    const k = el.getAttribute('data-t-alt');
+    if(I18N[k]) el.alt = I18N[k][LANG];
+  });
+  renderOriginTimeline(); renderHoloceneTimeline(); buildCalendar(); buildCalFinal(); updateCalFigure(); buildLedger(); drawChart(currentView); updateNote();
 }
 
-/* Timeline */
-let tlActive = 0;
-function buildTimeline(){
-  const nodes = document.getElementById('tlNodes');
-  nodes.innerHTML = '';
-  TL.forEach((d,i)=>{
-    const b = document.createElement('button');
-    b.className = 'tl-node' + (i===tlActive?' active':'');
-    b.innerHTML = `<span class="tl-dot"></span><span class="tl-when">${d.when[LANG]}</span>`;
-    b.onclick = ()=>{ tlActive=i; buildTimeline(); };
-    nodes.appendChild(b);
-  });
-  document.getElementById('tlFill').style.width = (tlActive/(TL.length-1)*100)+'%';
-  const d = TL[tlActive];
-  document.getElementById('tlPanel').innerHTML =
-    `<span class="tl-year">${d.year[LANG]}</span><h3>${d.title[LANG]}</h3><p>${d.text[LANG]}</p>`;
+/* Timeline (factory: one instance per section) */
+function makeTimeline(data, ids){
+  let active = 0;
+  function render(){
+    const nodesEl = document.getElementById(ids.nodes);
+    nodesEl.innerHTML = '';
+    data.forEach((d,i)=>{
+      const b = document.createElement('button');
+      b.className = 'tl-node' + (i===active?' active':'');
+      b.innerHTML = `<span class="tl-dot"></span><span class="tl-when">${d.when[LANG]}</span>`;
+      b.onclick = ()=>{ active=i; render(); };
+      nodesEl.appendChild(b);
+    });
+    document.getElementById(ids.fill).style.width = (active/(data.length-1)*100)+'%';
+    const d = data[active];
+    const watchLabel = LANG==='fr' ? "voir l'extrait" : 'watch the clip';
+    const linkMark = d.link ? `<a class="tl-watch" href="${d.link}" target="_blank" rel="noopener">▸ ${watchLabel}</a>` : '';
+    document.getElementById(ids.panel).innerHTML =
+      `<span class="tl-year">${d.year[LANG]}</span><h3>${d.title[LANG]}</h3><p>${d.text[LANG]}</p>${linkMark}`;
+  }
+  return render;
 }
+const renderOriginTimeline = makeTimeline(TL_ORIGIN, {fill:'tlFillOrigin', nodes:'tlNodesOrigin', panel:'tlPanelOrigin'});
+const renderHoloceneTimeline = makeTimeline(TL, {fill:'tlFill', nodes:'tlNodes', panel:'tlPanel'});
 
 /* Ledger */
 function buildLedger(){
@@ -483,15 +1026,73 @@ function buildLedger(){
   observeLedger();
 }
 
+/* Cosmic calendar */
+function buildCalendar(){
+  const track = document.getElementById('calTrack');
+  track.innerHTML = '';
+  CAL_MAIN.forEach((d,i)=>{
+    const m = document.createElement('div');
+    m.className = 'cal-marker';
+    m.style.left = calPercent(d.yearsAgo) + '%';
+    const side = i % 2 === 0 ? 'above' : 'below';
+    m.innerHTML = `<span class="cal-marker-label ${side}">${d.when[LANG]} — ${d.label[LANG]}</span>`;
+    track.appendChild(m);
+  });
+  const months = document.getElementById('calMonths');
+  months.innerHTML = '';
+  const NAMES = LANG==='fr'
+    ? ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc']
+    : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const STARTS = [0,31,59,90,120,151,181,212,243,273,304,334];
+  NAMES.forEach((name,i)=>{
+    const t = document.createElement('span');
+    t.className = 'cal-month-tick';
+    t.style.left = (STARTS[i]/365*100) + '%';
+    t.textContent = name;
+    months.appendChild(t);
+  });
+}
+function buildCalFinal(){
+  const box = document.getElementById('calFinal');
+  box.innerHTML = '';
+  CAL_FINAL.forEach(d=>{
+    const row = document.createElement('div');
+    row.className = 'ledger-row seen';
+    row.innerHTML = `<div class="ledger-year">${d.clock[LANG]}</div>
+      <div class="ledger-what">${d.what[LANG]}</div>`;
+    box.appendChild(row);
+  });
+}
+
+/* Cosmic calendar figure (credit + caption) */
+function updateCalFigure(){
+  const img = document.getElementById('calFigImg');
+  img.alt = t('cal_fig_alt');
+  const cap = document.getElementById('calFigCaption');
+  cap.innerHTML = `${t('cal_fig_note')}<br>&#8220;Cosmic Calendar (extended by &#8216;The Final Second&#8217;)&#8221; — Efbrazil, `
+    + `<a href="https://commons.wikimedia.org/wiki/File:Cosmic_Calendar_(extended_by_%22The_Final_Second%22).png" target="_blank" rel="noopener">Wikimedia Commons</a>, `
+    + `<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0</a>.`;
+}
+
 /* Chart */
 let currentView = 'both';
 function drawChart(view){
   currentView = view;
   const svg = document.getElementById('snChart');
-  const W=800,H=400,padL=54,padR=20,padT=24,padB=46;
+  const W=800,H=400,padL=64,padR=20,padT=24,padB=46;
   const x = i => padL + i*(W-padL-padR)/(YEARS.length-1);
   const y = v => padT + (1-v)*(H-padT-padB);
   let out = '';
+  // y-axis gridlines + ticks
+  const Y_TICKS = [0,0.25,0.5,0.75,1];
+  Y_TICKS.forEach(v=>{
+    const yy = y(v).toFixed(1);
+    const label = v.toFixed(2).replace(/\.00$/,'').replace(/0$/,'') || '0';
+    out += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="rgba(111,168,220,0.10)" stroke-width="1"/>`;
+    out += `<text x="${padL-10}" y="${(y(v)+4).toFixed(1)}" fill="#56658a" font-size="11" font-family="Courier New, monospace" text-anchor="end">${(LANG==='fr'?label.replace('.',','):label)}</text>`;
+  });
+  const axisMidY = (padT+(H-padT-padB)/2).toFixed(1);
+  out += `<text x="16" y="${axisMidY}" fill="#56658a" font-size="10.5" font-family="Courier New, monospace" text-anchor="middle" transform="rotate(-90 16 ${axisMidY})">${t('sn_yaxis')}</text>`;
   // axes
   out += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="rgba(111,168,220,0.25)" stroke-width="1"/>`;
   out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="rgba(111,168,220,0.25)" stroke-width="1"/>`;
@@ -507,7 +1108,6 @@ function drawChart(view){
   // legend
   if(view==='both'||view==='noise') out += `<circle cx="${padL+6}" cy="${padT+2}" r="4" fill="#8fa0bd"/><text x="${padL+16}" y="${padT+6}" fill="#8fa0bd" font-size="12" font-family="Courier New, monospace">${LANG==='fr'?'air (annuel)':'air (yearly)'}</text>`;
   if(view==='both'||view==='signal') out += `<circle cx="${padL+150}" cy="${padT+2}" r="4" fill="#e8b04b"/><text x="${padL+160}" y="${padT+6}" fill="#e8b04b" font-size="12" font-family="Courier New, monospace">${LANG==='fr'?'océan (cumulé)':'ocean (accumulated)'}</text>`;
-  out += `<text x="${padL-8}" y="${padT+4}" fill="#56658a" font-size="10" font-family="Courier New, monospace" text-anchor="end">+</text>`;
   svg.innerHTML = out;
 }
 function updateNote(){
@@ -521,6 +1121,29 @@ document.querySelectorAll('.lang-toggle button').forEach(b=>{
     b.classList.add('active'); LANG=b.dataset.lang; applyLang();
   };
 });
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+function openLightbox(src, alt){
+  lightboxImg.src = src;
+  lightboxImg.alt = alt;
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden','false');
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  lightboxImg.src = '';
+}
+document.getElementById('calFigImg').addEventListener('click', ()=>{
+  openLightbox('assets/cosmic-calendar-sagan-large.png', document.getElementById('calFigImg').alt);
+});
+document.querySelectorAll('.figure img[data-full]').forEach(img=>{
+  img.addEventListener('click', ()=> openLightbox(img.dataset.full, img.alt));
+});
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e=>{ if(e.target===lightbox) closeLightbox(); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') closeLightbox(); });
+
 document.getElementById('snToggle').addEventListener('click', e=>{
   if(e.target.tagName!=='BUTTON') return;
   document.querySelectorAll('#snToggle button').forEach(x=>x.classList.remove('active'));
