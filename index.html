@@ -111,16 +111,66 @@
   p.body { max-width: 54ch; margin: 0 auto 18px; color: var(--ink); }
   .dim { color: var(--ink-dim); }
 
-  /* Hero */
+  /* ---------- Hero: the Voyager plate ---------- */
+  /* The dot is set apart not by being brighter, but by being framed as an
+     observation: the scattered-light beam it actually sits in, sighting marks
+     on the plate edges, and a data stamp. */
+  .plate {
+    position: relative; width: min(560px, 84vw); height: min(316px, 52vw);
+    margin: 0 auto 40px; border: 1px solid var(--line); border-radius: 3px;
+    overflow: hidden; background: linear-gradient(178deg, rgba(12,20,40,0.5), rgba(7,11,24,0.82));
+  }
+  /* the band of sunlight scattered in Voyager's optics, where the dot happens to fall */
+  .plate-beam {
+    position: absolute; inset: -32%;
+    background: linear-gradient(101deg,
+      transparent 36%, rgba(232,176,75,0.055) 43%, rgba(169,204,232,0.13) 49.5%,
+      rgba(232,176,75,0.055) 56%, transparent 63%);
+    filter: blur(7px);
+  }
+  .plate-dot-wrap { position: absolute; left: 57%; top: 45%; transform: translate(-50%,-50%); }
   .hero-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--pale-dot); margin: 0 auto 40px;
-    box-shadow: 0 0 22px 4px rgba(111,168,220,0.55);
+    width: 7px; height: 7px; border-radius: 50%; background: var(--pale-dot);
+    box-shadow: 0 0 20px 5px rgba(111,168,220,0.6);
     animation: breathe 6s ease-in-out infinite;
+  }
+  .plate-ring {
+    position: absolute; left: 50%; top: 50%; width: 46px; height: 46px;
+    transform: translate(-50%,-50%); border: 1px solid rgba(111,168,220,0.34);
+    border-radius: 50%; animation: ringPulse 6s ease-in-out infinite;
   }
   @keyframes breathe {
     0%,100% { transform: scale(1); opacity: .9; }
     50% { transform: scale(1.35); opacity: 1; }
+  }
+  @keyframes ringPulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: .5; }
+    50% { transform: translate(-50%,-50%) scale(1.13); opacity: .85; }
+  }
+  /* sighting marks on the plate edges, aligned to the dot */
+  .plate-tick { position: absolute; background: rgba(111,168,220,0.45); }
+  .plate-tick.top { left: 57%; top: 0; width: 1px; height: 11px; }
+  .plate-tick.bottom { left: 57%; bottom: 0; width: 1px; height: 11px; }
+  .plate-tick.left { top: 45%; left: 0; height: 1px; width: 11px; }
+  .plate-tick.right { top: 45%; right: 0; height: 1px; width: 11px; }
+  .plate-stamp {
+    position: absolute; left: 14px; bottom: 12px; font-family: var(--mono);
+    font-size: 9.5px; letter-spacing: 0.13em; color: var(--ink-faint);
+    text-transform: uppercase; text-align: left; line-height: 1.7;
+  }
+  @media (max-width: 560px) { .plate-stamp { font-size: 8px; left: 10px; bottom: 9px; } }
+
+  /* Sagan's words: the page's thesis, in the voice that shaped it */
+  .sagan {
+    max-width: 44ch; margin: 34px auto 0; font-family: var(--display);
+    font-size: clamp(1.15rem, 2.3vw, 1.62rem); line-height: 1.5;
+    font-style: italic; color: var(--ink); text-wrap: balance;
+  }
+  .sagan .frag2 { display: block; margin-top: 14px; color: var(--pale-glow); }
+  .sagan-cite {
+    display: block; margin-top: 20px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.17em; text-transform: uppercase; color: var(--ink-faint);
+    font-style: normal;
   }
   .hero-sub {
     margin-top: 34px; font-family: var(--mono); font-size: 12px;
@@ -223,6 +273,14 @@
     color: var(--ink-dim); text-transform: uppercase; }
   .cal-marker-label.above { bottom: 16px; }
   .cal-marker-label.below { top: 16px; }
+  /* keep the end labels inside the track instead of hanging off the page */
+  .cal-marker:first-child .cal-marker-label { left: 0; transform: none; text-align: left; }
+  .cal-marker:last-child .cal-marker-label { left: auto; right: 0; transform: none; text-align: right; }
+  @media (max-width: 760px) {
+    .cal-marker-label { white-space: normal; width: 78px; font-size: 8.5px; line-height: 1.35; }
+    .cal-marker-label.above { bottom: 14px; }
+    .cal-marker-label.below { top: 14px; }
+  }
   .cal-months { position: relative; height: 16px; margin-top: 6px; }
   .cal-month-tick { position: absolute; top: 0; transform: translateX(-50%);
     font-family: var(--mono); font-size: 9px; color: var(--ink-faint); text-transform: uppercase; }
@@ -372,10 +430,29 @@
 
 <!-- HERO -->
 <section id="s-hero">
-  <div class="hero-dot"></div>
   <div class="eyebrow"><span class="num">◦</span>&nbsp;&nbsp;<span data-t="hero_eyebrow">Un point dans le noir</span></div>
+
+  <div class="plate" role="img" data-t-aria="hero_plate_aria">
+    <div class="plate-beam"></div>
+    <div class="plate-tick top"></div>
+    <div class="plate-tick bottom"></div>
+    <div class="plate-tick left"></div>
+    <div class="plate-tick right"></div>
+    <div class="plate-dot-wrap">
+      <div class="plate-ring"></div>
+      <div class="hero-dot"></div>
+    </div>
+    <div class="plate-stamp" data-t="hero_stamp">Voyager 1 · 14 février 1990 · 6,0 milliards de km</div>
+  </div>
+
   <h1 data-t="hero_title">Point de départ</h1>
-  <p class="lede" data-t="hero_lede">Tout ce que nous connaissons, tout ce que nous avons été, sur un grain de lumière suspendu dans l'obscurité.</p>
+
+  <blockquote class="sagan">
+    <span data-t="hero_quote1">« Regardez encore ce point. C'est ici. C'est chez nous. C'est nous. »</span>
+    <span class="frag2" data-t="hero_quote2">« … un grain de poussière suspendu dans un rayon de soleil. »</span>
+    <cite class="sagan-cite" data-t="hero_quote_cite">Carl Sagan · Pale Blue Dot, 1994 — extraits</cite>
+  </blockquote>
+
   <div class="hero-sub" data-t="hero_sub">La Terre · son histoire · notre empreinte</div>
   <div class="scroll-cue" data-t="scroll">défiler</div>
 </section>
@@ -773,8 +850,16 @@ const OCEAN = [0.30,0.36,0.41,0.47,0.52,0.57,0.63,0.70,0.78,0.86,0.93]; // monot
 const I18N = {
   hero_eyebrow:{fr:"Un point dans le noir",en:"A point in the dark"},
   hero_title:{fr:"Point de départ",en:"Starting Point"},
-  hero_lede:{fr:"Tout ce que nous connaissons, tout ce que nous avons été, sur un grain de lumière suspendu dans l'obscurité.",
-             en:"Everything we know, everything we have ever been, on a mote of light suspended in the dark."},
+  hero_plate_aria:{fr:"Reconstitution graphique du cliché de Voyager 1 : la Terre en point bleu pâle, prise dans une bande de lumière solaire diffusée par l'optique de la sonde.",
+             en:"Graphic reconstruction of the Voyager 1 image: Earth as a pale blue dot, caught in a band of sunlight scattered inside the probe's optics."},
+  hero_stamp:{fr:"Voyager 1 · 14 février 1990 · 6,0 milliards de km",
+             en:"Voyager 1 · 14 February 1990 · 6.0 billion km"},
+  hero_quote1:{fr:"« Regardez encore ce point. C'est ici. C'est chez nous. C'est nous. »",
+             en:"“Look again at that dot. That's here. That's home. That's us.”"},
+  hero_quote2:{fr:"« … un grain de poussière suspendu dans un rayon de soleil. »",
+             en:"“… a mote of dust suspended in a sunbeam.”"},
+  hero_quote_cite:{fr:"Carl Sagan · Pale Blue Dot, 1994 — extraits",
+             en:"Carl Sagan · Pale Blue Dot, 1994 — excerpts"},
   hero_sub:{fr:"La Terre · son histoire · notre empreinte",en:"The Earth · its history · our footprint"},
   scroll:{fr:"défiler",en:"scroll"},
   o_eyebrow:{fr:"Origine",en:"Origin"},
@@ -979,6 +1064,10 @@ function applyLang(){
   document.querySelectorAll('[data-t-alt]').forEach(el=>{
     const k = el.getAttribute('data-t-alt');
     if(I18N[k]) el.alt = I18N[k][LANG];
+  });
+  document.querySelectorAll('[data-t-aria]').forEach(el=>{
+    const k = el.getAttribute('data-t-aria');
+    if(I18N[k]) el.setAttribute('aria-label', I18N[k][LANG]);
   });
   renderOriginTimeline(); renderHoloceneTimeline(); buildCalendar(); buildCalFinal(); updateCalFigure(); buildLedger(); drawChart(currentView); updateNote();
 }
