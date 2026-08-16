@@ -67,36 +67,51 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 
 ### Sections de la page (dans l'ordre, ancrées par id)
 
-1. `s-hero` — accroche, point bleu pâle
+1. `s-hero` — accroche, point bleu pâle (plaque Voyager 1, extraits de Sagan)
 2. `s-origin` — origine cosmique/géologique de la Terre
 3. `s-holocene` — la fenêtre climatique stable (+ timeline interactive `TL`)
-4. `s-accel` — la Grande Accélération (~1950)
-5. `s-ledger` — le registre savoir/action (+ liste `LEDGER`, cœur de la thèse éditoriale)
-6. `s-signal` — graphique signal vs bruit (air vs océan), interactif via `drawChart()`
-7. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
+4. `s-calendar` — le calendrier cosmique (4,54 Ga en un an, image + lightbox)
+5. `s-accel` — la Grande Accélération (~1950)
+6. `s-ledger` — le registre savoir/action (+ liste `LEDGER`, cœur de la thèse éditoriale)
+7. `s-signal` — graphique signal vs bruit (air vs océan), interactif via `drawChart()`
+8. `s-water` — flux vs stock de l'eau (photo Poland/USGS)
+9. `s-tipping` — points de bascule (AMOC, régime shift)
+10. `s-infra` — infrastructures conçues pour l'Holocène (nucléaire et canicule)
+11. `s-spiral` — la spirale climatique (image NASA SVS + liens)
+12. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
+13. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
 
 La nav `.rail` à gauche et le scroll-reveal (`IntersectionObserver`) sont générés à
 partir de ces mêmes sections ; ajouter une section implique de l'ajouter aussi au `.rail`.
 
-## Données — état actuel : illustratif, pas réel
+## Données — état actuel : séries réelles et sourcées
 
-Les séries `AIR` et `OCEAN` (2016–2026) dans le script sont **explicitement stylisées**
-pour illustrer la forme signal/bruit, pas des mesures réelles. Ne pas les présenter
-comme des données officielles dans le texte ou les légendes tant qu'elles n'ont pas été
-remplacées par de vraies séries sourcées. Sources prévues (voir README) :
+Le graphique signal/bruit utilise depuis le 15 août 2026 de **vraies mesures**, années
+civiles complètes 2005–2025 (les deux constantes `AIR_C` et `OCEAN_J` du script, avec
+leur URL de téléchargement en commentaire) :
 
-- Air (bruit annuel) → Copernicus / C3S
-- Chaleur océanique (signal) → NOAA OHC
+- Air (bruit annuel) → **NASA GISTEMP v4**, colonne J-D, en °C par rapport à la moyenne
+  1951–1980. Copernicus/C3S était le choix initialement prévu ; GISTEMP a été retenu
+  parce qu'il est directement téléchargeable en CSV stable et qu'il est déjà la source
+  de la spirale climatique de la section `s-spiral` — les deux visuels reposent donc
+  sur la même série.
+- Chaleur océanique (signal) → **NOAA NCEI**, contenu thermique 0–2000 m, série annuelle,
+  en 10²² J par rapport à la climatologie 1955–2006 (Levitus et al., 2012). La fenêtre
+  commence en 2005 parce que c'est la première année de cette série annuelle.
 
-Quand ces séries seront branchées, mettre à jour ce fichier et retirer la mention
-« stylized illustrative series » dans le commentaire du code.
+Les deux grandeurs n'ayant pas la même unité, `toRange()` ramène chaque série à sa
+propre amplitude et l'axe des ordonnées se lit en % de cette amplitude. **Cette
+normalisation doit rester dite explicitement dans la légende** (`sn_ref_note`) : les
+formes sont comparables, les hauteurs ne le sont pas.
+
+Attention en mettant les séries à jour : le creux de 2016 dans la courbe océanique est
+réel (restitution de chaleur vers l'air après le grand El Niño de 2015-2016) et le texte
+des sections le mentionne. Ne pas le lisser, et ne pas écrire que l'océan « monte sans
+jamais dévier ».
 
 ## À faire (voir aussi README.md)
 
-- Brancher les vraies séries sourcées sur le graphique signal/bruit
 - Retravailler les textes dans la voix de l'auteur
-- Ajouter des sources cliquables aux lignes du registre qui n'en ont pas encore
-  (1912, 1988, 1990 — seul 1985/Sagan a un lien pour l'instant)
 - Sections envisagées : paradoxe de Fermi & équation de Drake, bibliothèque d'Alexandrie
   et la fragilité du savoir
 

@@ -18,14 +18,15 @@ Maquette / preuve de concept. Bilingue (FR/EN). Une seule page autonome pour l'i
 ## Structure
 
 - `index.html` — la maquette (autonome, aucune dépendance, aucune étape de build)
-- `/assets/` — images, données sourcées (à venir)
+- `/assets/` — images sourcées (calendrier cosmique, subsidence USGS, spirale NASA)
 
 ## À faire
 
-- [ ] Brancher les vraies séries de données sourcées sur le graphique signal/bruit
-      (Copernicus pour l'air, NOAA/OHC pour l'océan)
+- [x] Brancher les vraies séries de données sourcées sur le graphique signal/bruit
+      (NASA GISTEMP v4 pour l'air, NOAA NCEI 0-2000 m pour l'océan, 2005-2025)
+- [x] Ajouter les sources cliquables aux autres lignes du registre
+      (1856, 1896, 1912, 1988 — les six lignes ont désormais un lien)
 - [ ] Retravailler les textes dans la voix de l'auteur
-- [ ] Ajouter les sources cliquables aux autres lignes du registre (1912, 1988, 1990)
 - [ ] Sections envisagées : paradoxe de Fermi & équation de Drake, bibliothèque d'Alexandrie
       et la fragilité du savoir
 

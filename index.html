@@ -527,7 +527,7 @@
 <section id="s-signal">
   <div class="eyebrow reveal"><span class="num">06</span>&nbsp;&nbsp;<span data-t="sn_eyebrow">Lire les données honnêtement</span></div>
   <h2 class="reveal" data-t="sn_title">Signal contre bruit</h2>
-  <p class="body reveal" data-t="sn_p1">Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, ne fait que monter. Distinguer les deux, c'est refuser autant le déni que la panique.</p>
+  <p class="body reveal" data-t="sn_p1">Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, monte presque sans interruption. Distinguer les deux, c'est refuser autant le déni que la panique.</p>
   <div class="toggle-row reveal" id="snToggle">
     <button data-view="both" class="active" data-t="sn_both">Les deux</button>
     <button data-view="noise" data-t="sn_noise">Le bruit (air annuel)</button>
@@ -537,7 +537,9 @@
     <svg id="snChart" viewBox="0 0 800 400" role="img" aria-label="Signal vs noise chart"></svg>
     <p class="chart-note" id="snNote"></p>
   </div>
-  <p class="ledger-caption reveal" data-t="sn_ref_note">Échelle illustrative : ce graphique n'utilise pas encore les vraies données. Une fois les séries réelles branchées (Copernicus pour l'air, NOAA pour la chaleur océanique), l'anomalie sera calculée par rapport à une période de référence explicite, citée directement ici.</p>
+  <p class="ledger-caption reveal"><span data-t="sn_ref_note"></span><br>
+    <a class="src-link" href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">NASA GISTEMP v4</a> ·
+    <a class="src-link" href="https://www.ncei.noaa.gov/access/global-ocean-heat-content/" target="_blank" rel="noopener">NOAA NCEI — Global Ocean Heat Content</a></p>
 </section>
 
 <!-- WATER: flux vs stock -->
@@ -665,11 +667,16 @@
   <h2 class="reveal" data-t="sp_title">Une spirale, pas une ligne</h2>
   <p class="body reveal" data-t="sp_p1">En 2016, le climatologue Ed Hawkins (Université de Reading, auteur principal du sixième rapport du GIEC) a proposé une autre manière de montrer la température mondiale : une spirale plutôt qu'une ligne. Un tour par année, les mois disposés en cercle, le tracé qui s'éloigne du centre à mesure que la température grimpe. Lente et régulière au début du vingtième siècle, la spirale jaillit vers le bord dans les dernières décennies. Elle ne remplace pas le graphique signal contre bruit de tout à l'heure — elle le fait sentir, sans un chiffre à lire.</p>
 
+  <figure class="figure reveal">
+    <img id="spiralImg" src="assets/climate-spiral-nasa.jpg" data-full="assets/climate-spiral-nasa.jpg" data-t-alt="sp_img_alt" alt="">
+    <figcaption><span data-t="sp_img_note"></span><br>NASA Scientific Visualization Studio — Mark SubbaRao (NASA/GSFC) &amp; Ed Hawkins (NCAS, University of Reading). <a class="src-link" href="https://svs.gsfc.nasa.gov/5190/" target="_blank" rel="noopener">svs.gsfc.nasa.gov</a></figcaption>
+  </figure>
+
   <div class="pair-grid reveal">
-    <a class="link-card" href="https://science.nasa.gov/resource/video-climate-spiral-1880-2022" target="_blank" rel="noopener">
+    <a class="link-card" href="https://svs.gsfc.nasa.gov/5190/" target="_blank" rel="noopener">
       <span class="link-card-label" data-t="sp_watch">regarder</span>
       <h4 data-t="sp_nasa_h">Version NASA</h4>
-      <p data-t="sp_nasa_p">Scientific Visualization Studio, données GISTEMP, 1880-2022.</p>
+      <p data-t="sp_nasa_p">Scientific Visualization Studio, données GISTEMP v4, de 1880 à aujourd'hui — la vidéo est remise à jour chaque mois.</p>
     </a>
     <a class="link-card" href="https://ed-hawkins.github.io/climate-visuals/spirals.html" target="_blank" rel="noopener">
       <span class="link-card-label" data-t="sp_watch">regarder</span>
@@ -678,7 +685,7 @@
     </a>
   </div>
 
-  <p class="ledger-caption reveal" data-t="sp_ref_note">Visualisation et méthode : Ed Hawkins, University of Reading. Version vidéo officielle : NASA Scientific Visualization Studio.</p>
+  <p class="ledger-caption reveal" data-t="sp_ref_note">Méthode : Ed Hawkins, University of Reading. Version officielle : NASA Scientific Visualization Studio, à partir de GISTEMP v4 (anomalies mensuelles par rapport à la moyenne 1951-1980). Image du domaine public.</p>
 </section>
 
 <!-- WORKING WITH NATURE: the demanding optimism -->
@@ -829,23 +836,41 @@ const LEDGER = [
   { y:"−240", link:"https://youtu.be/G8cbIWMv0rI",
              fr:{a:"Ératosthène",b:"mesure la circonférence de la Terre avec presque rien — deux bâtons, deux villes, et un raisonnement rigoureux."},
              en:{a:"Eratosthenes",b:"measures Earth's circumference with almost nothing — two sticks, two cities, and rigorous reasoning."} },
-  { y:"1856", fr:{a:"Eunice Foote",b:"montre en laboratoire que l'air chargé de CO₂ piège davantage la chaleur du Soleil."},
+  { y:"1856", link:"https://publicdomainreview.org/collection/first-paper-to-link-co2-and-global-warming-by-eunice-foote-1856/",
+             fr:{a:"Eunice Foote",b:"montre en laboratoire que l'air chargé de CO₂ piège davantage la chaleur du Soleil."},
              en:{a:"Eunice Foote",b:"shows in the lab that CO₂-rich air traps more of the Sun's heat."} },
-  { y:"1896", fr:{a:"Svante Arrhenius",b:"calcule que brûler du charbon réchaufferait le climat — avec un ordre de grandeur proche des estimations modernes."},
+  { y:"1896", link:"https://en.wikisource.org/wiki/On_the_Influence_of_Carbonic_Acid_in_the_Air_upon_the_Temperature_of_the_Ground",
+             fr:{a:"Svante Arrhenius",b:"calcule que brûler du charbon réchaufferait le climat — avec un ordre de grandeur proche des estimations modernes."},
              en:{a:"Svante Arrhenius",b:"calculates that burning coal would warm the climate — with a magnitude close to modern estimates."} },
-  { y:"1912", fr:{a:"La presse grand public",b:"explique déjà que la combustion du charbon ajoute du CO₂ à l'air et pourrait, à terme, réchauffer la planète."},
+  { y:"1912", link:"https://paperspast.natlib.govt.nz/newspapers/ROTWKG19120814.2.56.5",
+             fr:{a:"La presse grand public",b:"explique déjà que la combustion du charbon ajoute du CO₂ à l'air et pourrait, à terme, réchauffer la planète."},
              en:{a:"The popular press",b:"already explains that burning coal adds CO₂ to the air and could, in time, warm the planet."} },
   { y:"1985", link:"https://youtu.be/Wp-WiNXH6hI",
              fr:{a:"Carl Sagan",b:"témoigne devant le Congrès américain, expliquant l'effet de serre avec une clarté limpide, sans dramatisation."},
              en:{a:"Carl Sagan",b:"testifies before the U.S. Congress, explaining the greenhouse effect with lucid clarity, without dramatization."} },
-  { y:"1988", fr:{a:"James Hansen",b:"déclare devant le Sénat que le réchauffement est déjà là. Le sujet entre pleinement dans le débat public."},
+  { y:"1988", link:"https://pulitzercenter.org/sites/default/files/june_23_1988_senate_hearing_1.pdf",
+             fr:{a:"James Hansen",b:"déclare devant le Sénat que le réchauffement est déjà là. Le sujet entre pleinement dans le débat public."},
              en:{a:"James Hansen",b:"tells the Senate that warming is already here. The subject fully enters public debate."} },
 ];
 
-/* stylized illustrative series — clearly schematic, not presented as precise data */
-const YEARS = [2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
-const AIR   = [0.45,0.55,0.51,0.60,0.62,0.48,0.53,0.72,0.78,0.68,0.70]; // wiggly
-const OCEAN = [0.30,0.36,0.41,0.47,0.52,0.57,0.63,0.70,0.78,0.86,0.93]; // monotonic
+/* Real, sourced series. Both are annual means, complete calendar years only.
+   AIR_C  — NASA GISTEMP v4, global land-ocean surface anomaly (J-D column),
+            in °C relative to the 1951-1980 mean.
+            https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
+   OCEAN_J — NOAA NCEI, world ocean heat content 0-2000 m (yearly, WO column),
+            in 10^22 J relative to the 1955-2006 climatology (Levitus et al. 2012).
+            https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-w0-2000m.dat
+   Both retrieved 2026-08-15. The window starts at 2005: that is the first year of
+   the NOAA yearly 0-2000 m series, and Argo coverage makes it the honest start.
+   The two quantities have different units, so each is drawn on its own range —
+   the shapes are comparable, the amplitudes are not. Said plainly in sn_ref_note. */
+const YEARS   = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const AIR_C   = [0.68,0.64,0.66,0.54,0.66,0.73,0.61,0.65,0.68,0.75,0.90,1.01,0.92,0.85,0.98,1.01,0.85,0.89,1.17,1.28,1.19];
+const OCEAN_J = [10.171,12.638,12.394,13.257,13.431,14.537,15.394,16.187,18.650,20.110,22.401,
+                 20.799,23.589,24.059,25.436,25.525,27.280,28.192,29.220,30.316,32.533];
+const toRange = arr => { const mn=Math.min(...arr), mx=Math.max(...arr); return arr.map(v=>(v-mn)/(mx-mn)); };
+const AIR   = toRange(AIR_C);
+const OCEAN = toRange(OCEAN_J);
 
 const I18N = {
   hero_eyebrow:{fr:"Un point dans le noir",en:"A point in the dark"},
@@ -898,14 +923,14 @@ const I18N = {
         en:"The blockage was never a lack of knowledge. It was the gap between knowing and acting — a political and economic gap, not a scientific one. That is the hardest lesson: the same clear knowledge, today, is not enough on its own."},
   sn_eyebrow:{fr:"Lire les données honnêtement",en:"Reading the data honestly"},
   sn_title:{fr:"Signal contre bruit",en:"Signal versus noise"},
-  sn_p1:{fr:"Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, ne fait que monter. Distinguer les deux, c'est refuser autant le déni que la panique.",
-        en:"A year cooler than the last disproves nothing. Air temperature wobbles year to year with El Niño; the heat accumulating in the ocean only climbs. Telling them apart means refusing both denial and panic."},
+  sn_p1:{fr:"Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, monte presque sans interruption. Distinguer les deux, c'est refuser autant le déni que la panique.",
+        en:"A year cooler than the last disproves nothing. Air temperature wobbles year to year with El Niño; the heat accumulating in the ocean climbs with almost no interruption. Telling them apart means refusing both denial and panic."},
   sn_both:{fr:"Les deux",en:"Both"},
   sn_noise:{fr:"Le bruit (air annuel)",en:"The noise (yearly air)"},
   sn_signal:{fr:"Le signal (océan)",en:"The signal (ocean)"},
-  sn_yaxis:{fr:"anomalie (échelle relative)",en:"anomaly (relative scale)"},
-  sn_ref_note:{fr:"Échelle illustrative : ce graphique n'utilise pas encore les vraies données. Une fois les séries réelles branchées (Copernicus pour l'air, NOAA pour la chaleur océanique), l'anomalie sera calculée par rapport à une période de référence explicite, citée directement ici.",
-        en:"Illustrative scale: this chart does not yet use real data. Once the real series are connected (Copernicus for air, NOAA for ocean heat), the anomaly will be calculated against an explicit reference period, cited directly here."},
+  sn_yaxis:{fr:"amplitude propre à chaque série",en:"each series on its own range"},
+  sn_ref_note:{fr:"Données réelles, moyennes annuelles, années civiles complètes 2005-2025. Air : NASA GISTEMP v4, anomalie de température de surface en °C par rapport à la moyenne 1951-1980 — de +0,54 °C (2008) à +1,28 °C (2024). Océan : NOAA NCEI, contenu thermique 0-2000 m en 10²² joules par rapport à la climatologie 1955-2006 (Levitus et al., 2012) — de 10,2 en 2005 à 32,5 en 2025. Les deux grandeurs n'ont pas la même unité : chaque courbe est tracée sur sa propre amplitude. Les formes sont donc comparables, les hauteurs ne le sont pas. Séries relevées le 15 août 2026.",
+        en:"Real data, annual means, complete calendar years 2005-2025. Air: NASA GISTEMP v4, surface temperature anomaly in °C relative to the 1951-1980 mean — from +0.54 °C (2008) to +1.28 °C (2024). Ocean: NOAA NCEI, 0-2000 m heat content in 10²² joules relative to the 1955-2006 climatology (Levitus et al., 2012) — from 10.2 in 2005 to 32.5 in 2025. The two quantities do not share a unit: each curve is drawn over its own range. The shapes are therefore comparable, the heights are not. Series retrieved 15 August 2026."},
   f_eyebrow:{fr:"Le point de départ",en:"The starting point"},
   f_title:{fr:"Le futur n'est pas encore écrit",en:"The future is not yet written"},
   f_p1:{fr:"Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.",
@@ -918,12 +943,12 @@ const I18N = {
         en:"Between these two worlds lie choices. To see things as they are, without looking away and without overstating: that is where everything else begins."},
   f_credit:{fr:"Point de départ",en:"Starting Point"},
   f_credit2:{fr:"une maquette, dans l'esprit du point bleu pâle",en:"a mockup, in the spirit of the pale blue dot"},
-  sn_note_both:{fr:"Ensemble, le contraste saute aux yeux : l'air zigzague, l'océan grimpe sans dévier.",
-        en:"Together, the contrast is obvious: the air zigzags, the ocean climbs without deviating."},
+  sn_note_both:{fr:"Ensemble, le contraste se voit : l'air zigzague d'une année sur l'autre, l'océan monte presque sans rupture — un seul recul, en 2016, après le grand El Niño.",
+        en:"Together, the contrast shows: the air zigzags from year to year, the ocean climbs with almost no break — a single step back, in 2016, after the big El Niño."},
   sn_note_noise:{fr:"Seul, le bruit annuel de l'air se prête à toutes les lectures — « il a fait plus frais, donc… ». C'est là que naissent les malentendus.",
         en:"On its own, the yearly air noise invites every reading — “it got cooler, so…”. That is where misunderstandings are born."},
-  sn_note_signal:{fr:"Le contenu thermique de l'océan est la vraie mesure de fond. Il ne dépend pas d'El Niño : il monte tant que nous émettons.",
-        en:"Ocean heat content is the true underlying measure. It does not depend on El Niño: it rises as long as we emit."},
+  sn_note_signal:{fr:"Le contenu thermique de l'océan est la mesure de fond. El Niño ne fait que le rider à la marge — en 2016, l'océan a rendu à l'air une part de sa chaleur, d'où le seul creux de la courbe. La tendance, elle, monte tant que nous émettons.",
+        en:"Ocean heat content is the underlying measure. El Niño only ripples it at the margin — in 2016 the ocean handed some of its heat back to the air, hence the one dip in the curve. The trend itself rises as long as we emit."},
 
   w_eyebrow:{fr:"L'eau",en:"Water"},
   w_title:{fr:"Vivre sur un capital, ou sur un revenu",en:"Living off a capital, or off an income"},
@@ -1008,12 +1033,17 @@ const I18N = {
         en:"In 2016, climatologist Ed Hawkins (University of Reading, a lead author of the IPCC's sixth assessment report) proposed another way to show global temperature: a spiral instead of a line. One loop per year, the months arranged in a circle, the trace moving outward as temperature climbs. Slow and steady in the early twentieth century, the spiral surges toward the edge in recent decades. It does not replace the signal-versus-noise chart from earlier — it makes it felt, without a number to read."},
   sp_watch:{fr:"regarder",en:"watch"},
   sp_nasa_h:{fr:"Version NASA",en:"NASA version"},
-  sp_nasa_p:{fr:"Scientific Visualization Studio, données GISTEMP, 1880-2022.",en:"Scientific Visualization Studio, GISTEMP data, 1880-2022."},
+  sp_img_alt:{fr:"La spirale climatique : les mois disposés en cercle, une boucle par année de 1880 à 2026. Les premières décennies tracent des boucles bleues serrées près du centre ; les dernières années forment des boucles rouges qui débordent le repère +1 °C.",
+             en:"The climate spiral: months arranged in a circle, one loop per year from 1880 to 2026. The early decades trace tight blue loops near the centre; the recent years form red loops that spill past the +1 °C marker."},
+  sp_img_note:{fr:"1880-2026. Chaque boucle est une année, chaque rayon un mois ; le cercle vert marque la moyenne 1951-1980, le cercle jaune extérieur +1 °C. Les boucles bleues du début du vingtième siècle restent près du centre ; celles des dernières années franchissent le repère.",
+             en:"1880-2026. Each loop is a year, each spoke a month; the green circle marks the 1951-1980 average, the outer yellow circle +1 °C. The blue loops of the early twentieth century stay near the centre; those of recent years cross the marker."},
+  sp_nasa_p:{fr:"Scientific Visualization Studio, données GISTEMP v4, de 1880 à aujourd'hui — la vidéo est remise à jour chaque mois.",
+             en:"Scientific Visualization Studio, GISTEMP v4 data, 1880 to the present — the video is refreshed every month."},
   sp_hawkins_h:{fr:"Versions d'Ed Hawkins",en:"Ed Hawkins's versions"},
   sp_hawkins_p:{fr:"Mises à jour régulièrement ; existe aussi en CO₂ et en étendue de glace de mer arctique.",
         en:"Regularly updated; also available for CO₂ and Arctic sea ice extent."},
-  sp_ref_note:{fr:"Visualisation et méthode : Ed Hawkins, University of Reading. Version vidéo officielle : NASA Scientific Visualization Studio.",
-        en:"Visualization and method: Ed Hawkins, University of Reading. Official video version: NASA Scientific Visualization Studio."},
+  sp_ref_note:{fr:"Méthode : Ed Hawkins, University of Reading. Version officielle : NASA Scientific Visualization Studio, à partir de GISTEMP v4 (anomalies mensuelles par rapport à la moyenne 1951-1980). Image du domaine public.",
+        en:"Method: Ed Hawkins, University of Reading. Official version: NASA Scientific Visualization Studio, from GISTEMP v4 (monthly anomalies relative to the 1951-1980 average). Public domain image."},
 
   n_eyebrow:{fr:"L'optimisme exigeant",en:"A demanding optimism"},
   n_title:{fr:"Un optimisme qui a passé le tri",en:"An optimism that survived the sorting"},
@@ -1176,9 +1206,10 @@ function drawChart(view){
   const Y_TICKS = [0,0.25,0.5,0.75,1];
   Y_TICKS.forEach(v=>{
     const yy = y(v).toFixed(1);
-    const label = v.toFixed(2).replace(/\.00$/,'').replace(/0$/,'') || '0';
+    // each series is drawn over its own range, so the axis reads in % of that range
+    const label = LANG==='fr' ? `${v*100} %` : `${v*100}%`;
     out += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="rgba(111,168,220,0.10)" stroke-width="1"/>`;
-    out += `<text x="${padL-10}" y="${(y(v)+4).toFixed(1)}" fill="#56658a" font-size="11" font-family="Courier New, monospace" text-anchor="end">${(LANG==='fr'?label.replace('.',','):label)}</text>`;
+    out += `<text x="${padL-10}" y="${(y(v)+4).toFixed(1)}" fill="#56658a" font-size="11" font-family="Courier New, monospace" text-anchor="end">${label}</text>`;
   });
   const axisMidY = (padT+(H-padT-padB)/2).toFixed(1);
   out += `<text x="16" y="${axisMidY}" fill="#56658a" font-size="10.5" font-family="Courier New, monospace" text-anchor="middle" transform="rotate(-90 16 ${axisMidY})">${t('sn_yaxis')}</text>`;
