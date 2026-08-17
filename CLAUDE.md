@@ -218,11 +218,14 @@ pentadales ou à la couche 0-700 m — un choix à documenter s'il est fait.
 
 **`docs/BACKLOG.md` est la liste qui fait foi.** Ne pas maintenir ici une seconde
 liste concurrente. En résumé, à la date de la dernière mise à jour de ce fichier :
-P0 (dette qui contredit le cadre éditorial) = vérification des références marquées
-« à vérifier » (P0.2) et audit du bilinguisme (P0.3) ; P1 = section paléoclimat et
-registre de sources unifié. Le graphique signal/bruit (P0.1) est **fait et conforme
-à sa spec** — le libellé de P0.1 dans le backlog, qui parle encore de « valeurs
-inventées », est périmé.
+P0.1 (graphique signal/bruit) et P0.2 (références « à vérifier ») sont **faits** — les
+libellés correspondants du backlog, qui parlent encore de « valeurs inventées » et de
+« trois dettes documentaires », sont périmés. Reste en P0 : l'audit du bilinguisme
+(P0.3). Puis P1 : section paléoclimat et registre de sources unifié.
+
+Plus aucune mention « à vérifier » ou « à recouper » ne subsiste dans `index.html` —
+c'était le critère de « fait » de P0.2. Si une nouvelle affirmation entre sans source
+complète, la marquer de nouveau explicitement plutôt que de la laisser passer.
 
 ## Licence
 
