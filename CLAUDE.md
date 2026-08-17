@@ -126,9 +126,24 @@ points avant d'être ajoutée.
 ### Système i18n
 
 Pas de librairie i18n : un objet `I18N` en JS (dans le `<script>` de `index.html`)
-associe chaque clé à `{fr: "...", en: "..."}`. Le HTML marque le texte traduisible avec
-`data-t="cle"`, et `applyLang()` réécrit le `textContent` de chaque élément marqué selon
-la variable globale `LANG`. Le bouton de bascule FR/EN déclenche `applyLang()`.
+associe chaque clé à `{fr: "...", en: "..."}`. `applyLang()` parcourt le document selon
+la variable globale `LANG` ; le bouton de bascule FR/EN le déclenche.
+
+Quatre conventions de marquage, selon ce qui doit être traduit :
+
+| Attribut | Ce qui est réécrit | Exemple d'usage |
+|---|---|---|
+| `data-t` | `textContent` | tout le texte courant |
+| `data-t-alt` | `alt` | descriptions d'images |
+| `data-t-aria` | `aria-label` | SVG du graphique, bouton de la lightbox |
+| `data-t-label` | `data-label` | libellés du rail, imprimés par CSS via `content: attr(data-label)` |
+
+`applyLang()` traduit aussi `document.title` depuis la clé `doc_title` — c'est le nom de
+l'onglet et celui d'un lien partagé.
+
+Le HTML garde la valeur française en dur comme repli, à côté du marqueur (par exemple
+`data-t-label="rail_hero" data-label="Point de départ"`) : c'est ce qui s'affiche si le
+JS ne s'exécute pas.
 
 Règle à suivre : **toute chaîne visible ajoutée doit avoir une entrée `fr` et `en` dans
 `I18N`**, jamais de texte en dur dans le HTML (sauf contenu généré dynamiquement comme le
@@ -218,10 +233,16 @@ pentadales ou à la couche 0-700 m — un choix à documenter s'il est fait.
 
 **`docs/BACKLOG.md` est la liste qui fait foi.** Ne pas maintenir ici une seconde
 liste concurrente. En résumé, à la date de la dernière mise à jour de ce fichier :
-P0.1 (graphique signal/bruit) et P0.2 (références « à vérifier ») sont **faits** — les
-libellés correspondants du backlog, qui parlent encore de « valeurs inventées » et de
-« trois dettes documentaires », sont périmés. Reste en P0 : l'audit du bilinguisme
-(P0.3). Puis P1 : section paléoclimat et registre de sources unifié.
+**Tout le P0 est fait** — P0.1 (graphique signal/bruit), P0.2 (références « à vérifier »)
+et P0.3 (audit du bilinguisme). Les libellés correspondants du backlog, qui parlent
+encore de « valeurs inventées » et de « trois dettes documentaires », sont périmés.
+Prochain chantier : P1 — section paléoclimat, puis registre de sources unifié.
+
+Deux points de dette connus, laissés de côté à dessein pour ne pas mêler du code qui
+marche à un correctif : trois chaînes visibles bilingues vivent encore en conditionnelles
+`LANG==='fr' ? … : …` dans le JS (libellés « voir l'extrait » et « voir le témoignage »
+du registre, noms de mois du calendrier) au lieu d'être dans `I18N` ; et le formatage
+français des nombres est traité au cas par cas dans `drawChart()` via `num()`.
 
 Plus aucune mention « à vérifier » ou « à recouper » ne subsiste dans `index.html` —
 c'était le critère de « fait » de P0.2. Si une nouvelle affirmation entre sans source

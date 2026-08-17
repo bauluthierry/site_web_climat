@@ -428,19 +428,19 @@
 </div>
 
 <nav class="rail" aria-hidden="true">
-  <a href="#s-hero" class="on" data-label="Point de départ"></a>
-  <a href="#s-origin" data-label="Origine"></a>
-  <a href="#s-holocene" data-label="Holocène"></a>
-  <a href="#s-calendar" data-label="Calendrier cosmique"></a>
-  <a href="#s-accel" data-label="Accélération"></a>
-  <a href="#s-ledger" data-label="Ce qu'on savait"></a>
-  <a href="#s-signal" data-label="Signal & bruit"></a>
-  <a href="#s-water" data-label="L'eau"></a>
-  <a href="#s-tipping" data-label="Points de bascule"></a>
-  <a href="#s-infra" data-label="Infrastructures"></a>
-  <a href="#s-spiral" data-label="La spirale"></a>
-  <a href="#s-nature" data-label="Travailler avec la nature"></a>
-  <a href="#s-fork" data-label="Le choix"></a>
+  <a href="#s-hero" class="on" data-t-label="rail_hero" data-label="Point de départ"></a>
+  <a href="#s-origin" data-t-label="rail_origin" data-label="Origine"></a>
+  <a href="#s-holocene" data-t-label="rail_holocene" data-label="Holocène"></a>
+  <a href="#s-calendar" data-t-label="rail_calendar" data-label="Calendrier cosmique"></a>
+  <a href="#s-accel" data-t-label="rail_accel" data-label="Accélération"></a>
+  <a href="#s-ledger" data-t-label="rail_ledger" data-label="Ce qu'on savait"></a>
+  <a href="#s-signal" data-t-label="rail_signal" data-label="Signal & bruit"></a>
+  <a href="#s-water" data-t-label="rail_water" data-label="L'eau"></a>
+  <a href="#s-tipping" data-t-label="rail_tipping" data-label="Points de bascule"></a>
+  <a href="#s-infra" data-t-label="rail_infra" data-label="Infrastructures"></a>
+  <a href="#s-spiral" data-t-label="rail_spiral" data-label="La spirale"></a>
+  <a href="#s-nature" data-t-label="rail_nature" data-label="Travailler avec la nature"></a>
+  <a href="#s-fork" data-t-label="rail_fork" data-label="Le choix"></a>
 </nav>
 
 <!-- HERO -->
@@ -549,7 +549,7 @@
     <button data-view="signal" data-t="sn_signal">Le signal (océan)</button>
   </div>
   <div class="chart-box reveal">
-    <svg id="snChart" viewBox="0 0 800 470" role="img" aria-label="Signal vs noise chart"></svg>
+    <svg id="snChart" viewBox="0 0 800 470" role="img" data-t-aria="sn_chart_alt" aria-label="Graphique signal contre bruit"></svg>
     <p class="chart-note" id="snNote"></p>
   </div>
   <div class="method reveal" id="snMethod"></div>
@@ -674,7 +674,7 @@
   <p class="ledger-caption reveal"><span data-t="i_ref_note"></span><br>
     AFP, <a class="src-link" href="https://www.connaissancedesenergies.org/afp/entre-meduses-et-canicules-lete-2026-met-le-parc-nucleaire-dedf-a-lepreuve-260811" target="_blank" rel="noopener">« Entre méduses et canicules, l'été 2026 met le parc nucléaire d'EDF à l'épreuve »</a>, 11 août 2026 ·
     <a class="src-link" href="https://www.franceinfo.fr/environnement/energie/nucleaire/nouveau-record-d-indisponibilite-du-parc-nucleaire-francais-avec-20-4-de-puissance-manquante-mercredi_8144486.html" target="_blank" rel="noopener">franceinfo</a>, 12 août 2026 ·
-    EDF, <a class="src-link" href="https://www.edf.fr/apres-l-episode-des-meduses-en-aout-2025-retour-d-experience-et-actions-renforcees-a-gravelines" target="_blank" rel="noopener">retour d'expérience après l'épisode des méduses d'août 2025</a>, 29 juin 2026</p>
+    EDF, <a class="src-link" data-t="i_src_edf" href="https://www.edf.fr/apres-l-episode-des-meduses-en-aout-2025-retour-d-experience-et-actions-renforcees-a-gravelines" target="_blank" rel="noopener">retour d'expérience après l'épisode des méduses d'août 2025</a>, 29 juin 2026</p>
 </section>
 
 <!-- CLIMATE SPIRAL: a visual, not a number -->
@@ -781,7 +781,7 @@
 </section>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <button class="lightbox-close" id="lightboxClose" data-t-aria="lb_close" aria-label="Fermer">✕</button>
   <img id="lightboxImg" src="" alt="">
 </div>
 
@@ -890,6 +890,30 @@ const OCEAN_J = SB.series.map(d => d.ocean);     // 10^22 J, NOAA NCEI 0-2000 m
 const OCEAN_SE= SB.series.map(d => d.ocean_se);  // standard error on the above
 
 const I18N = {
+  /* Document title — the browser tab, and what a shared link is named. */
+  doc_title:{fr:"Point de départ",en:"Starting Point"},
+
+  /* Left rail. The CSS prints these through content: attr(data-label), so they
+     are translated as an attribute (data-t-label), not as text content. */
+  rail_hero:{fr:"Point de départ",en:"Starting Point"},
+  rail_origin:{fr:"Origine",en:"Origin"},
+  rail_holocene:{fr:"Holocène",en:"Holocene"},
+  rail_calendar:{fr:"Calendrier cosmique",en:"Cosmic Calendar"},
+  rail_accel:{fr:"Accélération",en:"Acceleration"},
+  rail_ledger:{fr:"Ce qu'on savait",en:"What we knew"},
+  rail_signal:{fr:"Signal & bruit",en:"Signal & noise"},
+  rail_water:{fr:"L'eau",en:"Water"},
+  rail_tipping:{fr:"Points de bascule",en:"Tipping points"},
+  rail_infra:{fr:"Infrastructures",en:"Infrastructure"},
+  rail_spiral:{fr:"La spirale",en:"The spiral"},
+  rail_nature:{fr:"Travailler avec la nature",en:"Working with nature"},
+  rail_fork:{fr:"Le choix",en:"The choice"},
+
+  /* Interface labels that are not section content. */
+  lb_close:{fr:"Fermer",en:"Close"},
+  i_src_edf:{fr:"retour d'expérience après l'épisode des méduses d'août 2025",
+        en:"review of the August 2025 jellyfish episode"},
+
   hero_eyebrow:{fr:"Un point dans le noir",en:"A point in the dark"},
   hero_title:{fr:"Point de départ",en:"Starting Point"},
   hero_plate_aria:{fr:"Reconstitution graphique du cliché de Voyager 1 : la Terre en point bleu pâle, prise dans une bande de lumière solaire diffusée par l'optique de la sonde.",
@@ -1127,6 +1151,12 @@ function applyLang(){
     const k = el.getAttribute('data-t-aria');
     if(I18N[k]) el.setAttribute('aria-label', I18N[k][LANG]);
   });
+  // rail labels: the CSS prints attr(data-label), so translate the attribute itself
+  document.querySelectorAll('[data-t-label]').forEach(el=>{
+    const k = el.getAttribute('data-t-label');
+    if(I18N[k]) el.setAttribute('data-label', I18N[k][LANG]);
+  });
+  document.title = t('doc_title');
   renderOriginTimeline(); renderHoloceneTimeline(); buildCalendar(); buildCalFinal(); updateCalFigure(); buildLedger(); drawChart(currentView); updateNote(); renderMethod();
 }
 
