@@ -300,6 +300,21 @@
   .figure figcaption { margin-top: 10px; font-family: var(--mono); font-size: 0.78rem;
     line-height: 1.6; color: var(--ink-faint); }
 
+  /* ---------- Method block under the signal/noise chart ---------- */
+  .method { max-width: 680px; margin: 26px auto 0; text-align: left;
+    border-top: 1px solid var(--line); padding-top: 18px; }
+  .method-row { display: flex; gap: 16px; margin-bottom: 14px; align-items: baseline; }
+  .method-lab { flex: 0 0 92px; font-family: var(--mono); font-size: 0.74rem;
+    text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink-faint); }
+  .method-val { flex: 1; font-family: var(--mono); font-size: 0.78rem; line-height: 1.65;
+    color: var(--ink-dim); }
+  .method-val a { color: var(--ink-dim); }
+  .method-val a:hover { color: var(--pale-glow); }
+  .method-dim { color: var(--ink-faint); }
+  .method-note { font-family: var(--mono); font-size: 0.76rem; line-height: 1.7;
+    color: var(--ink-faint); margin-top: 4px; }
+  @media (max-width: 620px) { .method-row { display: block; } .method-lab { margin-bottom: 4px; } }
+
   /* ---------- Shared: stat cards, quotes, pairs, rate bars, link cards ---------- */
   .stat-grid { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
     margin: 38px auto 0; max-width: 820px; }
@@ -534,12 +549,10 @@
     <button data-view="signal" data-t="sn_signal">Le signal (océan)</button>
   </div>
   <div class="chart-box reveal">
-    <svg id="snChart" viewBox="0 0 800 400" role="img" aria-label="Signal vs noise chart"></svg>
+    <svg id="snChart" viewBox="0 0 800 470" role="img" aria-label="Signal vs noise chart"></svg>
     <p class="chart-note" id="snNote"></p>
   </div>
-  <p class="ledger-caption reveal"><span data-t="sn_ref_note"></span><br>
-    <a class="src-link" href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">NASA GISTEMP v4</a> ·
-    <a class="src-link" href="https://www.ncei.noaa.gov/access/global-ocean-heat-content/" target="_blank" rel="noopener">NOAA NCEI — Global Ocean Heat Content</a></p>
+  <div class="method reveal" id="snMethod"></div>
 </section>
 
 <!-- WATER: flux vs stock -->
@@ -763,6 +776,10 @@
   <img id="lightboxImg" src="" alt="">
 </div>
 
+<!-- Frozen, versioned data for the signal/noise chart. Loaded as a script rather
+     than fetched as JSON so the page still works opened straight from disk. -->
+<script src="assets/data/signal-bruit.js"></script>
+
 <script>
 /* ============ DATA ============ */
 const TL = [
@@ -853,24 +870,15 @@ const LEDGER = [
              en:{a:"James Hansen",b:"tells the Senate that warming is already here. The subject fully enters public debate."} },
 ];
 
-/* Real, sourced series. Both are annual means, complete calendar years only.
-   AIR_C  — NASA GISTEMP v4, global land-ocean surface anomaly (J-D column),
-            in °C relative to the 1951-1980 mean.
-            https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
-   OCEAN_J — NOAA NCEI, world ocean heat content 0-2000 m (yearly, WO column),
-            in 10^22 J relative to the 1955-2006 climatology (Levitus et al. 2012).
-            https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-w0-2000m.dat
-   Both retrieved 2026-08-15. The window starts at 2005: that is the first year of
-   the NOAA yearly 0-2000 m series, and Argo coverage makes it the honest start.
-   The two quantities have different units, so each is drawn on its own range —
-   the shapes are comparable, the amplitudes are not. Said plainly in sn_ref_note. */
-const YEARS   = [2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
-const AIR_C   = [0.68,0.64,0.66,0.54,0.66,0.73,0.61,0.65,0.68,0.75,0.90,1.01,0.92,0.85,0.98,1.01,0.85,0.89,1.17,1.28,1.19];
-const OCEAN_J = [10.171,12.638,12.394,13.257,13.431,14.537,15.394,16.187,18.650,20.110,22.401,
-                 20.799,23.589,24.059,25.436,25.525,27.280,28.192,29.220,30.316,32.533];
-const toRange = arr => { const mn=Math.min(...arr), mx=Math.max(...arr); return arr.map(v=>(v-mn)/(mx-mn)); };
-const AIR   = toRange(AIR_C);
-const OCEAN = toRange(OCEAN_J);
+/* Series read from assets/data/signal-bruit.js — a frozen, versioned data file,
+   never a network call at load time. Each series keeps its own real unit and its
+   own axis: they are never rescaled onto a shared axis. See the meta block in that
+   file (and docs/SPEC-donnees-signal-bruit.md) for sources and baselines. */
+const SB      = window.SIGNAL_BRUIT;
+const YEARS   = SB.series.map(d => d.year);
+const AIR_C   = SB.series.map(d => d.air);       // °C, GISTEMP v4, vs 1951-1980
+const OCEAN_J = SB.series.map(d => d.ocean);     // 10^22 J, NOAA NCEI 0-2000 m
+const OCEAN_SE= SB.series.map(d => d.ocean_se);  // standard error on the above
 
 const I18N = {
   hero_eyebrow:{fr:"Un point dans le noir",en:"A point in the dark"},
@@ -928,9 +936,20 @@ const I18N = {
   sn_both:{fr:"Les deux",en:"Both"},
   sn_noise:{fr:"Le bruit (air annuel)",en:"The noise (yearly air)"},
   sn_signal:{fr:"Le signal (océan)",en:"The signal (ocean)"},
-  sn_yaxis:{fr:"amplitude propre à chaque série",en:"each series on its own range"},
-  sn_ref_note:{fr:"Données réelles, moyennes annuelles, années civiles complètes 2005-2025. Air : NASA GISTEMP v4, anomalie de température de surface en °C par rapport à la moyenne 1951-1980 — de +0,54 °C (2008) à +1,28 °C (2024). Océan : NOAA NCEI, contenu thermique 0-2000 m en 10²² joules par rapport à la climatologie 1955-2006 (Levitus et al., 2012) — de 10,2 en 2005 à 32,5 en 2025. Les deux grandeurs n'ont pas la même unité : chaque courbe est tracée sur sa propre amplitude. Les formes sont donc comparables, les hauteurs ne le sont pas. Séries relevées le 15 août 2026.",
-        en:"Real data, annual means, complete calendar years 2005-2025. Air: NASA GISTEMP v4, surface temperature anomaly in °C relative to the 1951-1980 mean — from +0.54 °C (2008) to +1.28 °C (2024). Ocean: NOAA NCEI, 0-2000 m heat content in 10²² joules relative to the 1955-2006 climatology (Levitus et al., 2012) — from 10.2 in 2005 to 32.5 in 2025. The two quantities do not share a unit: each curve is drawn over its own range. The shapes are therefore comparable, the heights are not. Series retrieved 15 August 2026."},
+  sn_lab_air:{fr:"air — température de surface, moyenne annuelle",
+        en:"air — surface temperature, annual mean"},
+  sn_lab_ocean:{fr:"océan — chaleur accumulée, 0-2000 m",
+        en:"ocean — accumulated heat, 0-2000 m"},
+  sn_chart_alt:{fr:"Deux graphiques superposés partageant le même axe des années, de 2005 à 2025. En haut, la température de l'air en °C : une ligne qui monte d'environ +0,7 à +1,2 °C mais en zigzaguant fortement, avec des reculs marqués en 2008, 2011 et 2021. En bas, la chaleur accumulée par l'océan en 10²² joules : une ligne qui monte de 10 à 32 presque sans interruption, avec un seul recul en 2016, entourée d'une bande d'incertitude étroite.",
+        en:"Two stacked charts sharing the same year axis, 2005 to 2025. Above, air temperature in °C: a line rising from about +0.7 to +1.2 °C but zigzagging sharply, with marked drops in 2008, 2011 and 2021. Below, heat accumulated by the ocean in 10²² joules: a line climbing from 10 to 32 with almost no interruption, a single drop in 2016, wrapped in a narrow uncertainty band."},
+  sn_m_air:{fr:"Air",en:"Air"},
+  sn_m_ocean:{fr:"Océan",en:"Ocean"},
+  sn_m_base:{fr:"référence",en:"baseline"},
+  sn_m_unit:{fr:"unité",en:"unit"},
+  sn_m_dl:{fr:"relevé le",en:"retrieved"},
+  sn_m_raw:{fr:"donnée brute",en:"raw data"},
+  sn_m_note:{fr:"Deux mesures, deux unités, donc deux axes : les courbes ne sont jamais ramenées à une échelle commune, et leurs hauteurs ne se comparent pas. Seules des années civiles complètes sont portées — 2026 est en cours et n'y figure pas. La fenêtre commence en 2005 parce que c'est la première année de la série annuelle NOAA 0-2000 m, pas par choix de cadrage. Les deux périodes de référence diffèrent (1951-1980 pour l'air, 1955-2006 pour l'océan) : ce sont celles que publient les producteurs des données, et les recaler nous ferait recalculer des séries que nous ne produisons pas. Une anomalie ne dépend de sa référence que par son point zéro, pas par sa forme. La bande claire autour de la courbe océanique est l'erreur type publiée par la NOAA ; le fichier annuel de GISTEMP n'en fournit pas d'équivalent, l'air est donc tracé sans bande.",
+        en:"Two measurements, two units, therefore two axes: the curves are never rescaled onto a common axis, and their heights do not compare. Only complete calendar years are plotted — 2026 is still under way and does not appear. The window starts in 2005 because that is the first year of the NOAA annual 0-2000 m series, not by choice of framing. The two baselines differ (1951-1980 for air, 1955-2006 for ocean): these are the ones the data producers publish, and realigning them would mean recomputing series we do not produce. A baseline sets an anomaly's zero point, not its shape. The pale band around the ocean curve is the standard error published by NOAA; the GISTEMP annual file provides no equivalent, so the air series is drawn without a band."},
   f_eyebrow:{fr:"Le point de départ",en:"The starting point"},
   f_title:{fr:"Le futur n'est pas encore écrit",en:"The future is not yet written"},
   f_p1:{fr:"Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.",
@@ -1099,7 +1118,7 @@ function applyLang(){
     const k = el.getAttribute('data-t-aria');
     if(I18N[k]) el.setAttribute('aria-label', I18N[k][LANG]);
   });
-  renderOriginTimeline(); renderHoloceneTimeline(); buildCalendar(); buildCalFinal(); updateCalFigure(); buildLedger(); drawChart(currentView); updateNote();
+  renderOriginTimeline(); renderHoloceneTimeline(); buildCalendar(); buildCalFinal(); updateCalFigure(); buildLedger(); drawChart(currentView); updateNote(); renderMethod();
 }
 
 /* Timeline (factory: one instance per section) */
@@ -1198,38 +1217,77 @@ let currentView = 'both';
 function drawChart(view){
   currentView = view;
   const svg = document.getElementById('snChart');
-  const W=800,H=400,padL=64,padR=20,padT=24,padB=46;
+  const W=800,H=470,padL=66,padR=20,padT=16,padB=46,GAP=40;
   const x = i => padL + i*(W-padL-padR)/(YEARS.length-1);
-  const y = v => padT + (1-v)*(H-padT-padB);
-  let out = '';
-  // y-axis gridlines + ticks
-  const Y_TICKS = [0,0.25,0.5,0.75,1];
-  Y_TICKS.forEach(v=>{
-    const yy = y(v).toFixed(1);
-    // each series is drawn over its own range, so the axis reads in % of that range
-    const label = LANG==='fr' ? `${v*100} %` : `${v*100}%`;
-    out += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="rgba(111,168,220,0.10)" stroke-width="1"/>`;
-    out += `<text x="${padL-10}" y="${(y(v)+4).toFixed(1)}" fill="#56658a" font-size="11" font-family="Courier New, monospace" text-anchor="end">${label}</text>`;
-  });
-  const axisMidY = (padT+(H-padT-padB)/2).toFixed(1);
-  out += `<text x="16" y="${axisMidY}" fill="#56658a" font-size="10.5" font-family="Courier New, monospace" text-anchor="middle" transform="rotate(-90 16 ${axisMidY})">${t('sn_yaxis')}</text>`;
-  // axes
-  out += `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="rgba(111,168,220,0.25)" stroke-width="1"/>`;
-  out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="rgba(111,168,220,0.25)" stroke-width="1"/>`;
-  YEARS.forEach((yr,i)=>{ if(i%2===0) out += `<text x="${x(i)}" y="${H-padB+22}" fill="#56658a" font-size="12" font-family="Courier New, monospace" text-anchor="middle">${yr}</text>`; });
-  const line = (arr,color,w,dash)=>{
-    let dpath = arr.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-    let s = `<path d="${dpath}" fill="none" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
-    arr.forEach((v,i)=> s += `<circle cx="${x(i)}" cy="${y(v)}" r="${w>2?3.5:2.5}" fill="${color}"/>`);
+  const MONO = 'Courier New, monospace';
+  const AXIS = 'rgba(111,168,220,0.25)', GRID = 'rgba(111,168,220,0.10)', TICK = '#56658a';
+  const num = v => LANG==='fr' ? String(v).replace('.',',') : String(v);
+
+  /* Two stacked panels sharing one time axis, each with its own real unit.
+     The series are never rescaled onto a common axis: comparing their heights
+     would be meaningless, and making them look comparable would manufacture the
+     contrast instead of showing it. */
+  const panel = (o) => {
+    const {top, h, values, se, color, width, dash, unit, ticks, label, dec} = o;
+    const fmt = v => v.toFixed(dec || 0);
+    const lo = ticks[0], hi = ticks[ticks.length-1];
+    const y = v => top + h - (v-lo)/(hi-lo)*h;
+    let s = '';
+    ticks.forEach(v=>{
+      s += `<line x1="${padL}" y1="${y(v).toFixed(1)}" x2="${W-padR}" y2="${y(v).toFixed(1)}" stroke="${GRID}" stroke-width="1"/>`;
+      s += `<text x="${padL-10}" y="${(y(v)+4).toFixed(1)}" fill="${TICK}" font-size="11" font-family="${MONO}" text-anchor="end">${num(fmt(v))}</text>`;
+    });
+    s += `<line x1="${padL}" y1="${top}" x2="${padL}" y2="${top+h}" stroke="${AXIS}" stroke-width="1"/>`;
+    s += `<line x1="${padL}" y1="${top+h}" x2="${W-padR}" y2="${top+h}" stroke="${AXIS}" stroke-width="1"/>`;
+    // unit on the axis, so no reader has to guess what the numbers are
+    const midY = (top + h/2).toFixed(1);
+    s += `<text x="17" y="${midY}" fill="${TICK}" font-size="10.5" font-family="${MONO}" text-anchor="middle" transform="rotate(-90 17 ${midY})">${unit}</text>`;
+    // uncertainty band, when the source publishes one
+    if(se){
+      const up = values.map((v,i)=>`${x(i).toFixed(1)},${y(v+se[i]).toFixed(1)}`);
+      const dn = values.map((v,i)=>`${x(i).toFixed(1)},${y(v-se[i]).toFixed(1)}`).reverse();
+      s += `<polygon points="${up.concat(dn).join(' ')}" fill="${color}" fill-opacity="0.16"/>`;
+    }
+    const d = values.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    s += `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"${dash?` stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    values.forEach((v,i)=> s += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${width>2?3.2:2.4}" fill="${color}"/>`);
+    s += `<text x="${padL+8}" y="${top+14}" fill="${color}" font-size="12" font-family="${MONO}">${label}</text>`;
     return s;
   };
-  if(view==='both'||view==='noise') out += line(AIR, '#8fa0bd', 2, '5,5');
-  if(view==='both'||view==='signal') out += line(OCEAN, '#e8b04b', 3.2, null);
-  // legend
-  if(view==='both'||view==='noise') out += `<circle cx="${padL+6}" cy="${padT+2}" r="4" fill="#8fa0bd"/><text x="${padL+16}" y="${padT+6}" fill="#8fa0bd" font-size="12" font-family="Courier New, monospace">${LANG==='fr'?'air (annuel)':'air (yearly)'}</text>`;
-  if(view==='both'||view==='signal') out += `<circle cx="${padL+150}" cy="${padT+2}" r="4" fill="#e8b04b"/><text x="${padL+160}" y="${padT+6}" fill="#e8b04b" font-size="12" font-family="Courier New, monospace">${LANG==='fr'?'océan (cumulé)':'ocean (accumulated)'}</text>`;
+
+  const airPanel = (top,h) => panel({ top, h, values:AIR_C, color:'#8fa0bd', width:2, dash:'5,5',
+    unit:'°C', ticks:[0.4,0.7,1.0,1.3], dec:1, label:t('sn_lab_air') });
+  const oceanPanel = (top,h) => panel({ top, h, values:OCEAN_J, se:OCEAN_SE, color:'#e8b04b', width:3.2,
+    unit:'10²² J', ticks:[8,16,24,32], label:t('sn_lab_ocean') });
+
+  let out = '';
+  if(view==='both'){
+    const h = (H-padT-padB-GAP)/2;
+    out += airPanel(padT, h) + oceanPanel(padT+h+GAP, h);
+  } else if(view==='noise'){
+    out += airPanel(padT, H-padT-padB);
+  } else {
+    out += oceanPanel(padT, H-padT-padB);
+  }
+  YEARS.forEach((yr,i)=>{ if(i%2===0) out += `<text x="${x(i).toFixed(1)}" y="${H-padB+22}" fill="${TICK}" font-size="12" font-family="${MONO}" text-anchor="middle">${yr}</text>`; });
   svg.innerHTML = out;
+  svg.setAttribute('aria-label', t('sn_chart_alt'));
 }
+/* Method block: built from the data file's own meta, so it cannot drift away
+   from the series actually plotted. */
+function renderMethod(){
+  const box = document.getElementById('snMethod');
+  const row = (label, s) => `<div class="method-row">
+      <div class="method-lab">${label}</div>
+      <div class="method-val"><a href="${s.page}" target="_blank" rel="noopener">${s.source}</a><br>
+        <span class="method-dim">${t('sn_m_base')} ${s.baseline} · ${t('sn_m_unit')} ${s.unit} · ${t('sn_m_dl')} ${s.downloaded}</span> ·
+        <a class="src-link" href="${s.url}" target="_blank" rel="noopener">${t('sn_m_raw')}</a></div>
+    </div>`;
+  box.innerHTML = row(t('sn_m_air'), SB.meta.air)
+                + row(t('sn_m_ocean'), SB.meta.ocean)
+                + `<p class="method-note">${t('sn_m_note')}</p>`;
+}
+
 function updateNote(){
   document.getElementById('snNote').textContent = t('sn_note_'+currentView);
 }

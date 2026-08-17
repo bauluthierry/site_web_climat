@@ -46,8 +46,8 @@ met du matériau brut en ligne ; une `SPEC-*.md` ignorée fait refaire le travai
 - **`SPEC-donnees-signal-bruit.md`** — le graphique de `s-signal` : quelles séries,
   quelle transparence méthodologique, quel format de stockage
   (`assets/data/signal-bruit.json` avec un bloc `meta`), et les pièges de cadrage
-  à éviter. Voir la section Données plus bas : **l'implémentation actuelle diverge
-  de cette spec sur trois points connus.**
+  à éviter. **Appliquée** — voir la section Données plus bas, y compris l'unique
+  écart assumé (fichier `.js` au lieu de `.json`, pour une raison mesurée).
 - **`SPEC-sources.md`** — le registre de sources unifié à construire
   (`assets/data/sources.json`), les balises `<span class="cite" data-src="…">`, la
   page « Sources », et la règle « une affirmation chiffrée = une citation ».
@@ -119,9 +119,9 @@ points avant d'être ajoutée.
   Referrer-Policy) déjà en place — les conserver lors de modifications du fichier.
 - `/assets/` contient les images sourcées (calendrier cosmique, photo Poland/USGS,
   spirale NASA). Chaque visuel porte son crédit **au point d'usage**, dans le
-  `figcaption` — pas seulement dans une liste de sources. `assets/data/` n'existe
-  pas encore : c'est là que les deux `SPEC-*.md` prévoient les fichiers de données
-  (`signal-bruit.json`, `sources.json`).
+  `figcaption` — pas seulement dans une liste de sources.
+- `/assets/data/` porte les données figées et versionnées. `signal-bruit.js` existe
+  (graphique de `s-signal`) ; `sources.json` reste à créer, prévu par `SPEC-sources.md`.
 
 ### Système i18n
 
@@ -156,9 +156,8 @@ partir de ces mêmes sections ; ajouter une section implique de l'ajouter aussi 
 
 ## Données — état actuel : séries réelles et sourcées
 
-Le graphique signal/bruit utilise depuis le 15 août 2026 de **vraies mesures**, années
-civiles complètes 2005–2025 (les deux constantes `AIR_C` et `OCEAN_J` du script, avec
-leur URL de téléchargement en commentaire) :
+Le graphique signal/bruit utilise de **vraies mesures**, années civiles complètes
+2005–2025, lues depuis `assets/data/signal-bruit.js` (séries relevées le 15 août 2026) :
 
 - Air (bruit annuel) → **NASA GISTEMP v4**, colonne J-D, en °C par rapport à la moyenne
   1951–1980. Copernicus/C3S était le choix initialement prévu ; GISTEMP a été retenu
@@ -169,38 +168,49 @@ leur URL de téléchargement en commentaire) :
   en 10²² J par rapport à la climatologie 1955–2006 (Levitus et al., 2012). La fenêtre
   commence en 2005 parce que c'est la première année de cette série annuelle.
 
-Les deux grandeurs n'ayant pas la même unité, `toRange()` ramène chaque série à sa
-propre amplitude et l'axe des ordonnées se lit en % de cette amplitude. **Cette
-normalisation doit rester dite explicitement dans la légende** (`sn_ref_note`) : les
-formes sont comparables, les hauteurs ne le sont pas.
+### Rendu : deux panneaux, jamais une échelle commune
+
+Le graphique est fait de **deux panneaux empilés** partageant l'axe des années, chacun
+avec son unité réelle (°C en haut, 10²² J en bas). Les séries ne sont **jamais** ramenées
+à une échelle commune : leurs hauteurs ne se comparent pas, et les faire paraître
+comparables fabriquerait le contraste au lieu de le montrer. C'est une exigence de
+`SPEC-donnees-signal-bruit.md`, pas une préférence graphique — ne pas y revenir.
+
+La bande claire autour de la courbe océanique est l'erreur type publiée par la NOAA
+(`ocean_se`). Le fichier annuel GISTEMP ne publie pas d'équivalent : l'air est donc tracé
+sans bande, et le bloc méthode le dit.
+
+Les deux périodes de référence diffèrent (1951-1980 pour l'air, 1955-2006 pour l'océan)
+parce que ce sont celles que publient les producteurs. Les recaler supposerait de
+recalculer des séries que nous ne produisons pas — et une référence ne fixe que le zéro
+d'une anomalie, pas sa forme. Le bloc méthode l'explique ; ne pas « harmoniser » en
+silence.
+
+Le bloc méthode sous le graphique (`renderMethod()`) est **construit à partir du `meta`
+du fichier de données**, pas saisi en dur : il ne peut donc pas diverger des séries
+réellement tracées. Mettre à jour les données met à jour la méthode affichée.
+
+### Le fichier de données est un `.js`, à dessein
+
+`SPEC-donnees-signal-bruit.md` prévoyait `assets/data/signal-bruit.json`. Le fichier
+livré est `assets/data/signal-bruit.js` : même structure, même bloc `meta`, même champ
+`downloaded`, mais chargé par `<script src>` plutôt que par `fetch()`.
+
+Raison mesurée, pas supposée : `fetch()` est bloqué par CORS sur `file://` (vérifié sous
+Chromium — « Failed to fetch »). Un `.json` chargé dynamiquement casserait la règle
+« ouvrir `index.html` dans un navigateur suffit pour développer », qui est un choix
+d'architecture du projet. Le `.js` satisfait toutes les raisons invoquées par la spec —
+données figées, versionnées, aucun appel réseau au chargement, date de rapatriement
+lisible. **Si le site passe un jour derrière un serveur local en développement, revenir
+au `.json` est un changement d'une ligne.**
 
 Attention en mettant les séries à jour : le creux de 2016 dans la courbe océanique est
 réel (restitution de chaleur vers l'air après le grand El Niño de 2015-2016) et le texte
 des sections le mentionne. Ne pas le lisser, et ne pas écrire que l'océan « monte sans
 jamais dévier ».
 
-### Divergences connues avec `SPEC-donnees-signal-bruit.md`
-
-Le branchement des vraies séries (P0.1) a été fait **avant** que la spec n'arrive dans
-le dépôt. Il satisfait le critère de « fait » de la spec — séries réelles, périodes de
-référence affichées, sources liées, date de rapatriement indiquée, avertissement
-« échelle illustrative » supprimé — mais il s'en écarte sur trois points, à traiter
-avant de considérer la section close :
-
-1. **Axes.** La spec demande deux axes Y distincts et étiquetés, et interdit de
-   normaliser sur une échelle commune *sans le dire*. L'implémentation normalise et
-   le dit explicitement — la lettre de l'interdiction est respectée, l'exigence des
-   deux axes ne l'est pas.
-2. **Stockage.** Les données sont des constantes inline (`AIR_C`, `OCEAN_J`) au lieu
-   du fichier `assets/data/signal-bruit.json` avec bloc `meta` prévu par la spec.
-   Les métadonnées (source, URL, référence, date) existent, mais en commentaire de
-   code plutôt qu'en données.
-3. **Incertitude.** La spec demande de représenter ou au moins de mentionner les
-   barres d'incertitude quand la source les publie. Le fichier NOAA fournit une
-   colonne d'erreur type (`WOse`), actuellement inutilisée.
-
 La fenêtre 2005-2025 est plus courte que la suggestion de la spec (1960 ou 1980 à
-aujourd'hui) mais elle est contrainte et justifiée : la série **annuelle** NOAA
+aujourd'hui) mais elle est contrainte, pas choisie : la série **annuelle** NOAA
 0-2000 m commence en 2005. Aller plus loin en arrière suppose de passer aux séries
 pentadales ou à la couche 0-700 m — un choix à documenter s'il est fait.
 
@@ -209,9 +219,10 @@ pentadales ou à la couche 0-700 m — un choix à documenter s'il est fait.
 **`docs/BACKLOG.md` est la liste qui fait foi.** Ne pas maintenir ici une seconde
 liste concurrente. En résumé, à la date de la dernière mise à jour de ce fichier :
 P0 (dette qui contredit le cadre éditorial) = vérification des références marquées
-« à vérifier » et audit du bilinguisme ; P1 = section paléoclimat et registre de
-sources unifié. Le graphique signal/bruit (P0.1) est fait, aux trois réserves
-ci-dessus près.
+« à vérifier » (P0.2) et audit du bilinguisme (P0.3) ; P1 = section paléoclimat et
+registre de sources unifié. Le graphique signal/bruit (P0.1) est **fait et conforme
+à sa spec** — le libellé de P0.1 dans le backlog, qui parle encore de « valeurs
+inventées », est périmé.
 
 ## Licence
 
