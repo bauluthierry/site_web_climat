@@ -154,17 +154,28 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 
 1. `s-hero` — accroche, point bleu pâle (plaque Voyager 1, extraits de Sagan)
 2. `s-origin` — origine cosmique/géologique de la Terre
-3. `s-holocene` — la fenêtre climatique stable (+ timeline interactive `TL`)
-4. `s-calendar` — le calendrier cosmique (4,54 Ga en un an, image + lightbox)
-5. `s-accel` — la Grande Accélération (~1950)
-6. `s-ledger` — le registre savoir/action (+ liste `LEDGER`, cœur de la thèse éditoriale)
-7. `s-signal` — graphique signal vs bruit (air vs océan), interactif via `drawChart()`
-8. `s-water` — flux vs stock de l'eau (photo Poland/USGS)
-9. `s-tipping` — points de bascule (AMOC, régime shift)
-10. `s-infra` — infrastructures conçues pour l'Holocène (nucléaire et canicule)
-11. `s-spiral` — la spirale climatique (image NASA SVS + liens)
-12. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
-13. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
+3. `s-paleo` — paléoclimat : l'objection « le climat a toujours changé », posée et retournée
+4. `s-holocene` — la fenêtre climatique stable (+ timeline interactive `TL`)
+5. `s-calendar` — le calendrier cosmique (4,54 Ga en un an, image + lightbox)
+6. `s-accel` — la Grande Accélération (~1950)
+7. `s-ledger` — le registre savoir/action (+ liste `LEDGER`, cœur de la thèse éditoriale)
+8. `s-signal` — graphique signal vs bruit (air vs océan), interactif via `drawChart()`
+9. `s-water` — flux vs stock de l'eau (photo Poland/USGS)
+10. `s-tipping` — points de bascule (AMOC, régime shift)
+11. `s-infra` — infrastructures conçues pour l'Holocène (nucléaire et canicule)
+12. `s-spiral` — la spirale climatique (image NASA SVS + liens)
+13. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
+14. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
+
+Les numéros affichés dans les `eyebrow` (01 à 13, le hero n'en portant pas) suivent cet
+ordre : **insérer une section oblige à renuméroter toutes les suivantes**, en plus de
+l'ajouter au `.rail`.
+
+`s-paleo` porte une contrainte propre, héritée de `NOTES-paleoclimat.md` : « le climat a
+toujours changé » est l'argument climatosceptique le plus répandu, et la section le pose
+elle-même en titre avant d'y répondre. Ne pas atténuer cette ouverture — l'esquive se
+voit et coûte la crédibilité. Le pivot est le chiffre de Zeebe et al. (2016) ; s'il
+bouge, c'est toute la section qui bouge.
 
 La nav `.rail` à gauche et le scroll-reveal (`IntersectionObserver`) sont générés à
 partir de ces mêmes sections ; ajouter une section implique de l'ajouter aussi au `.rail`.
@@ -236,7 +247,11 @@ liste concurrente. En résumé, à la date de la dernière mise à jour de ce fi
 **Tout le P0 est fait** — P0.1 (graphique signal/bruit), P0.2 (références « à vérifier »)
 et P0.3 (audit du bilinguisme). Les libellés correspondants du backlog, qui parlent
 encore de « valeurs inventées » et de « trois dettes documentaires », sont périmés.
-Prochain chantier : P1 — section paléoclimat, puis registre de sources unifié.
+P1.1 (section paléoclimat) est fait aussi. Prochain chantier : **P1.2, le registre de
+sources unifié** (`SPEC-sources.md`), qui devient d'autant plus utile que les sources
+citées en prose se multiplient. Reste ensuite la section « corps humain »
+(`NOTES-corps-humain.md`), qui a sa session dans `PROMPTS-claude-code.md` mais n'est
+inscrite nulle part au backlog.
 
 Deux points de dette connus, laissés de côté à dessein pour ne pas mêler du code qui
 marche à un correctif : trois chaînes visibles bilingues vivent encore en conditionnelles

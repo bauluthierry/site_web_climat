@@ -110,6 +110,11 @@
   }
   p.body { max-width: 54ch; margin: 0 auto 18px; color: var(--ink); }
   .dim { color: var(--ink-dim); }
+  /* Sub-heading inside a section: keeps the heading hierarchy honest (h2 > h3)
+     without competing visually with the section title. */
+  h3.subhead { font-family: var(--display); font-weight: 400;
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: -0.01em;
+    color: var(--pale-glow); max-width: 54ch; margin: 40px auto 14px; }
 
   /* ---------- Hero: the Voyager plate ---------- */
   /* The dot is set apart not by being brighter, but by being framed as an
@@ -323,6 +328,10 @@
   .stat-card .num { font-family: var(--mono); font-size: 1.6rem; color: var(--pale-glow); margin-bottom: 8px; }
   .stat-card.warm .num { color: var(--amber); }
   .stat-card p { font-size: 0.85rem; color: var(--ink-dim); }
+  /* Four cards: wrap 2 x 2 rather than 3 + 1, and let long plain-language dates
+     ("−2,4 milliards d'années") sit on two lines instead of three. */
+  .stat-grid.quad { max-width: 520px; }
+  .stat-grid.quad .stat-card .num { font-size: 1.1rem; line-height: 1.35; }
 
   .quote { max-width: 58ch; margin: 36px auto 0; padding-left: 22px;
     border-left: 2px solid var(--amber); text-align: left; }
@@ -355,6 +364,7 @@
   .case h4 { font-family: var(--display); font-size: 1.25rem; margin-bottom: 10px;
     color: var(--ink); font-weight: 400; }
   .case p { color: var(--ink-dim); font-size: 0.95rem; max-width: 60ch; }
+  .case p + p { margin-top: 14px; }
 
   .link-card { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px;
     max-width: 480px; margin: 36px auto 0; padding: 26px 28px; border: 1px solid var(--line);
@@ -430,6 +440,7 @@
 <nav class="rail" aria-hidden="true">
   <a href="#s-hero" class="on" data-t-label="rail_hero" data-label="Point de départ"></a>
   <a href="#s-origin" data-t-label="rail_origin" data-label="Origine"></a>
+  <a href="#s-paleo" data-t-label="rail_paleo" data-label="Paléoclimat"></a>
   <a href="#s-holocene" data-t-label="rail_holocene" data-label="Holocène"></a>
   <a href="#s-calendar" data-t-label="rail_calendar" data-label="Calendrier cosmique"></a>
   <a href="#s-accel" data-t-label="rail_accel" data-label="Accélération"></a>
@@ -485,9 +496,62 @@
   </div>
 </section>
 
+<!-- PALEOCLIMATE: the objection, posed and answered -->
+<section id="s-paleo">
+  <div class="eyebrow reveal"><span class="num">02</span>&nbsp;&nbsp;<span data-t="pa_eyebrow">Paléoclimat</span></div>
+  <h2 class="reveal" data-t="pa_title">« Le climat a toujours changé »</h2>
+  <p class="body reveal" data-t="pa_p1">C'est vrai. C'est même la première chose que dit la géologie, et elle le dit depuis plus d'un siècle. La phrase n'est pas fausse — elle est simplement interrompue. Elle s'arrête à l'endroit précis où elle devenait intéressante.</p>
+  <p class="body reveal" data-t="pa_p2">Car si nous savons que le climat a changé, c'est que nous avons appris à le lire. Et l'instrument qui établit ces bouleversements passés est le même qui mesure celui-ci. On ne peut pas invoquer l'archive pour relativiser le présent, puis refuser ce qu'elle dit du présent. Elle dit les deux, avec la même méthode.</p>
+
+  <h3 class="subhead reveal" data-t="pa_arch_h">Lire une atmosphère disparue</h3>
+  <p class="body reveal" data-t="pa_arch_p">Une bulle d'air emprisonnée dans la glace antarctique est de l'air ancien — littéralement respirable au laboratoire, et vieux de huit cent mille ans. Les sédiments marins gardent la trace des températures dans la chimie de coquilles microscopiques ; les cernes des arbres, les coraux, les pollens racontent des échelles plus courtes. Rien de tout cela n'était visible à l'œil nu. C'est le même geste que Poland plantant sa mire dans la vallée de San Joaquin, ou que le satellite qui pèse aujourd'hui les nappes depuis l'orbite : rendre mesurable ce qui ne se voyait pas.</p>
+
+  <div class="stat-grid quad reveal">
+    <div class="stat-card">
+      <div class="num" data-t="pa_e1_num">−2,4 milliards d'années</div>
+      <p data-t="pa_e1_p">La Grande Oxydation. Des cyanobactéries produisent de l'oxygène ; l'atmosphère bascule ; une grande partie du vivant de l'époque, qui s'en passait, disparaît. Nous ne sommes pas la première forme de vie à changer l'air de la planète. Nous sommes la première à le faire en deux siècles plutôt qu'en dizaines de millions d'années.</p>
+    </div>
+    <div class="stat-card">
+      <div class="num" data-t="pa_e2_num">−252 millions d'années</div>
+      <p data-t="pa_e2_p">La fin du Permien. Un volcanisme massif en Sibérie libère d'énormes quantités de carbone : réchauffement, acidification et désoxygénation des océans. C'est la plus grande extinction connue — environ 81 % des espèces marines selon l'estimation révisée de 2016. Les chiffres de 90 à 96 % qui circulent encore viennent d'un calcul qui confondait deux crises distinctes.</p>
+    </div>
+    <div class="stat-card warm">
+      <div class="num" data-t="pa_e3_num">−56 millions d'années</div>
+      <p data-t="pa_e3_p">Le PETM. Une libération massive de carbone, un réchauffement d'environ 5 °C. C'est l'analogue le plus proche de ce que nous faisons, et le seul épisode des soixante-six derniers millions d'années où le carbone soit arrivé aussi vite. « Aussi vite » demande à être mesuré — c'est l'objet de ce qui suit.</p>
+    </div>
+    <div class="stat-card">
+      <div class="num" data-t="pa_e4_num">−12 900 ans</div>
+      <p data-t="pa_e4_p">Le Dryas récent. L'Atlantique Nord retombe dans le froid en quelques décennies, associé à une perturbation de la circulation océanique par un afflux d'eau douce de fonte. Les causes exactes restent débattues. C'est le précédent géologique du mécanisme dont parle la section sur les points de bascule.</p>
+    </div>
+  </div>
+
+  <div class="case reveal">
+    <h4 data-t="pa_petm_h">Le PETM, et le chiffre qui tranche</h4>
+    <p data-t="pa_petm_p1">Le PETM est l'objection la plus sérieuse qu'on puisse opposer à ce site : un réchauffement massif, d'origine carbonée, sans aucun humain. Il mérite donc d'être regardé de près plutôt qu'écarté.</p>
+    <p data-t="pa_petm_p2">En 2016, Richard Zeebe, Andy Ridgwell et James Zachos ont fait exactement cela. Plutôt que de dater l'événement — les modèles d'âge sont trop incertains — ils ont mesuré le décalage entre les signaux du climat et ceux du cycle du carbone dans les sédiments du plateau du New Jersey. Leur résultat : la libération initiale du PETM s'est étalée sur au moins quatre mille ans. Ce qui plafonne son rythme maximal soutenu à moins de 1,1 milliard de tonnes de carbone par an. Les émissions humaines, elles, ont atteint environ 10 milliards de tonnes de carbone en 2014, l'année de référence de l'étude.</p>
+    <p data-t="pa_petm_p3">Le plus violent épisode carboné des soixante-six derniers millions d'années allait donc, au mieux, à moins du dixième de notre rythme. Les auteurs en tirent une conclusion sobre et lourde : nous sommes entrés dans un état « sans analogue ». Et ils précisent ce qu'il coûte — l'absence de précédent n'est pas rassurante, c'est elle qui rend les projections difficiles. Ils ajoutent que les perturbations à venir des écosystèmes dépasseront probablement les extinctions, restées limitées, du PETM.</p>
+  </div>
+
+  <div class="quote reveal">
+    <p data-t="pa_quote">« Si vous frappez un système très vite, il répond généralement autrement que si vous le poussez lentement mais régulièrement. »</p>
+    <cite data-t="pa_quote_cite">Richard Zeebe, University of Hawaiʻi at Mānoa</cite>
+  </div>
+
+  <p class="body reveal dim" style="margin-top:26px; font-size:0.92rem" data-t="pa_cycle">Et si c'était un cycle naturel ? Les grands cycles glaciaires ont une cause identifiée : les variations lentes de l'orbite et de l'axe de la Terre, calculables des siècles à l'avance. C'est justement parce qu'ils sont calculables qu'on peut vérifier ce qu'ils prescrivent aujourd'hui — et ce n'est pas ce que le thermomètre indique. L'argument du cycle naturel ne tient pas, précisément parce que les cycles naturels, eux, sont connus.</p>
+
+  <p class="body reveal" style="margin-top:30px" data-t="pa_close1">Rien de tout cela ne relativise le présent : tout le qualifie. Ce qui est inédit n'est pas que le climat change — c'est la vitesse à laquelle il change. Les écosystèmes encaissent le lent et rompent sous le rapide.</p>
+  <p class="body reveal" style="margin-top:22px" data-t="pa_close2">Et cela donne à ce qui suit son vrai sens. Les onze mille ans de calme dans lesquels tout ce que nous sommes a été bâti n'étaient pas la norme dont nous nous serions écartés. C'était une exception. Une accalmie, dans une histoire qui n'en promettait pas.</p>
+
+  <p class="ledger-caption reveal"><span data-t="pa_ref_note"></span><br>
+    Zeebe, R. E., Ridgwell, A. &amp; Zachos, J. C. « Anthropogenic carbon release rate unprecedented during the past 66 million years », <i>Nature Geoscience</i> 9, 325-329, 2016 — <a class="src-link" href="https://doi.org/10.1038/ngeo2681" target="_blank" rel="noopener">10.1038/ngeo2681</a> ·
+    Stanley, S. M. « Estimates of the magnitudes of major marine mass extinctions in earth history », <i>PNAS</i> 113, 2016 — <a class="src-link" href="https://doi.org/10.1073/pnas.1613094113" target="_blank" rel="noopener">10.1073/pnas.1613094113</a><br>
+    Lyons, T. W., Reinhard, C. T. &amp; Planavsky, N. J. « The rise of oxygen in Earth's early ocean and atmosphere », <i>Nature</i> 506, 307-315, 2014 — <a class="src-link" href="https://doi.org/10.1038/nature13068" target="_blank" rel="noopener">10.1038/nature13068</a> ·
+    <a class="src-link" data-t="pa_src_ipcc" href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-2/" target="_blank" rel="noopener">GIEC, sixième rapport, groupe I, chapitre 2</a> <span data-t="pa_src_ipcc_note">(paléoclimat, Dryas récent, forçage orbital)</span></p>
+</section>
+
 <!-- HOLOCENE + timeline -->
 <section id="s-holocene">
-  <div class="eyebrow reveal"><span class="num">02</span>&nbsp;&nbsp;<span data-t="h_eyebrow">La fenêtre stable</span></div>
+  <div class="eyebrow reveal"><span class="num">03</span>&nbsp;&nbsp;<span data-t="h_eyebrow">La fenêtre stable</span></div>
   <h2 class="reveal" data-t="h_title">Onze mille ans de calme</h2>
   <p class="body reveal" data-t="h_p1">Presque toute l'histoire humaine tient dans une brève accalmie climatique : l'Holocène. Un climat exceptionnellement stable qui a rendu possibles l'agriculture, les villes, l'écriture, la science. Tout ce que nous appelons civilisation a poussé dans cette fenêtre.</p>
   <div class="timeline-wrap reveal">
@@ -499,7 +563,7 @@
 
 <!-- COSMIC CALENDAR: both timelines integrated into one compressed year -->
 <section id="s-calendar">
-  <div class="eyebrow reveal"><span class="num">03</span>&nbsp;&nbsp;<span data-t="cal_eyebrow">Le calendrier cosmique</span></div>
+  <div class="eyebrow reveal"><span class="num">04</span>&nbsp;&nbsp;<span data-t="cal_eyebrow">Le calendrier cosmique</span></div>
   <h2 class="reveal" data-t="cal_title">4,54 milliards d'années, condensées en un an</h2>
   <p class="body reveal" data-t="cal_p1">Carl Sagan popularisa un outil simple : condenser une durée immense dans le format d'une seule année, pour rendre l'échelle sensible plutôt qu'abstraite. Son « calendrier cosmique » comprimait l'âge de l'univers ; celui-ci comprime seulement l'âge de la Terre — 4,54 milliards d'années tenant dans 365 jours. À cette échelle, une seconde vaut environ 144 ans.</p>
 
@@ -523,7 +587,7 @@
 
 <!-- GREAT ACCELERATION -->
 <section id="s-accel">
-  <div class="eyebrow reveal"><span class="num">04</span>&nbsp;&nbsp;<span data-t="a_eyebrow">L'accélération</span></div>
+  <div class="eyebrow reveal"><span class="num">05</span>&nbsp;&nbsp;<span data-t="a_eyebrow">L'accélération</span></div>
   <h2 class="reveal" data-t="a_title">Le moment où nous sommes devenus une force</h2>
   <p class="body reveal" data-t="a_p1">Vers 1950, presque toutes les courbes de l'activité humaine se sont redressées d'un coup — population, énergie, transports, engrais, dioxyde de carbone. Les scientifiques appellent cela la Grande Accélération. C'est l'instant où une espèce est devenue une force géologique, capable de modifier l'atmosphère entière.</p>
   <p class="body reveal dim" data-t="a_p2">La planète n'a pas rétréci. C'est notre empreinte qui a grandi jusqu'à toucher les parois du système.</p>
@@ -531,7 +595,7 @@
 
 <!-- THE LEDGER: what we knew -->
 <section id="s-ledger">
-  <div class="eyebrow reveal"><span class="num">05</span>&nbsp;&nbsp;<span data-t="l_eyebrow">Ce que nous savions</span></div>
+  <div class="eyebrow reveal"><span class="num">06</span>&nbsp;&nbsp;<span data-t="l_eyebrow">Ce que nous savions</span></div>
   <h2 class="reveal" data-t="l_title">Le savoir est arrivé bien avant l'action</h2>
   <p class="body reveal" data-t="l_p1">L'histoire habituelle dit que nous avons découvert le problème trop tard. Les faits disent autre chose. L'avertissement était là, clair, depuis plus d'un siècle.</p>
   <div class="ledger" id="ledger"></div>
@@ -540,7 +604,7 @@
 
 <!-- SIGNAL VS NOISE -->
 <section id="s-signal">
-  <div class="eyebrow reveal"><span class="num">06</span>&nbsp;&nbsp;<span data-t="sn_eyebrow">Lire les données honnêtement</span></div>
+  <div class="eyebrow reveal"><span class="num">07</span>&nbsp;&nbsp;<span data-t="sn_eyebrow">Lire les données honnêtement</span></div>
   <h2 class="reveal" data-t="sn_title">Signal contre bruit</h2>
   <p class="body reveal" data-t="sn_p1">Une année plus fraîche que la précédente ne dément rien. La température de l'air oscille d'année en année au gré d'El Niño ; la chaleur accumulée par l'océan, elle, monte presque sans interruption. Distinguer les deux, c'est refuser autant le déni que la panique.</p>
   <div class="toggle-row reveal" id="snToggle">
@@ -557,7 +621,7 @@
 
 <!-- WATER: flux vs stock -->
 <section id="s-water">
-  <div class="eyebrow reveal"><span class="num">07</span>&nbsp;&nbsp;<span data-t="w_eyebrow">L'eau</span></div>
+  <div class="eyebrow reveal"><span class="num">08</span>&nbsp;&nbsp;<span data-t="w_eyebrow">L'eau</span></div>
   <h2 class="reveal" data-t="w_title">Vivre sur un capital, ou sur un revenu</h2>
   <p class="body reveal" data-t="w_p1">Le langage courant confond deux eaux très différentes. L'eau de pluie et de rivière est un flux — un revenu qui se renouvelle chaque saison, tant qu'on ne prélève pas plus vite qu'il ne se remplit. L'eau souterraine profonde est souvent un stock — un capital accumulé sur des milliers, parfois des dizaines de milliers d'années, à une vitesse de recharge presque nulle à l'échelle d'une vie humaine. Les hydrogéologues appellent d'ailleurs son épuisement par son nom exact : le minage.</p>
 
@@ -598,7 +662,7 @@
 
 <!-- TIPPING POINTS: AMOC + El Niño regime shift -->
 <section id="s-tipping">
-  <div class="eyebrow reveal"><span class="num">08</span>&nbsp;&nbsp;<span data-t="t_eyebrow">Points de bascule</span></div>
+  <div class="eyebrow reveal"><span class="num">09</span>&nbsp;&nbsp;<span data-t="t_eyebrow">Points de bascule</span></div>
   <h2 class="reveal" data-t="t_title">La vitesse, pas le seuil</h2>
   <p class="body reveal" data-t="t_p1">En 2004, le film Le Jour d'après montre un grand courant océanique s'effondrer en quelques jours, plongeant l'hémisphère nord dans une glaciation instantanée. C'est physiquement absurde. Mais le phénomène qu'il caricature est réel — et la science qui corrige l'exagération hollywoodienne aboutit, ici, à une conclusion plus pressante, pas moins.</p>
 
@@ -650,7 +714,7 @@
 
 <!-- INFRASTRUCTURE: nuclear power built for a stable climate -->
 <section id="s-infra">
-  <div class="eyebrow reveal"><span class="num">09</span>&nbsp;&nbsp;<span data-t="i_eyebrow">Infrastructures</span></div>
+  <div class="eyebrow reveal"><span class="num">10</span>&nbsp;&nbsp;<span data-t="i_eyebrow">Infrastructures</span></div>
   <h2 class="reveal" data-t="i_title">Conçu pour un climat qui n'existe plus</h2>
   <p class="body reveal" data-t="i_p1">Le nucléaire est une des réponses bas-carbone au réchauffement. Mais nos centrales, comme la plupart de nos infrastructures, ont été conçues pour le climat stable de l'Holocène — et rencontrent un monde qui ne l'est plus. L'été 2026 en offre une illustration précise, sans dramatisation : ce n'est pas un problème de sûreté, c'est un problème de fiabilité.</p>
 
@@ -679,7 +743,7 @@
 
 <!-- CLIMATE SPIRAL: a visual, not a number -->
 <section id="s-spiral">
-  <div class="eyebrow reveal"><span class="num">10</span>&nbsp;&nbsp;<span data-t="sp_eyebrow">Une image</span></div>
+  <div class="eyebrow reveal"><span class="num">11</span>&nbsp;&nbsp;<span data-t="sp_eyebrow">Une image</span></div>
   <h2 class="reveal" data-t="sp_title">Une spirale, pas une ligne</h2>
   <p class="body reveal" data-t="sp_p1">En 2016, le climatologue Ed Hawkins (Université de Reading, auteur principal du sixième rapport du GIEC) a proposé une autre manière de montrer la température mondiale : une spirale plutôt qu'une ligne. Un tour par année, les mois disposés en cercle, le tracé qui s'éloigne du centre à mesure que la température grimpe. Lente et régulière au début du vingtième siècle, la spirale jaillit vers le bord dans les dernières décennies. Elle ne remplace pas le graphique signal contre bruit de tout à l'heure — elle le fait sentir, sans un chiffre à lire.</p>
 
@@ -706,7 +770,7 @@
 
 <!-- WORKING WITH NATURE: the demanding optimism -->
 <section id="s-nature">
-  <div class="eyebrow reveal"><span class="num">11</span>&nbsp;&nbsp;<span data-t="n_eyebrow">L'optimisme exigeant</span></div>
+  <div class="eyebrow reveal"><span class="num">12</span>&nbsp;&nbsp;<span data-t="n_eyebrow">L'optimisme exigeant</span></div>
   <h2 class="reveal" data-t="n_title">Un optimisme qui a passé le tri</h2>
   <p class="body reveal" data-t="n_p1">On pense d'ordinaire la nature comme quelque chose à protéger. Il faut aussi penser à comment elle peut nous protéger, elle. C'est la promesse des solutions fondées sur la nature — et elle est mesurée, pas seulement espérée.</p>
 
@@ -763,7 +827,7 @@
 
 <!-- FORK -->
 <section id="s-fork">
-  <div class="eyebrow reveal"><span class="num">12</span>&nbsp;&nbsp;<span data-t="f_eyebrow">Le point de départ</span></div>
+  <div class="eyebrow reveal"><span class="num">13</span>&nbsp;&nbsp;<span data-t="f_eyebrow">Le point de départ</span></div>
   <h2 class="reveal" data-t="f_title">Le futur n'est pas encore écrit</h2>
   <p class="body reveal" data-t="f_p1">Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.</p>
   <div class="fork reveal">
@@ -897,6 +961,7 @@ const I18N = {
      are translated as an attribute (data-t-label), not as text content. */
   rail_hero:{fr:"Point de départ",en:"Starting Point"},
   rail_origin:{fr:"Origine",en:"Origin"},
+  rail_paleo:{fr:"Paléoclimat",en:"Palaeoclimate"},
   rail_holocene:{fr:"Holocène",en:"Holocene"},
   rail_calendar:{fr:"Calendrier cosmique",en:"Cosmic Calendar"},
   rail_accel:{fr:"Accélération",en:"Acceleration"},
@@ -934,6 +999,49 @@ const I18N = {
         en:"4.5 billion years ago, the dust of dead stars gathered into a world. The carbon in our bones, the iron in our blood, the oxygen we breathe: all of it was cooked in stars that lived and died before the Sun existed."},
   o_p2:{fr:"Nous ne sommes pas des visiteurs sur cette planète. Nous en sommes issus — une manière qu'a trouvée la matière de se contempler elle-même.",
         en:"We are not visitors on this planet. We are of it — a way that matter has found to contemplate itself."},
+  pa_eyebrow:{fr:"Paléoclimat",en:"Palaeoclimate"},
+  pa_title:{fr:"« Le climat a toujours changé »",en:"“The climate has always changed”"},
+  pa_p1:{fr:"C'est vrai. C'est même la première chose que dit la géologie, et elle le dit depuis plus d'un siècle. La phrase n'est pas fausse — elle est simplement interrompue. Elle s'arrête à l'endroit précis où elle devenait intéressante.",
+        en:"It is true. It is the first thing geology says, and it has been saying it for more than a century. The sentence is not wrong — it is merely cut short. It stops at exactly the point where it was becoming interesting."},
+  pa_p2:{fr:"Car si nous savons que le climat a changé, c'est que nous avons appris à le lire. Et l'instrument qui établit ces bouleversements passés est le même qui mesure celui-ci. On ne peut pas invoquer l'archive pour relativiser le présent, puis refuser ce qu'elle dit du présent. Elle dit les deux, avec la même méthode.",
+        en:"For if we know the climate has changed, it is because we learned to read it. And the instrument that establishes those past upheavals is the one that measures this one. You cannot invoke the archive to put the present in perspective, then refuse what it says about the present. It says both, by the same method."},
+  pa_arch_h:{fr:"Lire une atmosphère disparue",en:"Reading a vanished atmosphere"},
+  pa_arch_p:{fr:"Une bulle d'air emprisonnée dans la glace antarctique est de l'air ancien — littéralement respirable au laboratoire, et vieux de huit cent mille ans. Les sédiments marins gardent la trace des températures dans la chimie de coquilles microscopiques ; les cernes des arbres, les coraux, les pollens racontent des échelles plus courtes. Rien de tout cela n'était visible à l'œil nu. C'est le même geste que Poland plantant sa mire dans la vallée de San Joaquin, ou que le satellite qui pèse aujourd'hui les nappes depuis l'orbite : rendre mesurable ce qui ne se voyait pas.",
+        en:"A bubble of air trapped in Antarctic ice is ancient air — literally breathable in the laboratory, and eight hundred thousand years old. Marine sediments hold the trace of past temperatures in the chemistry of microscopic shells; tree rings, corals and pollen tell shorter spans. None of it was visible to the naked eye. It is the same gesture as Poland planting his marker in the San Joaquin Valley, or the satellite that now weighs aquifers from orbit: making measurable what could not be seen."},
+  pa_e1_num:{fr:"−2,4 milliards d'années",en:"−2.4 billion years"},
+  pa_e1_p:{fr:"La Grande Oxydation. Des cyanobactéries produisent de l'oxygène ; l'atmosphère bascule ; une grande partie du vivant de l'époque, qui s'en passait, disparaît. Nous ne sommes pas la première forme de vie à changer l'air de la planète. Nous sommes la première à le faire en deux siècles plutôt qu'en dizaines de millions d'années.",
+        en:"The Great Oxidation. Cyanobacteria produce oxygen; the atmosphere tips; much of the life of the time, which did without it, disappears. We are not the first form of life to change the planet's air. We are the first to do it in two centuries rather than tens of millions of years."},
+  pa_e2_num:{fr:"−252 millions d'années",en:"−252 million years"},
+  pa_e2_p:{fr:"La fin du Permien. Un volcanisme massif en Sibérie libère d'énormes quantités de carbone : réchauffement, acidification et désoxygénation des océans. C'est la plus grande extinction connue — environ 81 % des espèces marines selon l'estimation révisée de 2016. Les chiffres de 90 à 96 % qui circulent encore viennent d'un calcul qui confondait deux crises distinctes.",
+        en:"The end of the Permian. Massive volcanism in Siberia releases enormous quantities of carbon: warming, acidification and deoxygenation of the oceans. It is the largest extinction known — about 81% of marine species, on the revised 2016 estimate. The figures of 90 to 96% still in circulation come from a calculation that merged two distinct crises."},
+  pa_e3_num:{fr:"−56 millions d'années",en:"−56 million years"},
+  pa_e3_p:{fr:"Le PETM. Une libération massive de carbone, un réchauffement d'environ 5 °C. C'est l'analogue le plus proche de ce que nous faisons, et le seul épisode des soixante-six derniers millions d'années où le carbone soit arrivé aussi vite. « Aussi vite » demande à être mesuré — c'est l'objet de ce qui suit.",
+        en:"The PETM. A massive release of carbon, warming of about 5 °C. It is the closest analogue to what we are doing, and the only episode of the past sixty-six million years in which carbon arrived that fast. “That fast” needs measuring — which is what follows."},
+  pa_e4_num:{fr:"−12 900 ans",en:"−12,900 years"},
+  pa_e4_p:{fr:"Le Dryas récent. L'Atlantique Nord retombe dans le froid en quelques décennies, associé à une perturbation de la circulation océanique par un afflux d'eau douce de fonte. Les causes exactes restent débattues. C'est le précédent géologique du mécanisme dont parle la section sur les points de bascule.",
+        en:"The Younger Dryas. The North Atlantic falls back into cold within a few decades, associated with a disruption of ocean circulation by an inflow of meltwater. The exact causes remain debated. It is the geological precedent for the mechanism discussed in the section on tipping points."},
+  pa_petm_h:{fr:"Le PETM, et le chiffre qui tranche",en:"The PETM, and the number that settles it"},
+  pa_petm_p1:{fr:"Le PETM est l'objection la plus sérieuse qu'on puisse opposer à ce site : un réchauffement massif, d'origine carbonée, sans aucun humain. Il mérite donc d'être regardé de près plutôt qu'écarté.",
+        en:"The PETM is the most serious objection that can be raised against this site: massive warming, carbon-driven, with no humans involved. It deserves to be looked at closely rather than waved away."},
+  pa_petm_p2:{fr:"En 2016, Richard Zeebe, Andy Ridgwell et James Zachos ont fait exactement cela. Plutôt que de dater l'événement — les modèles d'âge sont trop incertains — ils ont mesuré le décalage entre les signaux du climat et ceux du cycle du carbone dans les sédiments du plateau du New Jersey. Leur résultat : la libération initiale du PETM s'est étalée sur au moins quatre mille ans. Ce qui plafonne son rythme maximal soutenu à moins de 1,1 milliard de tonnes de carbone par an. Les émissions humaines, elles, ont atteint environ 10 milliards de tonnes de carbone en 2014, l'année de référence de l'étude.",
+        en:"In 2016, Richard Zeebe, Andy Ridgwell and James Zachos did exactly that. Rather than date the event — age models are too uncertain — they measured the lag between climate signals and carbon-cycle signals in sediments from the New Jersey shelf. Their result: the initial PETM release was spread over at least four thousand years. That caps its maximum sustained rate at less than 1.1 billion tonnes of carbon a year. Human emissions, for their part, reached about 10 billion tonnes of carbon in 2014, the study's reference year."},
+  pa_petm_p3:{fr:"Le plus violent épisode carboné des soixante-six derniers millions d'années allait donc, au mieux, à moins du dixième de notre rythme. Les auteurs en tirent une conclusion sobre et lourde : nous sommes entrés dans un état « sans analogue ». Et ils précisent ce qu'il coûte — l'absence de précédent n'est pas rassurante, c'est elle qui rend les projections difficiles. Ils ajoutent que les perturbations à venir des écosystèmes dépasseront probablement les extinctions, restées limitées, du PETM.",
+        en:"The most violent carbon episode of the past sixty-six million years was therefore running, at best, at less than a tenth of our rate. The authors draw a sober and heavy conclusion: we have entered a “no-analogue” state. And they spell out what it costs — the absence of precedent is not reassuring, it is what makes projections hard. They add that coming ecosystem disruptions are likely to exceed the relatively limited extinctions seen at the PETM."},
+  pa_quote:{fr:"« Si vous frappez un système très vite, il répond généralement autrement que si vous le poussez lentement mais régulièrement. »",
+        en:"“If you kick a system very fast, it usually responds differently than if you nudge it slowly but steadily.”"},
+  pa_quote_cite:{fr:"Richard Zeebe, University of Hawaiʻi at Mānoa",en:"Richard Zeebe, University of Hawaiʻi at Mānoa"},
+  pa_cycle:{fr:"Et si c'était un cycle naturel ? Les grands cycles glaciaires ont une cause identifiée : les variations lentes de l'orbite et de l'axe de la Terre, calculables des siècles à l'avance. C'est justement parce qu'ils sont calculables qu'on peut vérifier ce qu'ils prescrivent aujourd'hui — et ce n'est pas ce que le thermomètre indique. L'argument du cycle naturel ne tient pas, précisément parce que les cycles naturels, eux, sont connus.",
+        en:"What if it were a natural cycle? The great glacial cycles have an identified cause: the slow variations of Earth's orbit and axis, calculable centuries ahead. It is precisely because they are calculable that we can check what they prescribe today — and it is not what the thermometer shows. The natural-cycle argument fails for the very reason that natural cycles are known."},
+  pa_close1:{fr:"Rien de tout cela ne relativise le présent : tout le qualifie. Ce qui est inédit n'est pas que le climat change — c'est la vitesse à laquelle il change. Les écosystèmes encaissent le lent et rompent sous le rapide.",
+        en:"None of this puts the present in perspective: all of it qualifies the present. What is unprecedented is not that the climate is changing — it is how fast. Ecosystems absorb the slow and break under the fast."},
+  pa_close2:{fr:"Et cela donne à ce qui suit son vrai sens. Les onze mille ans de calme dans lesquels tout ce que nous sommes a été bâti n'étaient pas la norme dont nous nous serions écartés. C'était une exception. Une accalmie, dans une histoire qui n'en promettait pas.",
+        en:"And that gives what follows its real meaning. The eleven thousand years of calm in which everything we are was built were not the norm we have strayed from. They were an exception. A lull, in a history that promised none."},
+  pa_ref_note:{fr:"Le PETM est établi ici d'après l'article lui-même : les quatre mille ans, le plafond de 1,1 et les 10 milliards de tonnes de 2014 en sont les chiffres, de même que l'expression « sans analogue ». Le réchauffement d'environ 5 °C est celui que retient cette étude ; les reconstructions publiées vont au-delà. Pour l'estimation du Permien, Stanley écrit que « la vie n'a pas failli disparaître à la fin du Permien, contrairement à ce qu'on a souvent affirmé » — refuser la dramatisation vaut aussi pour les catastrophes du passé.",
+        en:"The PETM is established here from the paper itself: the four thousand years, the 1.1 ceiling and the 10 billion tonnes of 2014 are its figures, as is the phrase “no-analogue”. The warming of about 5 °C is the one this study adopts; published reconstructions range higher. On the Permian estimate, Stanley writes that “life did not nearly disappear at the end of the Permian, as has often been claimed” — refusing dramatization applies to past catastrophes too."},
+
+  pa_src_ipcc:{fr:"GIEC, sixième rapport, groupe I, chapitre 2",en:"IPCC, Sixth Assessment Report, WGI, Chapter 2"},
+  pa_src_ipcc_note:{fr:"(paléoclimat, Dryas récent, forçage orbital)",en:"(palaeoclimate, Younger Dryas, orbital forcing)"},
+
   h_eyebrow:{fr:"La fenêtre stable",en:"The stable window"},
   h_title:{fr:"Onze mille ans de calme",en:"Eleven thousand calm years"},
   h_p1:{fr:"Presque toute l'histoire humaine tient dans une brève accalmie climatique : l'Holocène. Un climat exceptionnellement stable qui a rendu possibles l'agriculture, les villes, l'écriture, la science. Tout ce que nous appelons civilisation a poussé dans cette fenêtre.",
