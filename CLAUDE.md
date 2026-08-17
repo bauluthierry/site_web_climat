@@ -48,11 +48,10 @@ met du matériau brut en ligne ; une `SPEC-*.md` ignorée fait refaire le travai
   (`assets/data/signal-bruit.json` avec un bloc `meta`), et les pièges de cadrage
   à éviter. **Appliquée** — voir la section Données plus bas, y compris l'unique
   écart assumé (fichier `.js` au lieu de `.json`, pour une raison mesurée).
-- **`SPEC-sources.md`** — le registre de sources unifié à construire
-  (`assets/data/sources.json`), les balises `<span class="cite" data-src="…">`, la
-  page « Sources », et la règle « une affirmation chiffrée = une citation ».
-  Rappel utile : les métadonnées bibliographiques ne se traduisent pas ; seuls les
-  champs `note` et les libellés d'interface sont bilingues.
+- **`SPEC-sources.md`** — le registre de sources unifié, la règle « une affirmation
+  chiffrée = une citation », et le rappel que les métadonnées bibliographiques ne se
+  traduisent pas. **Appliquée**, à un écart près (fichier `.js`, même raison que pour
+  les données du graphique) — voir la section Registre de sources plus bas.
 
 ### Les notes de session (`NOTES-*.md`)
 
@@ -166,6 +165,7 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 12. `s-spiral` — la spirale climatique (image NASA SVS + liens)
 13. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
 14. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
+15. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit)
 
 Les numéros affichés dans les `eyebrow` (01 à 13, le hero n'en portant pas) suivent cet
 ordre : **insérer une section oblige à renuméroter toutes les suivantes**, en plus de
@@ -240,6 +240,47 @@ aujourd'hui) mais elle est contrainte, pas choisie : la série **annuelle** NOAA
 0-2000 m commence en 2005. Aller plus loin en arrière suppose de passer aux séries
 pentadales ou à la couche 0-700 m — un choix à documenter s'il est fait.
 
+## Registre de sources
+
+Toute la bibliographie du site vit dans `assets/data/sources.js` — une entrée par
+source, un identifiant court et stable. **Rien de bibliographique ne doit plus être
+tapé dans `index.html` ni dans `I18N`.** Une source citée par deux sections n'est
+saisie qu'une fois et porte le même numéro aux deux endroits.
+
+Trois façons de s'en servir :
+
+| Marquage | Effet |
+|---|---|
+| `<div class="sec-sources" data-src-list="id1,id2">` | Liste de sources en fin de section, rendue depuis le registre |
+| `[[cite:id]]` dans une chaîne `I18N`, sur un élément `data-t-html` | Marqueur numéroté en ligne, cliquable vers l'entrée |
+| Section `s-sources` | La vue complète, groupée par genre |
+
+Les numéros sont attribués **par ordre d'apparition dans le document**, recalculés à
+chaque `applyLang()` : ils restent donc en ordre de lecture dans les deux langues.
+
+Points à respecter :
+
+- **Le genre compte.** `type` distingue `article` (revu par les pairs) de `commentary`
+  (plaidoyer), `media`, `report`, `dataset`, `book`. Le rendu l'affiche : c'est au
+  lecteur de juger du poids d'une source, pas au site de l'aplatir.
+- **`access`** (`open` / `paywall` / `public-domain`) est affiché aussi.
+- **`status: "a-verifier"`** existe pour toute référence incomplète, et s'affiche comme
+  telle. Aucune entrée ne le porte actuellement — P0.2 les a toutes soldées. Si une
+  affirmation entre sans source complète, mettre ce statut plutôt que de la laisser nue.
+- **`title` accepte deux formes.** Une chaîne = un titre publié, qui ne se traduit pas
+  (un article francophone garde son titre français en anglais, c'est voulu). Un objet
+  `{fr, en}` = une description que *nous* avons écrite pour nommer un contenu sans
+  titre officiel, et qui doit donc suivre la langue.
+- **Les crédits des visuels restent au point d'usage**, dans le `figcaption`. Le
+  registre les double, il ne les remplace pas — `SPEC-sources.md` §5 l'exige.
+- Comme pour les données du graphique, le fichier est un `.js` et non un `.json` :
+  `fetch()` est bloqué sur `file://`. Même raison, même contrepartie documentée.
+
+Reste à faire pour atteindre le critère de « fait » complet de la spec : la règle
+« une affirmation chiffrée = une citation » n'est appliquée qu'au niveau des sections,
+pas encore chiffre par chiffre dans le corps du texte. Le mécanisme `[[cite:id]]` est en
+place et testé pour ça.
+
 ## À faire
 
 **`docs/BACKLOG.md` est la liste qui fait foi.** Ne pas maintenir ici une seconde
@@ -247,9 +288,9 @@ liste concurrente. En résumé, à la date de la dernière mise à jour de ce fi
 **Tout le P0 est fait** — P0.1 (graphique signal/bruit), P0.2 (références « à vérifier »)
 et P0.3 (audit du bilinguisme). Les libellés correspondants du backlog, qui parlent
 encore de « valeurs inventées » et de « trois dettes documentaires », sont périmés.
-P1.1 (section paléoclimat) est fait aussi. Prochain chantier : **P1.2, le registre de
-sources unifié** (`SPEC-sources.md`), qui devient d'autant plus utile que les sources
-citées en prose se multiplient. Reste ensuite la section « corps humain »
+P1.1 (section paléoclimat) et P1.2 (registre de sources) sont faits aussi : **le backlog
+est vide jusqu'à P2**. Restent donc la checklist qualité avant lancement (P2.1), la
+vérification des droits d'images (P2.2), et la section « corps humain »
 (`NOTES-corps-humain.md`), qui a sa session dans `PROMPTS-claude-code.md` mais n'est
 inscrite nulle part au backlog.
 

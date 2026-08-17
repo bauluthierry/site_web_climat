@@ -1,0 +1,341 @@
+/* Registre de sources — appareil documentaire du site.
+ *
+ * Une entree par source, un identifiant stable et court. Une source citee dans
+ * deux sections n'est saisie qu'une fois : c'est tout l'objet du fichier.
+ *
+ * Format .js et non .json, pour la meme raison que signal-bruit.js : fetch() est
+ * bloque sur file:// et le site doit rester ouvrable par double-clic. Le contenu
+ * ci-dessous est du JSON strict, a la structure prevue par docs/SPEC-sources.md.
+ *
+ * Champs :
+ *   type    article | report | dataset | media | commentary | book
+ *           Le genre de la source, affiche au rendu : un commentary (plaidoyer)
+ *           n'a pas le meme statut qu'un article revu par les pairs.
+ *   access  open | paywall | public-domain
+ *   status  "a-verifier" tant que la reference est incomplete. Absent = verifiee.
+ *   note    optionnelle, bilingue — quand le statut de la source merite une phrase.
+ *
+ * Les metadonnees bibliographiques (auteurs, titres, revues) ne se traduisent pas.
+ * Seuls les champs `note` et les libelles d'interface sont bilingues.
+ *
+ * Metadonnees des articles rapatriees depuis Crossref le 17 aout 2026.
+ */
+window.SOURCES = {
+
+  /* ---------- Articles revus par les pairs ---------- */
+
+  zeebe2016: {
+    type: "article", access: "paywall",
+    authors: "Zeebe, R. E., Ridgwell, A. & Zachos, J. C.",
+    title: "Anthropogenic carbon release rate unprecedented during the past 66 million years",
+    publication: "Nature Geoscience", volume: "9", pages: "325-329", year: 2016,
+    doi: "10.1038/ngeo2681",
+    note: {
+      fr: "Le pivot de la section paléoclimat. Version acceptée déposée en libre accès par l'auteur.",
+      en: "The pivot of the palaeoclimate section. Accepted version posted open access by the author."
+    }
+  },
+  stanley2016: {
+    type: "article", access: "open",
+    authors: "Stanley, S. M.",
+    title: "Estimates of the magnitudes of major marine mass extinctions in earth history",
+    publication: "Proceedings of the National Academy of Sciences", volume: "113", year: 2016,
+    doi: "10.1073/pnas.1613094113",
+    note: {
+      fr: "Révise à la baisse l'ampleur de l'extinction fin-Permien : environ 81 % des espèces marines, et non les 90 à 96 % souvent cités.",
+      en: "Revises the end-Permian extinction downward: about 81% of marine species, not the 90-96% often quoted."
+    }
+  },
+  lyons2014: {
+    type: "article", access: "paywall",
+    authors: "Lyons, T. W., Reinhard, C. T. & Planavsky, N. J.",
+    title: "The rise of oxygen in Earth's early ocean and atmosphere",
+    publication: "Nature", volume: "506", pages: "307-315", year: 2014,
+    doi: "10.1038/nature13068"
+  },
+  an2025: {
+    type: "article", access: "open",
+    authors: "An, Q., Liu, L., Staal, A., Yang, K., Cheng, Y., Liu, J. & Huang, G.",
+    title: "Land Cover Changes Redistribute China's Water Resources Through Atmospheric Moisture Recycling",
+    publication: "Earth's Future", volume: "13", issue: "10", year: 2025,
+    doi: "10.1029/2024EF005565",
+    note: {
+      fr: "Couvre l'ensemble des changements d'usage des sols de 2001 à 2020, pas le seul reboisement des Trois-Nords.",
+      en: "Covers all land use and cover change from 2001 to 2020, not the Three-North reforestation alone."
+    }
+  },
+  xiao2020: {
+    type: "article", access: "open",
+    authors: "Xiao, Y., Xiao, Q. & Sun, X.",
+    title: "Ecological Risks Arising from the Impact of Large-scale Afforestation on the Regional Water Supply Balance in Southwest China",
+    publication: "Scientific Reports", volume: "10", year: 2020,
+    doi: "10.1038/s41598-020-61108-w"
+  },
+  cao2011: {
+    type: "article", access: "paywall",
+    authors: "Cao, S., Sun, G., Zhang, Z., Chen, L., Feng, Q., Fu, B., McNulty, S., Shankman, D., Tang, J., Wang, Y. & Wei, X.",
+    title: "Greening China Naturally",
+    publication: "AMBIO", volume: "40", pages: "828-831", year: 2011,
+    doi: "10.1007/s13280-011-0150-8"
+  },
+  vanwesten2026: {
+    type: "article", access: "open",
+    authors: "van Westen, R. M., Börner, R. & Dijkstra, H. A.",
+    title: "Failure to track a stable AMOC state under rapid climate change",
+    publication: "Nature Climate Change", year: 2026,
+    doi: "10.1038/s41558-026-02730-w"
+  },
+  armstrongmckay2022: {
+    type: "article", access: "paywall",
+    authors: "Armstrong McKay, D. I., Staal, A., Abrams, J. F., Winkelmann, R., Sakschewski, B., Loriani, S., Fetzer, I., Cornell, S. E., Rockström, J. & Lenton, T. M.",
+    title: "Exceeding 1.5°C global warming could trigger multiple climate tipping points",
+    publication: "Science", volume: "377", year: 2022,
+    doi: "10.1126/science.abn7950"
+  },
+  xue2025: {
+    type: "article", access: "open",
+    authors: "Xue, A., Geng, X., Jin, F.-F., Shin, Y., Sung, M. & Kug, J.-S.",
+    title: "Super El Niño events drive climate regime shifts with enhanced risks under global warming",
+    publication: "Nature Communications", volume: "16", year: 2025,
+    doi: "10.1038/s41467-025-66143-7"
+  },
+  levitus2012: {
+    type: "article", access: "paywall",
+    authors: "Levitus, S., Antonov, J. I., Boyer, T. P., Baranova, O. K., Garcia, H. E., Locarnini, R. A., Mishonov, A. V., Reagan, J. R., Seidov, D., Yarosh, E. S. & Zweng, M. M.",
+    title: "World ocean heat content and thermosteric sea level change (0–2000 m), 1955–2010",
+    publication: "Geophysical Research Letters", volume: "39", year: 2012,
+    doi: "10.1029/2012GL051106",
+    note: {
+      fr: "Définit la climatologie 1955-2006 qui sert de référence à la série de chaleur océanique du graphique.",
+      en: "Defines the 1955-2006 climatology used as the baseline for the chart's ocean heat series."
+    }
+  },
+
+  /* ---------- Rapports et institutions ---------- */
+
+  ipcc_ar6_wg1_ch2: {
+    type: "report", access: "open",
+    authors: "GIEC / IPCC",
+    title: "Sixth Assessment Report, Working Group I — Chapter 2: Changing State of the Climate System",
+    publication: "Intergovernmental Panel on Climate Change", year: 2021,
+    url: "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-2/",
+    note: {
+      fr: "Synthèse de référence pour le paléoclimat, le Dryas récent et le forçage orbital.",
+      en: "Reference synthesis for palaeoclimate, the Younger Dryas and orbital forcing."
+    }
+  },
+  unep_sofn2026: {
+    type: "report", access: "open",
+    authors: "UNEP",
+    title: "State of Finance for Nature 2026",
+    publication: "United Nations Environment Programme", year: 2026,
+    url: "https://www.unep.org/resources/state-finance-nature-2026",
+    note: {
+      fr: "Source du rapport de 1 à 30 : environ 7 300 milliards de dollars vers des activités qui dégradent la nature en 2023, contre environ 220 milliards vers les solutions fondées sur la nature.",
+      en: "Source of the 1-to-30 ratio: about US$7.3 trillion to nature-negative activities in 2023, against about US$220 billion to nature-based solutions."
+    }
+  },
+  gca_nature2026: {
+    type: "report", access: "open",
+    authors: "Global Center on Adaptation",
+    title: "Investing in Nature — Pathways to Scale Investments in Nature-based Solutions for Climate Adaptation",
+    year: 2026,
+    url: "https://gca.org/news/new-report-shows-investing-in-nature-can-deliver-up-to-eight-dollars-in-benefits-for-every-dollar-spent-on-climate-adaptation/",
+    note: {
+      fr: "Donne un rapport bénéfice-coût de 2 à 8 pour des projets bien conçus — un intervalle, pas un plafond à citer seul.",
+      en: "Gives a benefit-cost ratio of 2 to 8 for well-designed projects — a range, not a ceiling to quote on its own."
+    }
+  },
+  edf_rex2025: {
+    type: "report", access: "open",
+    authors: "EDF",
+    title: "Après l'épisode des méduses en août 2025 : retour d'expérience et actions renforcées à Gravelines",
+    year: 2026,
+    url: "https://www.edf.fr/apres-l-episode-des-meduses-en-aout-2025-retour-d-experience-et-actions-renforcees-a-gravelines",
+    note: {
+      fr: "Publié le 29 juin 2026, six semaines avant que l'épisode ne se reproduise. L'exploitant documente lui-même le précédent et les parades prises.",
+      en: "Published 29 June 2026, six weeks before the episode recurred. The operator documents the precedent and the measures taken."
+    }
+  },
+
+  /* ---------- Jeux de donnees ---------- */
+
+  gistemp: {
+    type: "dataset", access: "open",
+    authors: "NASA Goddard Institute for Space Studies",
+    title: "GISTEMP v4 — GISS Surface Temperature Analysis",
+    url: "https://data.giss.nasa.gov/gistemp/",
+    note: {
+      fr: "Série air du graphique signal/bruit, et donnée source de la spirale climatique. Anomalies par rapport à la moyenne 1951-1980.",
+      en: "Air series of the signal/noise chart, and the data behind the climate spiral. Anomalies relative to the 1951-1980 mean."
+    }
+  },
+  noaa_ohc: {
+    type: "dataset", access: "open",
+    authors: "NOAA National Centers for Environmental Information",
+    title: "World Ocean Heat Content 0-2000 m, annual series",
+    url: "https://www.ncei.noaa.gov/access/global-ocean-heat-content/",
+    note: {
+      fr: "Série océan du graphique signal/bruit, erreur type comprise. La série annuelle commence en 2005 : c'est elle qui borne la fenêtre du graphique.",
+      en: "Ocean series of the signal/noise chart, standard error included. The annual series starts in 2005, which is what bounds the chart's window."
+    }
+  },
+  nasa_grace: {
+    type: "dataset", access: "open",
+    authors: "NASA / JPL-Caltech",
+    title: "GRACE and GRACE-FO — Gravity Recovery and Climate Experiment",
+    url: "https://grace.jpl.nasa.gov/",
+    note: {
+      fr: "Permet de peser les nappes phréatiques depuis l'orbite.",
+      en: "Makes it possible to weigh aquifers from orbit."
+    }
+  },
+  nisar: {
+    type: "dataset", access: "open",
+    authors: "NASA / ISRO",
+    title: "NISAR — NASA-ISRO Synthetic Aperture Radar",
+    url: "https://nisar.jpl.nasa.gov/",
+    note: {
+      fr: "Mesure l'affaissement du sol, notamment celui de Mexico.",
+      en: "Measures land subsidence, including Mexico City's."
+    }
+  },
+
+  /* ---------- Plaidoyers et presse ---------- */
+
+  wri_dasgupta2026: {
+    type: "commentary", access: "open",
+    authors: "Dasgupta, A.",
+    title: "The Best Defense Against 'Natural' Disasters Is Nature Itself",
+    publication: "World Resources Institute — Insights / Commentary", year: 2026,
+    url: "https://www.wri.org/insights/restoring-nature-fights-wildfires-heat-floods",
+    note: {
+      fr: "Texte de plaidoyer signé par le PDG d'une organisation qui promeut ces solutions. Le fond est sourcé, mais le genre reste un argumentaire — et le site le dit au point d'usage.",
+      en: "An advocacy piece by the CEO of an organisation that promotes these solutions. The substance is sourced, but the genre is argument — and the site says so at the point of use."
+    }
+  },
+  afp_2026_08_11: {
+    type: "media", access: "open",
+    authors: "AFP",
+    title: "Entre méduses et canicules, l'été 2026 met le parc nucléaire d'EDF à l'épreuve",
+    year: 2026,
+    url: "https://www.connaissancedesenergies.org/afp/entre-meduses-et-canicules-lete-2026-met-le-parc-nucleaire-dedf-a-lepreuve-260811",
+    note: {
+      fr: "Les taux d'indisponibilité pour cause climatique ne sont pas une statistique officielle : ils sont calculés par l'AFP à partir des données qu'EDF publie réacteur par réacteur depuis 2015.",
+      en: "Climate-driven unavailability rates are not an official statistic: AFP computes them from the reactor-by-reactor data EDF has published since 2015."
+    }
+  },
+  franceinfo_2026_08_12: {
+    type: "media", access: "open",
+    authors: "franceinfo",
+    title: "Nouveau record d'indisponibilité du parc nucléaire français, avec 20,4 % de puissance manquante",
+    year: 2026,
+    url: "https://www.franceinfo.fr/environnement/energie/nucleaire/nouveau-record-d-indisponibilite-du-parc-nucleaire-francais-avec-20-4-de-puissance-manquante-mercredi_8144486.html"
+  },
+  rotwkg1912: {
+    type: "media", access: "public-domain",
+    authors: "Rodney and Otamatea Times, Waitemata and Kaipara Gazette",
+    title: "Coal Consumption Affecting Climate",
+    year: 1912,
+    url: "https://paperspast.natlib.govt.nz/newspapers/ROTWKG19120814.2.56.5",
+    note: {
+      fr: "Fac-similé du 14 août 1912, archives de la Bibliothèque nationale de Nouvelle-Zélande. Le texte reprend une note parue dans Popular Mechanics en mars 1912.",
+      en: "Facsimile of 14 August 1912, National Library of New Zealand archives. The text follows a note published in Popular Mechanics in March 1912."
+    }
+  },
+
+  /* ---------- Sources historiques ---------- */
+
+  foote1856: {
+    type: "article", access: "public-domain",
+    authors: "Foote, E.",
+    title: "Circumstances Affecting the Heat of the Sun's Rays",
+    publication: "The American Journal of Science and Arts", volume: "XXII", pages: "382-383", year: 1856,
+    url: "https://publicdomainreview.org/collection/first-paper-to-link-co2-and-global-warming-by-eunice-foote-1856/"
+  },
+  arrhenius1896: {
+    type: "article", access: "public-domain",
+    authors: "Arrhenius, S.",
+    title: "On the Influence of Carbonic Acid in the Air upon the Temperature of the Ground",
+    publication: "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    volume: "41", pages: "237-276", year: 1896,
+    url: "https://en.wikisource.org/wiki/On_the_Influence_of_Carbonic_Acid_in_the_Air_upon_the_Temperature_of_the_Ground"
+  },
+  hansen1988: {
+    type: "report", access: "open",
+    authors: "Hansen, J. E.",
+    title: "Statement before the U.S. Senate Committee on Energy and Natural Resources, 23 June 1988",
+    year: 1988,
+    url: "https://pulitzercenter.org/sites/default/files/june_23_1988_senate_hearing_1.pdf"
+  },
+  sagan1985: {
+    type: "media", access: "open",
+    authors: "Sagan, C.",
+    title: { fr: "Témoignage devant le Congrès des États-Unis sur l'effet de serre",
+             en: "Testimony before the U.S. Congress on the greenhouse effect" },
+    year: 1985,
+    url: "https://youtu.be/Wp-WiNXH6hI"
+  },
+  sagan1994: {
+    type: "book", access: "paywall",
+    authors: "Sagan, C.",
+    title: "Pale Blue Dot: A Vision of the Human Future in Space",
+    publication: "Random House", year: 1994,
+    note: {
+      fr: "Deux extraits courts et attribués ouvrent le site. Citation d'usage normal, pas de reproduction du passage intégral.",
+      en: "Two short, attributed excerpts open the site. Normal quotation, not a reproduction of the full passage."
+    }
+  },
+  eratosthene: {
+    type: "media", access: "open",
+    authors: "Sagan, C. — Cosmos",
+    title: { fr: "Ératosthène mesure la circonférence de la Terre",
+             en: "Eratosthenes measures Earth's circumference" },
+    year: 1980,
+    url: "https://youtu.be/G8cbIWMv0rI"
+  },
+
+  /* ---------- Sources visuelles ----------
+     Rappel : chaque visuel porte aussi son credit au point d'usage, dans le
+     figcaption. Le registre ne remplace pas cette obligation, il la double. */
+
+  usgs_poland: {
+    type: "media", access: "public-domain",
+    authors: "Poland, J. F. — U.S. Geological Survey",
+    title: "Location of maximum land subsidence in the United States, levels of 1925, 1955 and 1977",
+    url: "https://www.usgs.gov/media/images/location-maximum-land-subsidence-us-levels-1925-and-1977",
+    note: {
+      fr: "Domaine public. Environ 9 mètres d'affaissement en une vie humaine, vallée de San Joaquin.",
+      en: "Public domain. About 9 metres of subsidence within a human lifetime, San Joaquin Valley."
+    }
+  },
+  nasa_svs_spiral: {
+    type: "media", access: "public-domain",
+    authors: "SubbaRao, M. (NASA/GSFC) & Hawkins, E. (NCAS, University of Reading)",
+    title: "NASA Climate Spiral, 1880-present",
+    publication: "NASA Scientific Visualization Studio",
+    url: "https://svs.gsfc.nasa.gov/5190/",
+    note: {
+      fr: "Domaine public. Construite à partir de GISTEMP v4, mise à jour chaque mois.",
+      en: "Public domain. Built from GISTEMP v4, updated monthly."
+    }
+  },
+  wikimedia_cosmic_calendar: {
+    type: "media", access: "open",
+    authors: "Efbrazil",
+    title: "Cosmic Calendar (extended by 'The Final Second')",
+    publication: "Wikimedia Commons",
+    url: "https://commons.wikimedia.org/wiki/File:Cosmic_Calendar_(extended_by_%22The_Final_Second%22).png",
+    note: {
+      fr: "Licence CC BY-SA 3.0 — le crédit et la licence doivent rester affichés au point d'usage.",
+      en: "CC BY-SA 3.0 — credit and licence must remain displayed at the point of use."
+    }
+  },
+  hawkins_spirals: {
+    type: "media", access: "open",
+    authors: "Hawkins, E.",
+    title: "Climate spirals",
+    publication: "University of Reading",
+    url: "https://ed-hawkins.github.io/climate-visuals/spirals.html"
+  }
+};
