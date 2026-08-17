@@ -7,6 +7,72 @@ Ce fichier oriente Claude Code (claude.ai/code) pour travailler sur ce dépôt.
 > discussion qui a mené à sa création, fixe le cadre éditorial non négociable et
 > le "pourquoi" derrière chaque choix repris ci-dessous. Ce présent fichier en
 > est un résumé opérationnel ; `docs/GENESE.md` en est la source.
+>
+> **Pour savoir quoi faire ensuite :** ouvrir `docs/BACKLOG.md`. C'est le point
+> d'entrée priorisé du projet, et il fait autorité sur l'ordre des travaux.
+
+## La documentation du dépôt — quel fichier fait quoi
+
+Quatre familles de documents, avec quatre statuts différents. Les confondre est
+l'erreur la plus coûteuse : un `NOTES-*.md` traité comme du texte prêt à publier
+met du matériau brut en ligne ; une `SPEC-*.md` ignorée fait refaire le travail.
+
+| Fichier | Rôle | Statut |
+|---|---|---|
+| `docs/GENESE.md` | Note de fondation : d'où vient le projet, cadre éditorial | **Source** — ne se modifie pas à la légère |
+| `docs/BACKLOG.md` | **Point d'entrée priorisé** (P0 → P3). Chaque bloc est autosuffisant et peut être confié tel quel à une session | **Fait autorité** sur l'ordre des travaux |
+| `docs/SPEC-*.md` | Cahiers des charges techniques : ce qu'il faut construire, comment, et le critère de « fait » | **Contraignant** — s'en écarter se justifie et se documente |
+| `docs/NOTES-*.md` | Matériau sourcé de session : faits, chiffres, références, angles, garde-fous | **Matière première, jamais du texte final** |
+| `docs/CHECKLIST-qualite.md` | Contrôle avant lancement public, ligne par ligne | **À passer intégralement** avant tout lancement |
+| `docs/PROMPTS-claude-code.md` | Prompts prêts à coller, un par session de travail | **Découpage voulu du travail** — une tâche par session |
+
+### Règles de travail énoncées par l'auteur (`PROMPTS-claude-code.md`)
+
+- **Une tâche par session.** Ne pas mélanger l'écriture de contenu et la plomberie
+  technique dans la même conversation : les deux demandent des modes différents.
+- **Pour les sections de contenu, proposer le plan et le texte français d'abord**,
+  avant de coder quoi que ce soit. Le ton se valide avant l'implémentation.
+- **Signaler plutôt qu'arbitrer en silence** : si une source semble faible, une
+  affirmation fragile, ou un cadrage plus spectaculaire que nécessaire, le dire
+  plutôt que de trancher tout seul.
+- **Ne jamais inventer une référence ou un chiffre.** Si une donnée manque, laisser
+  un marqueur explicite plutôt qu'une valeur plausible.
+- **Flux git voulu** : travailler sur `dev`, garder `main` pour ce qui est publiable,
+  commit à chaque étape aboutie. *(État réel au 16 août 2026 : le dépôt n'a qu'une
+  branche `master` et pas de `dev` — écart à trancher avec l'auteur.)*
+
+### Les spécifications (`SPEC-*.md`)
+
+- **`SPEC-donnees-signal-bruit.md`** — le graphique de `s-signal` : quelles séries,
+  quelle transparence méthodologique, quel format de stockage
+  (`assets/data/signal-bruit.json` avec un bloc `meta`), et les pièges de cadrage
+  à éviter. Voir la section Données plus bas : **l'implémentation actuelle diverge
+  de cette spec sur trois points connus.**
+- **`SPEC-sources.md`** — le registre de sources unifié à construire
+  (`assets/data/sources.json`), les balises `<span class="cite" data-src="…">`, la
+  page « Sources », et la règle « une affirmation chiffrée = une citation ».
+  Rappel utile : les métadonnées bibliographiques ne se traduisent pas ; seuls les
+  champs `note` et les libellés d'interface sont bilingues.
+
+### Les notes de session (`NOTES-*.md`)
+
+Du matériau **sourcé mais non rédigé**. Les formulations qu'on y trouve sont des
+points de départ : elles doivent passer par la voix de l'auteur avant d'aller sur
+le site, et chaque note porte ses propres garde-fous, à respecter.
+
+- `NOTES-2026-08-12.md`, `NOTES-eau.md`, `NOTES-amoc.md`, `NOTES-nature.md` —
+  matériau déjà exploité par les sections `s-water`, `s-tipping`, `s-infra`,
+  `s-nature`.
+- `NOTES-paleoclimat.md` — **section à écrire** (P1.1), à placer entre `s-origin`
+  et `s-holocene`. Contient un avertissement rhétorique à lire avant d'écrire une
+  ligne : « le climat a toujours changé » est l'argument climatosceptique le plus
+  répandu, et la section doit poser l'objection elle-même puis y répondre par les
+  données, jamais l'esquiver.
+- `NOTES-corps-humain.md` — **section à écrire** (non encore inscrite au backlog),
+  sur les limites physiologiques (bulbe humide, nutriments des cultures sous CO₂
+  élevé). Contient aussi un cas d'école explicite de source **écartée** pour
+  faiblesse méthodologique — un exemple de la méthode de tri du projet, utile
+  au-delà de cette seule section.
 
 ## Le projet
 
@@ -51,7 +117,11 @@ points avant d'être ajoutée.
 - **Déploiement** : Netlify, configuré via `netlify.toml` (publish = ".", pas de commande
   de build). En-têtes de sécurité de base (X-Frame-Options, X-Content-Type-Options,
   Referrer-Policy) déjà en place — les conserver lors de modifications du fichier.
-- `/assets/` existe mais est vide (`.gitkeep`) — prévu pour images et données sourcées.
+- `/assets/` contient les images sourcées (calendrier cosmique, photo Poland/USGS,
+  spirale NASA). Chaque visuel porte son crédit **au point d'usage**, dans le
+  `figcaption` — pas seulement dans une liste de sources. `assets/data/` n'existe
+  pas encore : c'est là que les deux `SPEC-*.md` prévoient les fichiers de données
+  (`signal-bruit.json`, `sources.json`).
 
 ### Système i18n
 
@@ -109,11 +179,39 @@ réel (restitution de chaleur vers l'air après le grand El Niño de 2015-2016) 
 des sections le mentionne. Ne pas le lisser, et ne pas écrire que l'océan « monte sans
 jamais dévier ».
 
-## À faire (voir aussi README.md)
+### Divergences connues avec `SPEC-donnees-signal-bruit.md`
 
-- Retravailler les textes dans la voix de l'auteur
-- Sections envisagées : paradoxe de Fermi & équation de Drake, bibliothèque d'Alexandrie
-  et la fragilité du savoir
+Le branchement des vraies séries (P0.1) a été fait **avant** que la spec n'arrive dans
+le dépôt. Il satisfait le critère de « fait » de la spec — séries réelles, périodes de
+référence affichées, sources liées, date de rapatriement indiquée, avertissement
+« échelle illustrative » supprimé — mais il s'en écarte sur trois points, à traiter
+avant de considérer la section close :
+
+1. **Axes.** La spec demande deux axes Y distincts et étiquetés, et interdit de
+   normaliser sur une échelle commune *sans le dire*. L'implémentation normalise et
+   le dit explicitement — la lettre de l'interdiction est respectée, l'exigence des
+   deux axes ne l'est pas.
+2. **Stockage.** Les données sont des constantes inline (`AIR_C`, `OCEAN_J`) au lieu
+   du fichier `assets/data/signal-bruit.json` avec bloc `meta` prévu par la spec.
+   Les métadonnées (source, URL, référence, date) existent, mais en commentaire de
+   code plutôt qu'en données.
+3. **Incertitude.** La spec demande de représenter ou au moins de mentionner les
+   barres d'incertitude quand la source les publie. Le fichier NOAA fournit une
+   colonne d'erreur type (`WOse`), actuellement inutilisée.
+
+La fenêtre 2005-2025 est plus courte que la suggestion de la spec (1960 ou 1980 à
+aujourd'hui) mais elle est contrainte et justifiée : la série **annuelle** NOAA
+0-2000 m commence en 2005. Aller plus loin en arrière suppose de passer aux séries
+pentadales ou à la couche 0-700 m — un choix à documenter s'il est fait.
+
+## À faire
+
+**`docs/BACKLOG.md` est la liste qui fait foi.** Ne pas maintenir ici une seconde
+liste concurrente. En résumé, à la date de la dernière mise à jour de ce fichier :
+P0 (dette qui contredit le cadre éditorial) = vérification des références marquées
+« à vérifier » et audit du bilinguisme ; P1 = section paléoclimat et registre de
+sources unifié. Le graphique signal/bruit (P0.1) est fait, aux trois réserves
+ci-dessus près.
 
 ## Licence
 
