@@ -163,9 +163,10 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 10. `s-tipping` — points de bascule (AMOC, régime shift)
 11. `s-infra` — infrastructures conçues pour l'Holocène (nucléaire et canicule)
 12. `s-spiral` — la spirale climatique (image NASA SVS + liens)
-13. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
-14. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
-15. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit)
+13. `s-body` — le corps humain : plafond thermique, CO₂ et nutrition
+14. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
+15. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
+16. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit)
 
 Les numéros affichés dans les `eyebrow` (01 à 13, le hero n'en portant pas) suivent cet
 ordre : **insérer une section oblige à renuméroter toutes les suivantes**, en plus de
@@ -176,6 +177,16 @@ toujours changé » est l'argument climatosceptique le plus répandu, et la sect
 elle-même en titre avant d'y répondre. Ne pas atténuer cette ouverture — l'esquive se
 voit et coûte la crédibilité. Le pivot est le chiffre de Zeebe et al. (2016) ; s'il
 bouge, c'est toute la section qui bouge.
+
+`s-body` porte les garde-fous de `NOTES-corps-humain.md`, tous non négociables :
+**ne jamais présenter un chiffre comme un seuil universel** — les chercheurs eux-mêmes
+concluent qu'une valeur au bulbe humide ne peut pas décrire l'adaptabilité humaine dans
+tous les environnements ; registre factuel, jamais anxiogène, le sujet touchant au corps
+du lecteur ; **aucun conseil médical** ; ne pas laisser croire que toute chaleur est
+mortelle, le propos portant sur le plafond et non sur le quotidien ; et souligner que la
+contrainte physique est universelle quand l'exposition ne l'est pas. La section contient
+aussi le seul endroit du site où la méthode se montre à l'œuvre : un encadré expliquant
+pourquoi une étude de 2026 qui *irait dans le sens du site* en est écartée.
 
 La nav `.rail` à gauche et le scroll-reveal (`IntersectionObserver`) sont générés à
 partir de ces mêmes sections ; ajouter une section implique de l'ajouter aussi au `.rail`.
@@ -288,11 +299,11 @@ liste concurrente. En résumé, à la date de la dernière mise à jour de ce fi
 **Tout le P0 est fait** — P0.1 (graphique signal/bruit), P0.2 (références « à vérifier »)
 et P0.3 (audit du bilinguisme). Les libellés correspondants du backlog, qui parlent
 encore de « valeurs inventées » et de « trois dettes documentaires », sont périmés.
-P1.1 (section paléoclimat) et P1.2 (registre de sources) sont faits aussi : **le backlog
-est vide jusqu'à P2**. Restent donc la checklist qualité avant lancement (P2.1), la
-vérification des droits d'images (P2.2), et la section « corps humain »
-(`NOTES-corps-humain.md`), qui a sa session dans `PROMPTS-claude-code.md` mais n'est
-inscrite nulle part au backlog.
+P1.1 (paléoclimat), P1.2 (registre de sources) et la section « corps humain » sont faits
+aussi. **Tout le contenu prévu est écrit ; il ne reste que du P2 :** passer
+`CHECKLIST-qualite.md` intégralement avant lancement (P2.1), vérifier les droits de
+chaque visuel (P2.2), et relire la longueur des citations de Sagan (P2.3). Le P3 liste
+des évolutions souhaitables, pas des dettes.
 
 Deux points de dette connus, laissés de côté à dessein pour ne pas mêler du code qui
 marche à un correctif : trois chaînes visibles bilingues vivent encore en conditionnelles

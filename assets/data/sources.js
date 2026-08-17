@@ -111,6 +111,62 @@ window.SOURCES = {
     }
   },
 
+  vecellio2022: {
+    type: "article", access: "paywall",
+    authors: "Vecellio, D. J., Wolf, S. T., Cottle, R. M. & Kenney, W. L.",
+    title: "Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project)",
+    publication: "Journal of Applied Physiology", volume: "132", issue: "2", pages: "340-345", year: 2022,
+    doi: "10.1152/japplphysiol.00738.2021",
+    note: {
+      fr: "Premier test du seuil de 35 °C sur des sujets humains. Aucun ne l'a atteint ; la moyenne en ambiance humide s'établit à 30,55 °C. Les auteurs concluent qu'une valeur unique au bulbe humide ne peut pas décrire l'adaptabilité humaine dans tous les environnements — c'est leur résultat, pas une prudence ajoutée.",
+      en: "First test of the 35 °C threshold on human subjects. None reached it; the mean in humid conditions is 30.55 °C. The authors conclude that a single wet-bulb value cannot describe human adaptability across environments — that is their finding, not an added caution."
+    }
+  },
+  vecellio2023: {
+    type: "article", access: "open",
+    authors: "Vecellio, D. J., Kong, Q., Kenney, W. L. & Huber, M.",
+    title: "Greatly enhanced risk to humans as a consequence of empirically determined lower moist heat stress tolerance",
+    publication: "Proceedings of the National Academy of Sciences", volume: "120", issue: "42", year: 2023,
+    doi: "10.1073/pnas.2305427120",
+    note: {
+      fr: "Projette les limites mesurées sur les climats futurs. Contenir le réchauffement sous 2 °C éliminerait presque l'exposition aux vagues de chaleur humide incompensables ; la hausse devient brutale à 3 °C.",
+      en: "Projects the measured limits onto future climates. Holding warming under 2 °C would nearly eliminate exposure to uncompensable moist heatwaves; the rise becomes sharp at 3 °C."
+    }
+  },
+  vecellio2024: {
+    type: "commentary", access: "open",
+    authors: "Vecellio, D. J., Huber, M. & Kenney, W. L.",
+    title: "Why not 35°C? Reasons for reductions in limits of human thermal tolerance and their implications",
+    publication: "Temperature", volume: "11", issue: "4", pages: "302-304", year: 2024,
+    doi: "10.1080/23328940.2024.2399952",
+    note: {
+      fr: "Commentaire de la même équipe, pas une revue indépendante — bon point d'entrée, mais à lire comme tel. Texte intégral lisible sur PubMed Central.",
+      en: "A commentary by the same team, not an independent review — a good entry point, but to be read as such. Full text readable on PubMed Central."
+    }
+  },
+  myers2014: {
+    type: "article", access: "paywall",
+    authors: "Myers, S. S., Zanobetti, A., Kloog, I., Huybers, P., Leakey, A. D. B., Bloom, A. J. et al.",
+    title: "Increasing CO2 threatens human nutrition",
+    publication: "Nature", volume: "510", issue: "7503", pages: "139-142", year: 2014,
+    doi: "10.1038/nature13179",
+    note: {
+      fr: "Mesuré en plein champ. Les deux chiffres repris par le site — deux milliards de personnes carencées, 63 millions d'années de vie perdues par an — sont ceux du résumé. Correctif publié dans Nature 574, E14 (2019).",
+      en: "Measured in open-field conditions. The two figures the site uses — two billion people deficient, 63 million life-years lost annually — are those of the abstract. Corrigendum in Nature 574, E14 (2019)."
+    }
+  },
+  larcombe2026: {
+    type: "article", access: "open",
+    authors: "Larcombe, A. N. & Bierwirth, P. N.",
+    title: "Carbon dioxide overload, detected in human blood, suggests a potentially toxic atmosphere within 50 years",
+    publication: "Air Quality, Atmosphere & Health", volume: "19", issue: "3", year: 2026,
+    doi: "10.1007/s11869-026-01918-5",
+    note: {
+      fr: "Citée par le site comme source écartée, et non comme appui. Corrélation sur vingt ans sans causalité établie — les auteurs le reconnaissent — et objection physiologique lourde. Elle figure ici parce qu'elle irait dans le sens du site : le tri doit s'appliquer aussi à ce qui nous arrange.",
+      en: "Cited by the site as a source set aside, not as support. A twenty-year correlation with no established causality — the authors acknowledge this — and a heavy physiological objection. It appears here because it would support the site's case: the filter must apply to what suits us too."
+    }
+  },
+
   /* ---------- Rapports et institutions ---------- */
 
   ipcc_ar6_wg1_ch2: {
