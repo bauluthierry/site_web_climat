@@ -236,6 +236,18 @@ window.SOURCES = {
 
   /* ---------- Rapports et institutions ---------- */
 
+  noaa_cpc_enso: {
+    type: "report", access: "open",
+    authors: "NOAA Climate Prediction Center",
+    title: "ENSO Diagnostic Discussion",
+    publication: "National Oceanic and Atmospheric Administration", year: 2026,
+    url: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+    note: {
+      fr: "Bulletin mensuel. Les valeurs citées par le site sont celles du 13 août 2026 : indice Niño 3.4 à +1,4 °C en juillet, plus de 90 % de probabilité d'un événement très fort à l'hiver 2026-2027, 69 % de dépasser +2,5 °C d'octobre à décembre. Le lien pointe vers le bulletin en cours, révisé chaque mois : il aura donc changé quand vous le lirez.",
+      en: "Monthly bulletin. The values the site cites are those of 13 August 2026: Niño 3.4 at +1.4 °C in July, better than 90% probability of a very strong event in the 2026-2027 winter, 69% of exceeding +2.5 °C from October to December. The link points to the current bulletin, revised monthly: it will have changed by the time you read it."
+    }
+  },
+
   ipcc_sr15: {
     type: "report", access: "open",
     authors: "GIEC / IPCC",
@@ -308,6 +320,17 @@ window.SOURCES = {
 
   /* ---------- Jeux de donnees ---------- */
 
+  noaa_gml_growth: {
+    type: "dataset", access: "open",
+    authors: "NOAA Global Monitoring Laboratory",
+    title: "Trends in Atmospheric Carbon Dioxide — annual mean growth rate, Mauna Loa",
+    url: "https://gml.noaa.gov/ccgg/trends/gr.html",
+    note: {
+      fr: "Le « +2,6 ppm/an » de la section sur les points de bascule est la moyenne des taux annuels publiés ici pour 2015 à 2025 : 2,95 · 3,03 · 1,90 · 2,85 · 2,49 · 2,30 · 2,35 · 1,84 · 3,32 · 3,33 · 2,23, soit 2,60.",
+      en: "The \"+2.6 ppm/yr\" in the tipping points section is the mean of the annual rates published here for 2015 to 2025: 2.95 · 3.03 · 1.90 · 2.85 · 2.49 · 2.30 · 2.35 · 1.84 · 3.32 · 3.33 · 2.23, giving 2.60."
+    }
+  },
+
   gistemp: {
     type: "dataset", access: "open",
     authors: "NASA Goddard Institute for Space Studies",
@@ -350,6 +373,18 @@ window.SOURCES = {
   },
 
   /* ---------- Plaidoyers et presse ---------- */
+
+  carbonbrief_elnino2026: {
+    type: "media", access: "open",
+    authors: "McSweeney, R. & Dunne, D.",
+    title: "Explainer: How the 'super El Niño' will reshape the world's weather",
+    publication: "Carbon Brief", year: 2026,
+    url: "https://interactive.carbonbrief.org/el-nino-explainer/index.html",
+    note: {
+      fr: "Explication visuelle du mécanisme d'ENSO — alizés, remontée d'eau froide, rétroaction — que cette page ne détaille pas. Journalisme scientifique, pas un article revu par les pairs : le genre compte, même quand la qualité est là. Publié le 18 août 2026 sous licence Creative Commons. Le record de 2015-2016 à +2,75 °C vient de là.",
+      en: "A visual explanation of the ENSO mechanism — trade winds, cold upwelling, feedback — which this page does not spell out. Science journalism, not a peer-reviewed paper: genre matters even when the quality is there. Published 18 August 2026 under a Creative Commons licence. The 2015-2016 record of +2.75 °C comes from here."
+    }
+  },
 
   wri_dasgupta2026: {
     type: "commentary", access: "open",
