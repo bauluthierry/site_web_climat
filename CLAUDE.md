@@ -113,9 +113,24 @@ points avant d'être ajoutée.
 - **Une seule page HTML autonome** (`index.html`) : pas de build, pas de dépendances,
   pas de framework. CSS et JS inline dans le fichier. Ouvrir le fichier dans un
   navigateur suffit pour développer.
-- **Déploiement** : Netlify, configuré via `netlify.toml` (publish = ".", pas de commande
-  de build). En-têtes de sécurité de base (X-Frame-Options, X-Content-Type-Options,
-  Referrer-Policy) déjà en place — les conserver lors de modifications du fichier.
+- **Déploiement** : **GitHub Pages**, servi depuis la branche `master` à la racine —
+  <https://bauluthierry.github.io/site_web_climat/>. Un `git push` sur `master`
+  redéploie ; le build prend une trentaine de secondes. Il n'y a pas d'étape de build.
+
+  `netlify.toml` est présent dans le dépôt mais **n'est pas appliqué** : GitHub Pages
+  l'ignore. Vérifié le 18 août 2026 sur les en-têtes réellement servis — les trois
+  en-têtes de sécurité qu'il déclare (X-Frame-Options, X-Content-Type-Options,
+  Referrer-Policy) sont **absents** de la réponse ; seul le HSTS de GitHub est là. Ne
+  pas croire ce fichier sur parole. Referrer-Policy a été reposée depuis la page, par
+  `<meta name="referrer">` ; les deux autres exigent un serveur qui émette des
+  en-têtes, ce que GitHub Pages ne permet pas. Passer sur Netlify les rétablirait.
+
+- **Le site est en ligne et publiquement accessible**, mais tenu **hors des moteurs de
+  recherche** par `<meta name="robots" content="noindex">` tant que
+  `CHECKLIST-qualite.md` n'est pas soldée. Ne pas ajouter de `robots.txt` bloquant :
+  il empêcherait l'exploration sans empêcher l'indexation d'une URL déjà connue, et
+  surtout empêcherait les robots de lire la consigne `noindex`. Retirer la balise
+  suffit à lever le retrait.
 - `/assets/` contient les images sourcées (calendrier cosmique, photo Poland/USGS,
   spirale NASA). Chaque visuel porte son crédit **au point d'usage**, dans le
   `figcaption` — pas seulement dans une liste de sources.

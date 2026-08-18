@@ -6,6 +6,20 @@
 <title>Point de départ</title>
 <meta name="description" content="L'histoire longue de la Terre, la place de l'humain dedans, et ce que les données disent réellement du climat. Chaque affirmation sourcée, sans dramatisation ni déni.">
 
+<!-- Le site est deploye sur GitHub Pages, publiquement accessible. Tant que la
+     checklist qualite n est pas soldee, il reste hors des moteurs de recherche.
+     C est la balise noindex qui le garantit, pas un robots.txt : un robots.txt
+     bloquant empeche l exploration sans empecher l indexation d une URL connue,
+     et empeche surtout le robot de lire cette consigne. L exploration reste donc
+     ouverte, volontairement. Retirer cette ligne suffit a lever le retrait. -->
+<meta name="robots" content="noindex">
+
+<!-- netlify.toml declare trois en-tetes de securite, mais l hebergeur reel est
+     GitHub Pages, qui ignore ce fichier et ne permet pas d en-tetes personnalises.
+     Referrer-Policy est le seul des trois qui se repose depuis la page ;
+     X-Frame-Options et X-Content-Type-Options exigent un serveur qui les emette. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <!-- Share card. The FR values below are what link-preview crawlers read: most of
      them do not run JavaScript, so applyLang() only keeps the tags consistent for
      a human reading the tab. og:url and og:image MUST become absolute URLs the day

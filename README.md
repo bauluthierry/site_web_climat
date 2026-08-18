@@ -13,7 +13,10 @@ sourcés, sans biais ni dramatisation.
 
 ## État
 
-Pas encore lancé publiquement. Une seule page autonome, bilingue (FR/EN),
+En ligne sur GitHub Pages — <https://bauluthierry.github.io/site_web_climat/> — mais
+délibérément tenu **hors des moteurs de recherche** par une balise `noindex`, tant que
+`docs/CHECKLIST-qualite.md` n'est pas passée intégralement. Le lien fonctionne pour qui
+le reçoit ; le site ne se trouve pas par une recherche. Une seule page autonome, bilingue (FR/EN),
 quatorze sections numérotées allant du point bleu pâle aux futurs possibles, plus
 l'appareil documentaire complet.
 
@@ -63,6 +66,19 @@ Voir `docs/BACKLOG.md`, qui tient la liste priorisée et fait foi.
 
 Site statique : ouvrir `index.html` dans un navigateur suffit.
 Aucune installation requise.
+
+## Déploiement
+
+GitHub Pages, servi depuis `master` à la racine. Un `git push` sur `master` redéploie ;
+le build prend une trentaine de secondes.
+
+`netlify.toml` est resté dans le dépôt d'un choix d'hébergement antérieur et **n'est pas
+appliqué** : les trois en-têtes de sécurité qu'il déclare sont absents de la réponse
+réellement servie. Referrer-Policy a été reposée depuis la page ; X-Frame-Options et
+X-Content-Type-Options demanderaient un hébergeur qui émette des en-têtes.
+
+Pour lever le retrait des moteurs de recherche le jour du lancement : supprimer la ligne
+`<meta name="robots" content="noindex">` dans `index.html`.
 
 ## Licence
 
