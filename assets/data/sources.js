@@ -235,6 +235,29 @@ window.SOURCES = {
     }
   },
 
+  famiglietti2011: {
+    type: "article", access: "paywall",
+    authors: "Famiglietti, J. S., Lo, M., Ho, S. L., Bethune, J., Anderson, K. J., Syed, T. H., Swenson, S. C., de Linage, C. R. & Rodell, M.",
+    title: "Satellites measure recent rates of groundwater depletion in California's Central Valley",
+    publication: "Geophysical Research Letters", volume: "38", issue: "3", year: 2011,
+    doi: "10.1029/2010GL046442",
+    note: {
+      fr: "La mesure primaire derrière la comparaison avec le lac Mead : 30,9 km³ perdus d'octobre 2003 à mars 2010, pour les bassins du Sacramento et du San Joaquin. Le lac Mead fait environ 32 km³ — d'où « près de l'équivalent », et non une fois et demie.",
+      en: "The primary measurement behind the Lake Mead comparison: 30.9 km³ lost from October 2003 to March 2010, for the Sacramento and San Joaquin basins. Lake Mead holds about 32 km³ — hence « close to the equivalent », not one and a half times."
+    }
+  },
+  abidin2011: {
+    type: "article", access: "paywall",
+    authors: "Abidin, H. Z., Andreas, H., Gumilar, I., Fukuda, Y., Pohan, Y. E. & Deguchi, T.",
+    title: "Land subsidence of Jakarta (Indonesia) and its relation with urban development",
+    publication: "Natural Hazards", volume: "59", issue: "3", pages: "1753-1771", year: 2011,
+    doi: "10.1007/s11069-011-9866-9",
+    note: {
+      fr: "Nivellement, GPS et InSAR sur Jakarta de 1974 à 2010 : 3 à 10 cm par an en général, jusqu'à 20-28 cm par an localement. C'est de là que viennent les 2,4 mètres cumulés entre 1982 et 1997 aux endroits les plus touchés.",
+      en: "Levelling, GPS and InSAR over Jakarta from 1974 to 2010: 3 to 10 cm per year typically, up to 20-28 cm per year locally. This is the source of the 2.4 metres accumulated between 1982 and 1997 at the worst-affected sites."
+    }
+  },
+
   /* ---------- Rapports et institutions ---------- */
 
   noaa_cpc_enso: {
@@ -316,6 +339,40 @@ window.SOURCES = {
     note: {
       fr: "Publié le 29 juin 2026, six semaines avant que l'épisode ne se reproduise. L'exploitant documente lui-même le précédent et les parades prises.",
       en: "Published 29 June 2026, six weeks before the episode recurred. The operator documents the precedent and the measures taken."
+    }
+  },
+
+  usgs_pp437h: {
+    type: "report", access: "open",
+    authors: "Poland, J. F., Lofgren, B. E., Ireland, R. L. & Pugh, R. G.",
+    title: "Land Subsidence in the San Joaquin Valley, California, as of 1972 — Professional Paper 437-H",
+    publication: "U.S. Geological Survey", year: 1975,
+    url: "https://pubs.usgs.gov/publication/pp437H",
+    note: {
+      fr: "L'étude primaire de l'affaissement de la vallée de San Joaquin, par l'équipe qui l'a mesuré au nivellement, borne par borne. Ireland, qui a pris la photographie de la section, en est coauteur avec Poland, qui y figure.",
+      en: "The primary study of San Joaquin Valley subsidence, by the team that measured it by levelling, benchmark by benchmark. Ireland, who took the photograph used in this section, is a co-author alongside Poland, who appears in it."
+    }
+  },
+  nasa_nisar_mexico2026: {
+    type: "report", access: "open",
+    authors: "NASA",
+    title: "US-Indian Space Mission Maps Extreme Subsidence in Mexico City",
+    publication: "National Aeronautics and Space Administration", year: 2026,
+    url: "https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+    note: {
+      fr: "Communiqué du 29 avril 2026, source primaire du « plus de 2 cm par mois » : mesures préliminaires de NISAR entre octobre 2025 et janvier 2026, en saison sèche. La NASA écrit « quelque 20 millions » d'habitants pour l'agglomération, là où la presse retient 22 millions.",
+      en: "Release of 29 April 2026, the primary source for « more than 2 cm per month »: preliminary NISAR measurements between October 2025 and January 2026, in the dry season. NASA writes « some 20 million » people for the metropolitan area, where the press uses 22 million."
+    }
+  },
+  jpl_grace_ca2009: {
+    type: "report", access: "open",
+    authors: "NASA Jet Propulsion Laboratory",
+    title: "NASA Data Reveal Major Groundwater Loss in California",
+    publication: "NASA/JPL-Caltech", year: 2009,
+    url: "https://www.jpl.nasa.gov/news/nasa-data-reveal-major-groundwater-loss-in-california/",
+    note: {
+      fr: "Le communiqué qui a fait connaître la comparaison. Sa formulation exacte est « presque de quoi remplir le lac Mead », et elle porte sur la Central Valley et la Sierra Nevada réunies — deux précisions que le site avait perdues.",
+      en: "The release that made the comparison known. Its exact wording is « nearly enough water combined to fill Lake Mead », and it covers the Central Valley and the Sierra Nevada together — two details the site had lost."
     }
   },
 
@@ -428,6 +485,18 @@ window.SOURCES = {
     }
   },
 
+  little2009: {
+    type: "media", access: "paywall",
+    authors: "Little, J. B.",
+    title: "The Ogallala Aquifer: Saving a Vital U.S. Water Source",
+    publication: "Scientific American", year: 2009,
+    url: "https://www.scientificamerican.com/article/the-ogallala-aquifer/",
+    note: {
+      fr: "Journalisme de magazine, pas un article revu par les pairs — le genre compte. C'est la source des deux chiffres de l'Ogallala : au moins un cinquième de la récolte agricole annuelle des États-Unis, et un déficit de pompage égal au débit du Colorado dès 1975.",
+      en: "Magazine journalism, not a peer-reviewed paper — genre matters. It is the source of both Ogallala figures: at least one fifth of the annual US agricultural harvest, and an overdraft equal to the flow of the Colorado River by 1975."
+    }
+  },
+
   /* ---------- Sources historiques ---------- */
 
   foote1856: {
@@ -485,12 +554,12 @@ window.SOURCES = {
 
   usgs_poland: {
     type: "media", access: "public-domain",
-    authors: "Poland, J. F. — U.S. Geological Survey",
+    authors: "Ireland, R. L. — U.S. Geological Survey",
     title: "Location of maximum land subsidence in the United States, levels of 1925, 1955 and 1977",
     url: "https://www.usgs.gov/media/images/location-maximum-land-subsidence-us-levels-1925-and-1977",
     note: {
-      fr: "Domaine public. Environ 9 mètres d'affaissement en une vie humaine, vallée de San Joaquin.",
-      en: "Public domain. About 9 metres of subsidence within a human lifetime, San Joaquin Valley."
+      fr: "Domaine public. Environ 9 mètres d'affaissement en une vie humaine, vallée de San Joaquin. La photographie est de Richard Ireland ; le scientifique qui y figure est Joseph F. Poland, dont elle porte souvent le nom à tort.",
+      en: "Public domain. About 9 metres of subsidence within a human lifetime, San Joaquin Valley. The photograph is by Richard Ireland; the scientist shown in it is Joseph F. Poland, whose name is often wrongly attached to it."
     }
   },
   nasa_svs_spiral: {
