@@ -14,20 +14,39 @@ sourcés, sans biais ni dramatisation.
 ## État
 
 Pas encore lancé publiquement. Une seule page autonome, bilingue (FR/EN),
-treize sections allant du point bleu pâle aux futurs possibles.
+quatorze sections numérotées allant du point bleu pâle aux futurs possibles, plus
+l'appareil documentaire complet.
 
-Le graphique « signal contre bruit » affiche de vraies séries sourcées (NASA
-GISTEMP v4 pour l'air, NOAA NCEI 0-2000 m pour l'océan, 2005-2025), et les six
-lignes du registre savoir/action pointent vers leur source. Restent en chantier :
-la vérification de trois références encore incomplètes, deux sections écrites
-mais pas rédigées (paléoclimat, corps humain), et le registre de sources unifié.
+**Tout le contenu prévu est écrit.** Le graphique « signal contre bruit » affiche
+de vraies séries sourcées (NASA GISTEMP v4 pour l'air, NOAA NCEI 0-2000 m pour
+l'océan, années civiles 2005-2025), et toute la bibliographie vit dans un registre
+unifié — `assets/data/sources.js`, 48 entrées, chacune avec son genre et son
+statut d'accès. Chaque section liste ses sources en pied ; la section « Sources »
+les regroupe par genre.
+
+Ce qui reste, par ordre d'importance :
+
+- **la section sur l'eau** : une dizaine de chiffres (Mexico, Ogallala, Jakarta,
+  Central Valley) doivent être rattachés à leurs sources primaires ;
+- **deux objections classiques non traitées** : l'Optimum médiéval et le Petit Âge
+  glaciaire, absents du site ; et le meilleur contre-argument à la thèse du
+  registre savoir/action, à savoir que Foote en 1856 ne constituait pas encore une
+  base d'action ;
+- **deux dettes techniques** connues et documentées dans `CLAUDE.md` : trois
+  chaînes bilingues encore en conditionnelles dans le JS, et le formatage français
+  des nombres traité au cas par cas.
 
 `docs/CHECKLIST-qualite.md` doit être passée intégralement avant tout lancement.
+Son état au 18 août 2026 : intégrité éditoriale, bilinguisme, accessibilité et
+droits des visuels sont traités ; restent la longueur du parcours à arbitrer et
+les chiffres de la section sur l'eau.
 
 ## Structure
 
 - `index.html` — le site (autonome, aucune dépendance, aucune étape de build)
 - `/assets/` — images sourcées (calendrier cosmique, subsidence USGS, spirale NASA)
+- `/assets/data/` — séries figées et versionnées, et le registre de sources
+- `LICENSE` / `LICENSE-CONTENT.md` — MIT pour le code, CC BY 4.0 pour le contenu
 - `/docs/` — la documentation du projet :
   - `GENESE.md` — note de fondation, cadre éditorial
   - `BACKLOG.md` — **les travaux restants, par ordre de priorité (point d'entrée)**
@@ -47,4 +66,15 @@ Aucune installation requise.
 
 ## Licence
 
-À définir avant le lancement public.
+- **Le code** — balisage, styles et scripts — est sous licence **MIT**. Voir `LICENSE`.
+- **Le contenu éditorial** — les textes du site, les notes du registre, la
+  documentation de `docs/` — est sous **CC BY 4.0**. Voir `LICENSE-CONTENT.md`.
+
+Ces deux licences ne couvrent pas les éléments de tiers que le site rassemble, et
+qui gardent chacun leur régime : le calendrier cosmique d'Efbrazil est en
+CC BY-SA 3.0 (partage à l'identique, image non modifiée), la photographie de
+Poland et la spirale de la NASA sont dans le domaine public, les séries GISTEMP et
+NOAA sont des données publiques fédérales américaines, et les extraits de *Pale
+Blue Dot* relèvent du droit de citation. `LICENSE-CONTENT.md` détaille chaque cas
+et explique pourquoi les fichiers d'image sont conservés tels quels plutôt
+qu'optimisés.

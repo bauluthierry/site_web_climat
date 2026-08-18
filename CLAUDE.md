@@ -168,8 +168,8 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 15. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
 16. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit)
 
-Les numéros affichés dans les `eyebrow` (01 à 13, le hero n'en portant pas) suivent cet
-ordre : **insérer une section oblige à renuméroter toutes les suivantes**, en plus de
+Les numéros affichés dans les `eyebrow` (01 à 14, le hero et `s-sources` n'en portant
+pas) suivent cet ordre : **insérer une section oblige à renuméroter toutes les suivantes**, en plus de
 l'ajouter au `.rail`.
 
 `s-paleo` porte une contrainte propre, héritée de `NOTES-paleoclimat.md` : « le climat a
@@ -322,4 +322,13 @@ complète, la marquer de nouveau explicitement plutôt que de la laisser passer.
 
 ## Licence
 
-Non définie — à trancher avant tout lancement public.
+Tranchée le 18 août 2026 : **MIT pour le code** (`LICENSE`), **CC BY 4.0 pour le
+contenu éditorial** (`LICENSE-CONTENT.md`).
+
+Le point à ne pas perdre de vue : le calendrier cosmique est en **CC BY-SA 3.0**,
+une licence à partage à l'identique. L'inclure sans le modifier est licite ; le
+recompresser ou le recadrer produirait une œuvre dérivée, qui devrait alors être
+publiée sous cette même licence. C'est pour cette raison que les fichiers d'image
+ne sont **pas** optimisés, alors que la checklist le demanderait. La contrepartie
+est mesurée : seuls 980 ko d'images se chargent en parcourant toute la page, la
+version 2,29 Mo du calendrier n'étant demandée qu'au clic.

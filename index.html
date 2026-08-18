@@ -348,6 +348,12 @@
     line-height: 1.6; color: var(--ink-faint); }
   .cal-figure figcaption a, .figure figcaption a { color: var(--ink-dim); }
   .cal-figure figcaption a:hover, .figure figcaption a:hover { color: var(--pale-glow); }
+  /* Enlargeable figures used to be mouse-only: cursor: zoom-in plus a click
+     handler on the <img>, which no keyboard can reach. The action now lives on a
+     real button; the image keeps its descriptive alt inside it. */
+  .zoom-btn { display: block; width: 100%; padding: 0; border: 0; background: none;
+    cursor: zoom-in; font: inherit; color: inherit; }
+
   .figure { width: 100%; max-width: 640px; margin: 34px auto 0; text-align: left; }
   .figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line);
     border-radius: 4px; cursor: zoom-in; transition: border-color .3s; }
@@ -679,7 +685,9 @@
   <p class="body reveal" data-t="cal_p1">Carl Sagan popularisa un outil simple : condenser une durée immense dans le format d'une seule année, pour rendre l'échelle sensible plutôt qu'abstraite. Son « calendrier cosmique » comprimait l'âge de l'univers ; celui-ci comprime seulement l'âge de la Terre — 4,54 milliards d'années tenant dans 365 jours. À cette échelle, une seconde vaut environ 144 ans.</p>
 
   <figure class="cal-figure reveal">
-    <img id="calFigImg" src="assets/cosmic-calendar-sagan.png" alt="">
+    <button class="zoom-btn" data-full="assets/cosmic-calendar-sagan-large.png" data-t-aria="cal_zoom" aria-label="Agrandir le calendrier cosmique">
+      <img id="calFigImg" src="assets/cosmic-calendar-sagan.png" width="960" height="836" loading="lazy" alt="">
+    </button>
     <figcaption id="calFigCaption"></figcaption>
   </figure>
 
@@ -752,7 +760,9 @@
   </div>
 
   <figure class="figure reveal">
-    <img id="waterPhotoImg" src="assets/poland-san-joaquin-subsidence.jpg" data-full="assets/poland-san-joaquin-subsidence.jpg" data-t-alt="w_photo_alt" alt="">
+    <button class="zoom-btn" data-full="assets/poland-san-joaquin-subsidence.jpg" data-t-aria="w_zoom" aria-label="Agrandir la photographie de l'affaissement">
+      <img id="waterPhotoImg" src="assets/poland-san-joaquin-subsidence.jpg" width="426" height="1039" loading="lazy" data-t-alt="w_photo_alt" alt="">
+    </button>
     <figcaption><span data-t="w_photo_note"></span><br>Photo: Dr. Joseph F. Poland, U.S. Geological Survey — public domain. <a class="src-link" href="https://www.usgs.gov/media/images/location-maximum-land-subsidence-us-levels-1925-and-1977" target="_blank" rel="noopener">usgs.gov</a></figcaption>
   </figure>
 
@@ -869,7 +879,9 @@
   <p class="body reveal" data-t="sp_p1">En 2016, le climatologue Ed Hawkins (Université de Reading, l'un des auteurs principaux du chapitre 1 du groupe I du sixième rapport du GIEC) a proposé une autre manière de montrer la température mondiale : une spirale plutôt qu'une ligne. Un tour par année, les mois disposés en cercle, le tracé qui s'éloigne du centre à mesure que la température grimpe. Lente et régulière au début du vingtième siècle, la spirale jaillit vers le bord dans les dernières décennies. Elle ne remplace pas le graphique signal contre bruit de tout à l'heure — elle le fait sentir, sans un chiffre à lire.</p>
 
   <figure class="figure reveal">
-    <img id="spiralImg" src="assets/climate-spiral-nasa.jpg" data-full="assets/climate-spiral-nasa.jpg" data-t-alt="sp_img_alt" alt="">
+    <button class="zoom-btn" data-full="assets/climate-spiral-nasa.jpg" data-t-aria="sp_zoom" aria-label="Agrandir la spirale climatique">
+      <img id="spiralImg" src="assets/climate-spiral-nasa.jpg" width="1080" height="1080" loading="lazy" data-t-alt="sp_img_alt" alt="">
+    </button>
     <figcaption><span data-t="sp_img_note"></span><br>NASA Scientific Visualization Studio — Mark SubbaRao (NASA/GSFC) &amp; Ed Hawkins (NCAS, University of Reading). <a class="src-link" href="https://svs.gsfc.nasa.gov/5190/" target="_blank" rel="noopener">svs.gsfc.nasa.gov</a></figcaption>
   </figure>
 
@@ -1176,6 +1188,10 @@ const I18N = {
   src_status_verify:{fr:"à vérifier",en:"to verify"},
 
   /* Interface labels that are not section content. */
+  /* Enlarge buttons: one label each, so three identical buttons do not read alike. */
+  cal_zoom:{fr:"Agrandir le calendrier cosmique",en:"Enlarge the cosmic calendar"},
+  w_zoom:{fr:"Agrandir la photographie de l'affaissement",en:"Enlarge the subsidence photograph"},
+  sp_zoom:{fr:"Agrandir la spirale climatique",en:"Enlarge the climate spiral"},
   lb_close:{fr:"Fermer",en:"Close"},
   i_src_edf:{fr:"retour d'expérience après l'épisode des méduses d'août 2025",
         en:"review of the August 2025 jellyfish episode"},
@@ -1813,22 +1829,29 @@ document.querySelectorAll('.lang-toggle button').forEach(b=>{
 });
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
+/* The dialog is aria-modal, so focus has to move into it and come back out:
+   without that, a keyboard user opens the lightbox and keeps tabbing behind it. */
+let lightboxOpener = null;
 function openLightbox(src, alt){
+  lightboxOpener = document.activeElement;
   lightboxImg.src = src;
   lightboxImg.alt = alt;
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden','false');
+  document.getElementById('lightboxClose').focus();
 }
 function closeLightbox(){
+  if(!lightbox.classList.contains('open')) return;
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden','true');
   lightboxImg.src = '';
+  if(lightboxOpener){ lightboxOpener.focus(); lightboxOpener = null; }
 }
-document.getElementById('calFigImg').addEventListener('click', ()=>{
-  openLightbox('assets/cosmic-calendar-sagan-large.png', document.getElementById('calFigImg').alt);
-});
-document.querySelectorAll('.figure img[data-full]').forEach(img=>{
-  img.addEventListener('click', ()=> openLightbox(img.dataset.full, img.alt));
+document.querySelectorAll('.zoom-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const img = btn.querySelector('img');
+    openLightbox(btn.dataset.full, img.alt);
+  });
 });
 document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
 lightbox.addEventListener('click', e=>{ if(e.target===lightbox) closeLightbox(); });
