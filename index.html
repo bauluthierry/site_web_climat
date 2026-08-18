@@ -33,7 +33,7 @@
     --amber: #e8b04b;          /* accent chaud = trace humaine */
     --ink: #e6ecf5;
     --ink-dim: #8fa0bd;
-    --ink-faint: #56658a;
+    --ink-faint: #6b7ba3;      /* 4.66:1 on --void: AA for normal text. Do not darken. */
     --line: rgba(111,168,220,0.18);
     --display: 'Georgia', 'Times New Roman', serif;
     --body: 'Georgia', serif;
@@ -66,6 +66,28 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
+
+  /* Skip link. The rail exposes 16 dots to the keyboard before any content;
+     this lets a keyboard user step over them. Hidden until it takes focus. */
+  .skip-link {
+    position: fixed; top: -80px; left: 26px; z-index: 60;
+    padding: 10px 16px; background: var(--deep); color: var(--ink);
+    border: 1px solid var(--pale-dot); border-radius: 3px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none;
+  }
+  .skip-link:focus { top: 16px; }
+  /* The skip target is only focusable to receive that jump: no ring on it. */
+  section[tabindex="-1"]:focus { outline: none; }
+
+  /* Shown only when scripting is off — see the <noscript> block in the body. */
+  .noscript-note {
+    max-width: 640px; margin: 22px auto 0; padding: 18px 22px;
+    border: 1px solid var(--line); border-radius: 4px;
+    background: rgba(12,20,40,0.6); color: var(--ink-dim);
+    font-size: 0.86rem; line-height: 1.65; position: relative; z-index: 50;
+  }
+  .noscript-note p + p { margin-top: 10px; color: var(--ink-faint); }
 
   /* ---------- Starfield ---------- */
   #stars {
@@ -502,32 +524,50 @@
 <body>
 <canvas id="stars"></canvas>
 
+<a class="skip-link" href="#s-hero" data-t="skip_link">Aller au contenu</a>
+
+<!-- Scripting off. Two things happen: the IntersectionObserver never runs, so
+     every .reveal stays at opacity 0 and the page looks blank; and everything
+     built from data (chart, timelines, ledger, source registry) never renders.
+     The stylesheet fixes the first; the note is honest about the second.
+     This text is deliberately hard-coded in both languages and NOT in I18N:
+     without JavaScript the language switch cannot run either. -->
+<noscript>
+  <style>
+    .reveal { opacity: 1 !important; transform: none !important; }
+  </style>
+  <div class="noscript-note">
+    <p>Sans JavaScript, le texte de cette page reste lisible, mais le graphique, les frises chronologiques, le registre et la liste des sources sont construits par le script : ils apparaissent vides ci-dessous. Le sélecteur de langue est lui aussi inactif.</p>
+    <p lang="en">Without JavaScript, the text of this page remains readable, but the chart, the timelines, the ledger and the source list are built by the script: they appear empty below. The language switch is inactive too.</p>
+  </div>
+</noscript>
+
 <div class="lang-toggle">
   <button data-lang="fr" class="active">FR</button>
   <button data-lang="en">EN</button>
 </div>
 
-<nav class="rail" aria-hidden="true">
-  <a href="#s-hero" class="on" data-t-label="rail_hero" data-label="Point de départ"></a>
-  <a href="#s-origin" data-t-label="rail_origin" data-label="Origine"></a>
-  <a href="#s-paleo" data-t-label="rail_paleo" data-label="Paléoclimat"></a>
-  <a href="#s-holocene" data-t-label="rail_holocene" data-label="Holocène"></a>
-  <a href="#s-calendar" data-t-label="rail_calendar" data-label="Calendrier cosmique"></a>
-  <a href="#s-accel" data-t-label="rail_accel" data-label="Accélération"></a>
-  <a href="#s-ledger" data-t-label="rail_ledger" data-label="Ce qu'on savait"></a>
-  <a href="#s-signal" data-t-label="rail_signal" data-label="Signal & bruit"></a>
-  <a href="#s-water" data-t-label="rail_water" data-label="L'eau"></a>
-  <a href="#s-tipping" data-t-label="rail_tipping" data-label="Points de bascule"></a>
-  <a href="#s-infra" data-t-label="rail_infra" data-label="Infrastructures"></a>
-  <a href="#s-spiral" data-t-label="rail_spiral" data-label="La spirale"></a>
-  <a href="#s-body" data-t-label="rail_body" data-label="Le corps"></a>
-  <a href="#s-nature" data-t-label="rail_nature" data-label="Travailler avec la nature"></a>
-  <a href="#s-fork" data-t-label="rail_fork" data-label="Le choix"></a>
-  <a href="#s-sources" data-t-label="rail_sources" data-label="Sources"></a>
+<nav class="rail" data-t-aria="rail_nav" aria-label="Navigation de la page">
+  <a href="#s-hero" class="on" aria-current="true" data-t-label="rail_hero" data-label="Point de départ" data-t-aria="rail_hero" aria-label="Point de départ"></a>
+  <a href="#s-origin" data-t-label="rail_origin" data-label="Origine" data-t-aria="rail_origin" aria-label="Origine"></a>
+  <a href="#s-paleo" data-t-label="rail_paleo" data-label="Paléoclimat" data-t-aria="rail_paleo" aria-label="Paléoclimat"></a>
+  <a href="#s-holocene" data-t-label="rail_holocene" data-label="Holocène" data-t-aria="rail_holocene" aria-label="Holocène"></a>
+  <a href="#s-calendar" data-t-label="rail_calendar" data-label="Calendrier cosmique" data-t-aria="rail_calendar" aria-label="Calendrier cosmique"></a>
+  <a href="#s-accel" data-t-label="rail_accel" data-label="Accélération" data-t-aria="rail_accel" aria-label="Accélération"></a>
+  <a href="#s-ledger" data-t-label="rail_ledger" data-label="Ce qu'on savait" data-t-aria="rail_ledger" aria-label="Ce qu'on savait"></a>
+  <a href="#s-signal" data-t-label="rail_signal" data-label="Signal & bruit" data-t-aria="rail_signal" aria-label="Signal & bruit"></a>
+  <a href="#s-water" data-t-label="rail_water" data-label="L'eau" data-t-aria="rail_water" aria-label="L'eau"></a>
+  <a href="#s-tipping" data-t-label="rail_tipping" data-label="Points de bascule" data-t-aria="rail_tipping" aria-label="Points de bascule"></a>
+  <a href="#s-infra" data-t-label="rail_infra" data-label="Infrastructures" data-t-aria="rail_infra" aria-label="Infrastructures"></a>
+  <a href="#s-spiral" data-t-label="rail_spiral" data-label="La spirale" data-t-aria="rail_spiral" aria-label="La spirale"></a>
+  <a href="#s-body" data-t-label="rail_body" data-label="Le corps" data-t-aria="rail_body" aria-label="Le corps"></a>
+  <a href="#s-nature" data-t-label="rail_nature" data-label="Travailler avec la nature" data-t-aria="rail_nature" aria-label="Travailler avec la nature"></a>
+  <a href="#s-fork" data-t-label="rail_fork" data-label="Le choix" data-t-aria="rail_fork" aria-label="Le choix"></a>
+  <a href="#s-sources" data-t-label="rail_sources" data-label="Sources" data-t-aria="rail_sources" aria-label="Sources"></a>
 </nav>
 
 <!-- HERO -->
-<section id="s-hero">
+<section id="s-hero" tabindex="-1">
   <div class="eyebrow"><span class="num">◦</span>&nbsp;&nbsp;<span data-t="hero_eyebrow">Un point dans le noir</span></div>
 
   <div class="plate" role="img" data-t-aria="hero_plate_aria">
@@ -1079,6 +1119,8 @@ const OCEAN_SE= SB.series.map(d => d.ocean_se);  // standard error on the above
 const I18N = {
   /* Document title — the browser tab, and what a shared link is named. */
   doc_title:{fr:"Point de départ",en:"Starting Point"},
+  /* Skip link: the first focusable element, so the keyboard can step over the rail. */
+  skip_link:{fr:"Aller au contenu",en:"Skip to content"},
   doc_desc:{fr:"L'histoire longue de la Terre, la place de l'humain dedans, et ce que les données disent réellement du climat. Chaque affirmation sourcée, sans dramatisation ni déni.",
         en:"Earth's long history, the human place within it, and what the data actually say about the climate. Every claim sourced, with neither alarm nor denial."},
   doc_img_alt:{fr:"La spirale climatique de la NASA : les mois disposés en cercle, une boucle par année de 1880 à 2026.",
@@ -1086,6 +1128,7 @@ const I18N = {
 
   /* Left rail. The CSS prints these through content: attr(data-label), so they
      are translated as an attribute (data-t-label), not as text content. */
+  rail_nav:{fr:"Navigation de la page",en:"Page navigation"},
   rail_hero:{fr:"Point de départ",en:"Starting Point"},
   rail_origin:{fr:"Origine",en:"Origin"},
   rail_paleo:{fr:"Paléoclimat",en:"Palaeoclimate"},
@@ -1800,14 +1843,23 @@ function observeLedger(){
 /* Rail active state */
 const railLinks = [...document.querySelectorAll('.rail a')];
 const sections = railLinks.map(a=>document.querySelector(a.getAttribute('href')));
+/* Which section is "current"? All but one are taller than the viewport, so a
+   visibility ratio never reaches 0.5 for them and the observer simply never
+   fires: the rail used to stay stuck on the last short section it saw. Watch a
+   thin band across the middle of the viewport instead — exactly one section
+   crosses it at any time. */
 const railIO = new IntersectionObserver((entries)=>{
   entries.forEach(en=>{
     if(en.isIntersecting){
       const idx = sections.indexOf(en.target);
-      railLinks.forEach((l,i)=>l.classList.toggle('on', i===idx));
+      railLinks.forEach((l,i)=>{ const on = i===idx;
+        l.classList.toggle('on', on);
+        // The rail is exposed to assistive tech, so the active dot says so.
+        if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current');
+      });
     }
   });
-},{threshold:0.5});
+},{rootMargin:"-45% 0px -54% 0px", threshold:0});
 sections.forEach(s=>s&&railIO.observe(s));
 
 /* Starfield */
