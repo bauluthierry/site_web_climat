@@ -281,6 +281,18 @@ window.SOURCES = {
     }
   },
 
+  supran2023: {
+    type: "article", access: "paywall",
+    authors: "Supran, G., Rahmstorf, S. & Oreskes, N.",
+    title: "Assessing ExxonMobil's global warming projections",
+    publication: "Science", volume: "379", issue: "6628", pages: "eabk0063", year: 2023,
+    doi: "10.1126/science.abk0063",
+    note: {
+      fr: "Compare les projections internes d'ExxonMobil, de la fin des années 1970 à 2003, à celles des laboratoires universitaires et publics de la même époque. C'est la seule pièce du site où l'écart entre savoir et agir se lit à l'intérieur d'une organisation, sur la base des mêmes chiffres, plutôt que de se déduire.",
+      en: "Compares ExxonMobil's internal projections, from the late 1970s to 2003, with those of academic and government laboratories of the same period. It is the one item on this site where the gap between knowing and acting can be read inside a single organisation, working from the same numbers, rather than inferred."
+    }
+  },
+
   /* ---------- Rapports et institutions ---------- */
 
   noaa_cpc_enso: {
@@ -396,6 +408,18 @@ window.SOURCES = {
     note: {
       fr: "Le communiqué qui a fait connaître la comparaison. Sa formulation exacte est « presque de quoi remplir le lac Mead », et elle porte sur la Central Valley et la Sierra Nevada réunies — deux précisions que le site avait perdues.",
       en: "The release that made the comparison known. Its exact wording is « nearly enough water combined to fill Lake Mead », and it covers the Central Valley and the Sierra Nevada together — two details the site had lost."
+    }
+  },
+
+  charney1979: {
+    type: "report", access: "open",
+    authors: "Ad Hoc Study Group on Carbon Dioxide and Climate (Charney, J. G., chair) — National Research Council",
+    title: "Carbon Dioxide and Climate: A Scientific Assessment",
+    publication: "National Academy of Sciences", year: 1979,
+    doi: "10.17226/12181",
+    note: {
+      fr: "Le rapport Charney, où la question scientifique se referme onze ans avant la date politique. Sa formulation exacte : le réchauffement le plus probable pour un doublement du CO₂ est « proche de 3 °C, avec une erreur probable de 1,5 °C ». Quarante-cinq ans plus tard, l'AR6 retient 3 °C, avec une plage probable de 2,5 à 4 °C : la fourchette s'est resserrée, son centre n'a pas bougé.",
+      en: "The Charney Report, where the scientific question closes eleven years before the political date. Its exact wording: the most probable warming for a doubling of CO₂ is “near 3°C with a probable error of ±1.5°C”. Forty-five years later, AR6 gives 3 °C with a likely range of 2.5 to 4 °C: the range narrowed, its centre did not move."
     }
   },
 
@@ -569,6 +593,18 @@ window.SOURCES = {
              en: "Eratosthenes measures Earth's circumference" },
     year: 1980,
     url: "https://youtu.be/G8cbIWMv0rI"
+  },
+
+  arrhenius1908: {
+    type: "book", access: "public-domain",
+    authors: "Arrhenius, S.",
+    title: "Worlds in the Making: The Evolution of the Universe",
+    publication: "Harper & Brothers, New York (trad. H. Borns)", year: 1908,
+    url: "https://www.gutenberg.org/ebooks/69022",
+    note: {
+      fr: "Le livre où Arrhenius espère « des âges au climat plus égal et meilleur […] au bénéfice d'une humanité qui se multiplie rapidement ». Il figure au registre parce qu'il affaiblit la thèse du site plutôt qu'il ne l'appuie : l'homme cité comme sachant attendait une amélioration. Texte intégral dans le domaine public.",
+      en: "The book in which Arrhenius hopes for “ages with more equable and better climates […] for the benefit of rapidly propagating mankind”. It is in the registry because it weakens the site's case rather than supporting it: the man cited as knowing expected an improvement. Full text in the public domain."
+    }
   },
 
   /* ---------- Sources visuelles ----------
