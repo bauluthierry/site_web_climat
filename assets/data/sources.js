@@ -167,7 +167,99 @@ window.SOURCES = {
     }
   },
 
+  patterson1956: {
+    type: "article", access: "paywall",
+    authors: "Patterson, C.",
+    title: "Age of meteorites and the earth",
+    publication: "Geochimica et Cosmochimica Acta", volume: "10", issue: "4", pages: "230-237", year: 1956,
+    doi: "10.1016/0016-7037(56)90036-9",
+    note: {
+      fr: "La mesure qui fixe l'âge de la Terre à 4,55 milliards d'années, par datation plomb-plomb de météorites. La valeur admise aujourd'hui, 4,54, tient dans sa barre d'incertitude.",
+      en: "The measurement that fixed Earth's age at 4.55 billion years, by lead-lead dating of meteorites. Today's accepted value, 4.54, sits inside its error bar."
+    }
+  },
+  burbidge1957: {
+    type: "article", access: "paywall",
+    authors: "Burbidge, E. M., Burbidge, G. R., Fowler, W. A. & Hoyle, F.",
+    title: "Synthesis of the Elements in Stars",
+    publication: "Reviews of Modern Physics", volume: "29", issue: "4", pages: "547-650", year: 1957,
+    doi: "10.1103/RevModPhys.29.547",
+    note: {
+      fr: "L'article fondateur de la nucléosynthèse stellaire — d'où viennent le carbone, l'oxygène et le fer dont nous sommes faits.",
+      en: "The founding paper of stellar nucleosynthesis — where the carbon, oxygen and iron we are made of come from."
+    }
+  },
+  canup2001: {
+    type: "article", access: "paywall",
+    authors: "Canup, R. M. & Asphaug, E.",
+    title: "Origin of the Moon in a giant impact near the end of the Earth's formation",
+    publication: "Nature", volume: "412", issue: "6848", pages: "708-712", year: 2001,
+    doi: "10.1038/35089010",
+    note: {
+      fr: "La simulation de référence de l'impact géant qui a formé la Lune.",
+      en: "The reference simulation of the giant impact that formed the Moon."
+    }
+  },
+  walker2009: {
+    type: "article", access: "paywall",
+    authors: "Walker, M., Johnsen, S., Rasmussen, S. O., Popp, T., Steffensen, J.-P., Gibbard, P. et al.",
+    title: "Formal definition and dating of the GSSP (Global Stratotype Section and Point) for the base of the Holocene using the Greenland NGRIP ice core, and selected auxiliary records",
+    publication: "Journal of Quaternary Science", volume: "24", issue: "1", pages: "3-17", year: 2009,
+    doi: "10.1002/jqs.1227",
+    note: {
+      fr: "La définition officielle du début de l'Holocène : 11 700 ans avant l'an 2000, datée dans la glace du Groenland. C'est de là que vient le « onze mille ans ».",
+      en: "The official definition of the start of the Holocene: 11,700 years before AD 2000, dated in Greenland ice. This is where the \"eleven thousand years\" comes from."
+    }
+  },
+  marcott2013: {
+    type: "article", access: "paywall",
+    authors: "Marcott, S. A., Shakun, J. D., Clark, P. U. & Mix, A. C.",
+    title: "A Reconstruction of Regional and Global Temperature for the Past 11,300 Years",
+    publication: "Science", volume: "339", issue: "6124", pages: "1198-1201", year: 2013,
+    doi: "10.1126/science.1228026",
+    note: {
+      fr: "La reconstruction d'où vient la « fenêtre stable ». Les auteurs précisent eux-mêmes que la toute fin de leur série, au XXe siècle, n'est pas robuste : le site ne s'appuie que sur la partie holocène, pas sur cette fin-là.",
+      en: "The reconstruction the \"stable window\" comes from. The authors themselves note that the very end of their series, in the 20th century, is not robust: the site relies on the Holocene portion only, not on that tail."
+    }
+  },
+  steffen2015: {
+    type: "article", access: "open",
+    authors: "Steffen, W., Broadgate, W., Deutsch, L., Gaffney, O. & Ludwig, C.",
+    title: "The trajectory of the Anthropocene: The Great Acceleration",
+    publication: "The Anthropocene Review", volume: "2", issue: "1", pages: "81-98", year: 2015,
+    doi: "10.1177/2053019614564785",
+    note: {
+      fr: "L'article qui établit et nomme la Grande Accélération : douze courbes socio-économiques et douze courbes du système Terre, toutes redressées vers 1950.",
+      en: "The paper that establishes and names the Great Acceleration: twelve socio-economic curves and twelve Earth-system curves, all bending upward around 1950."
+    }
+  },
+
   /* ---------- Rapports et institutions ---------- */
+
+  ipcc_sr15: {
+    type: "report", access: "open",
+    authors: "GIEC / IPCC",
+    title: "Global Warming of 1.5 °C — Special Report",
+    publication: "Intergovernmental Panel on Climate Change", year: 2018,
+    doi: "10.1017/9781009157940",
+    url: "https://www.ipcc.ch/sr15/",
+    note: {
+      fr: "Le rapport spécial qui compare point par point un monde à +1,5 °C et un monde à +2 °C. Publié en 2018 ; le DOI renvoie à l'édition imprimée Cambridge University Press de 2022.",
+      en: "The special report comparing a +1.5 °C world with a +2 °C world point by point. Published in 2018; the DOI points to the 2022 Cambridge University Press printed edition."
+    }
+  },
+  ipcc_ar6_syr: {
+    type: "report", access: "open",
+    authors: "GIEC / IPCC",
+    title: "Climate Change 2023: Synthesis Report — Sixth Assessment Report",
+    publication: "Intergovernmental Panel on Climate Change", year: 2023,
+    doi: "10.59327/IPCC/AR6-9789291691647",
+    url: "https://www.ipcc.ch/report/ar6/syr/",
+    note: {
+      fr: "La synthèse des trois groupes de travail. C'est de là que vient l'écart entre les futurs décrit en conclusion — et le rappel qu'il se joue sur des choix, pas sur une fatalité.",
+      en: "The synthesis of the three working groups. This is where the gap between futures described in the conclusion comes from — and the reminder that it turns on choices, not on fate."
+    }
+  },
 
   ipcc_ar6_wg1_ch2: {
     type: "report", access: "open",
