@@ -258,6 +258,29 @@ window.SOURCES = {
     }
   },
 
+  neukom2019: {
+    type: "article", access: "paywall",
+    authors: "Neukom, R., Steiger, N., Gómez-Navarro, J. J., Wang, J. & Werner, J. P.",
+    title: "No evidence for globally coherent warm and cold periods over the preindustrial Common Era",
+    publication: "Nature", volume: "571", issue: "7766", pages: "550-554", year: 2019,
+    doi: "10.1038/s41586-019-1401-2",
+    note: {
+      fr: "L'article qui répond à l'objection médiévale. Sur deux mille ans, aucun épisode chaud ou froid n'a été mondialement synchrone : le minimum du Petit Âge glaciaire se répartit du quinzième au dix-neuvième siècle selon les régions. La période la plus chaude, elle, tombe au vingtième siècle pour plus de 98 % de la surface du globe.",
+      en: "The paper that answers the medieval objection. Over two thousand years, no warm or cold episode was globally synchronous: the coldest point of the Little Ice Age is spread from the fifteenth to the nineteenth century depending on the region. The warmest period, by contrast, falls in the twentieth century for more than 98% of the globe's surface."
+    }
+  },
+  pages2k2019: {
+    type: "article", access: "paywall",
+    authors: "PAGES 2k Consortium",
+    title: "Consistent multidecadal variability in global temperature reconstructions and simulations over the Common Era",
+    publication: "Nature Geoscience", volume: "12", pages: "643-649", year: 2019,
+    doi: "10.1038/s41561-019-0400-0",
+    note: {
+      fr: "Le pendant du précédent, utile contre l'attaque d'un cran en dessous — celle qui vise les reconstructions elles-mêmes. Reconstructions et simulations s'accordent sur la variabilité multidécennale de l'ère commune.",
+      en: "The companion paper, useful against the objection one level down — the one that targets the reconstructions themselves. Reconstructions and simulations agree on multidecadal variability over the Common Era."
+    }
+  },
+
   /* ---------- Rapports et institutions ---------- */
 
   noaa_cpc_enso: {
