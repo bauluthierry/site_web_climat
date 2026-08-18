@@ -271,9 +271,14 @@ chaque `applyLang()` : ils restent donc en ordre de lecture dans les deux langue
 
 Points à respecter :
 
-- **Le genre compte.** `type` distingue `article` (revu par les pairs) de `commentary`
-  (plaidoyer), `media`, `report`, `dataset`, `book`. Le rendu l'affiche : c'est au
-  lecteur de juger du poids d'une source, pas au site de l'aplatir.
+- **Le genre compte.** `type` distingue `article` (revu par les pairs),
+  `commentary` (commentaire scientifique — rendu « commentaire »), `advocacy`
+  (argumentaire d'organisation — rendu « plaidoyer »), `media`, `report`,
+  `dataset`, `book`. Le rendu l'affiche : c'est au lecteur de juger du poids
+  d'une source, pas au site de l'aplatir. **`commentary` et `advocacy` ne sont
+  pas interchangeables** : les confondre range un commentaire de chercheurs dans
+  la même case qu'un plaidoyer intéressé. Ils l'étaient jusqu'au 18 août 2026 —
+  voir la précision en fin de `SPEC-sources.md`.
 - **`access`** (`open` / `paywall` / `public-domain`) est affiché aussi.
 - **`status: "a-verifier"`** existe pour toute référence incomplète, et s'affiche comme
   telle. Aucune entrée ne le porte actuellement — P0.2 les a toutes soldées. Si une

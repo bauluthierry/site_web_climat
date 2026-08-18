@@ -42,10 +42,20 @@ identifiant stable et court.
 ```
 
 Champs :
-- `type` : `article` | `report` | `dataset` | `media` | `commentary`.
-  Le type sert à signaler le **genre** de la source — un `commentary` (ex. le
-  plaidoyer WRI) n'a pas le même statut qu'un `article` revu par les pairs. Le
-  rendu doit le montrer.
+- `type` : `article` | `report` | `dataset` | `media` | `commentary` |
+  `advocacy` | `book`.
+  Le type sert à signaler le **genre** de la source — un `commentary` n'a pas le
+  même statut qu'un `article` revu par les pairs. Le rendu doit le montrer.
+
+  *Précision apportée à l'usage (18 août 2026) :* la spec prenait le plaidoyer
+  WRI comme exemple de `commentary`, ce qui plaçait dans un même genre deux
+  choses différentes — un commentaire scientifique signé par les chercheurs
+  eux-mêmes (Vecellio et al. 2024, revue *Temperature*) et l'argumentaire d'une
+  organisation qui promeut ce dont elle parle (WRI). Le premier reste
+  `commentary`, rendu « commentaire » ; le second devient `advocacy`, rendu
+  « plaidoyer ». Le libellé français disait « plaidoyer » pour les deux, quand
+  l'anglais disait « commentary » : les deux langues ne portaient donc pas le
+  même jugement sur la même source.
 - `access` : `open` | `paywall` | `public-domain`. Utile au lecteur.
 - `note` : optionnelle, bilingue — une phrase de contexte quand le statut de la
   source mérite d'être précisé.

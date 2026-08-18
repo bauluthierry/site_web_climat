@@ -8,8 +8,9 @@
  * ci-dessous est du JSON strict, a la structure prevue par docs/SPEC-sources.md.
  *
  * Champs :
- *   type    article | report | dataset | media | commentary | book
- *           Le genre de la source, affiche au rendu : un commentary (plaidoyer)
+ *   type    article | report | dataset | media | commentary | advocacy | book
+ *           Le genre de la source, affiche au rendu : un commentary (commentaire
+ *           scientifique) ou un advocacy (plaidoyer d organisation)
  *           n'a pas le meme statut qu'un article revu par les pairs.
  *   access  open | paywall | public-domain
  *   status  "a-verifier" tant que la reference est incomplete. Absent = verifiee.
@@ -387,7 +388,7 @@ window.SOURCES = {
   },
 
   wri_dasgupta2026: {
-    type: "commentary", access: "open",
+    type: "advocacy", access: "open",
     authors: "Dasgupta, A.",
     title: "The Best Defense Against 'Natural' Disasters Is Nature Itself",
     publication: "World Resources Institute — Insights / Commentary", year: 2026,
