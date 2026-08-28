@@ -777,7 +777,17 @@
     <p class="chart-note" id="snNote"></p>
   </div>
   <div class="method reveal" id="snMethod"></div>
-  <div class="sec-sources reveal" data-src-list="gistemp,noaa_ohc,levitus2012"></div>
+
+  <p class="body reveal" style="margin-top:34px" data-t="sn_p2">Il existe une autre manière de procéder, et elle mène au même endroit. Plutôt que de mettre l'air de côté au profit d'une mesure plus calme, on peut garder la courbe bruitée et lui soustraire son bruit — celui d'El Niño, des éruptions volcaniques, du cycle solaire, tous trois mesurés séparément. C'est ce qu'ont fait Grant Foster et Stefan Rahmstorf sur cinq relevés mondiaux de température.</p>
+
+  <div class="case reveal">
+    <h3 data-t="sn_acc_h">Ce qui apparaît quand on retire le bruit</h3>
+    <p data-t="sn_acc_p1">Sur les données brutes, rien ne se conclut : l'accélération du réchauffement n'atteint pas le seuil de significativité statistique. Sur les mêmes données débruitées, elle l'atteint à plus de 98 % dans les cinq relevés. Le rythme de fond, d'environ 0,2 °C par décennie depuis les années 1970, est passé à environ 0,35 °C par décennie sur la dernière décennie, le basculement se situant au milieu des années 2010. Non seulement la Terre se réchauffe : la vitesse à laquelle elle se réchauffe a elle-même augmenté.</p>
+    <p data-t="sn_acc_p2">Deux précautions, que les auteurs prennent eux-mêmes. Le retrait des trois facteurs naturels est empirique et imparfait : il se peut que l'effet d'El Niño sur 2023 et 2024 ne soit pas entièrement effacé. Et l'article ne cherche pas les causes de cette accélération — l'hypothèse principale, la baisse du refroidissement dû aux aérosols, y est jugée probable mais pas établie. Ce qui est mesuré, c'est le changement de rythme. Le pourquoi reste ouvert.</p>
+    <p data-t="sn_acc_p3">Une remarque de méthode, pour finir. Sur les données brutes, ce résultat n'existe pas. Il n'apparaît qu'une fois le bruit retiré. C'est la démonstration la plus nette de ce que cette section avance : le bruit ne cache pas seulement le signal, il empêche de le mesurer.</p>
+  </div>
+
+  <div class="sec-sources reveal" data-src-list="gistemp,noaa_ohc,levitus2012,foster2026"></div>
 </section>
 
 <!-- WATER: flux vs stock -->
@@ -1390,6 +1400,15 @@ const I18N = {
         en:"Between these two worlds lie choices. To see things as they are, without looking away and without overstating: that is where everything else begins."},
   f_credit:{fr:"Point de départ",en:"Starting Point"},
   f_credit2:{fr:"une maquette, dans l'esprit du point bleu pâle",en:"a mockup, in the spirit of the pale blue dot"},
+  sn_p2:{fr:"Il existe une autre manière de procéder, et elle mène au même endroit. Plutôt que de mettre l'air de côté au profit d'une mesure plus calme, on peut garder la courbe bruitée et lui soustraire son bruit — celui d'El Niño, des éruptions volcaniques, du cycle solaire, tous trois mesurés séparément. C'est ce qu'ont fait Grant Foster et Stefan Rahmstorf sur cinq relevés mondiaux de température.",
+        en:"There is another way to go about it, and it leads to the same place. Rather than setting the air aside in favour of a calmer measurement, you can keep the noisy curve and subtract its noise — El Niño, volcanic eruptions, the solar cycle, each measured separately. That is what Grant Foster and Stefan Rahmstorf did, across five global temperature records."},
+  sn_acc_h:{fr:"Ce qui apparaît quand on retire le bruit",en:"What appears once the noise is removed"},
+  sn_acc_p1:{fr:"Sur les données brutes, rien ne se conclut : l'accélération du réchauffement n'atteint pas le seuil de significativité statistique. Sur les mêmes données débruitées, elle l'atteint à plus de 98 % dans les cinq relevés. Le rythme de fond, d'environ 0,2 °C par décennie depuis les années 1970, est passé à environ 0,35 °C par décennie sur la dernière décennie, le basculement se situant au milieu des années 2010. Non seulement la Terre se réchauffe : la vitesse à laquelle elle se réchauffe a elle-même augmenté.",
+        en:"On the raw data, nothing can be concluded: the acceleration of warming does not reach the threshold of statistical significance. On the same data with the noise removed, it does — at better than 98% confidence in all five records. The underlying rate, about 0.2 °C per decade since the 1970s, has risen to about 0.35 °C per decade over the last decade, with the shift falling in the middle of the 2010s. It is not only that the Earth is warming: the speed at which it warms has itself increased."},
+  sn_acc_p2:{fr:"Deux précautions, que les auteurs prennent eux-mêmes. Le retrait des trois facteurs naturels est empirique et imparfait : il se peut que l'effet d'El Niño sur 2023 et 2024 ne soit pas entièrement effacé. Et l'article ne cherche pas les causes de cette accélération — l'hypothèse principale, la baisse du refroidissement dû aux aérosols, y est jugée probable mais pas établie. Ce qui est mesuré, c'est le changement de rythme. Le pourquoi reste ouvert.",
+        en:"Two cautions, both taken by the authors themselves. Removing the three natural factors is empirical and imperfect: El Niño's effect on 2023 and 2024 may not be entirely erased. And the paper does not look for the causes of this acceleration — the leading hypothesis, the decline in aerosol cooling, is judged likely there but not settled. What is measured is the change of pace. The why remains open."},
+  sn_acc_p3:{fr:"Une remarque de méthode, pour finir. Sur les données brutes, ce résultat n'existe pas. Il n'apparaît qu'une fois le bruit retiré. C'est la démonstration la plus nette de ce que cette section avance : le bruit ne cache pas seulement le signal, il empêche de le mesurer.",
+        en:"A closing note on method. On the raw data, this result does not exist. It appears only once the noise is removed. It is the clearest demonstration of what this section argues: noise does not merely hide the signal, it prevents us from measuring it."},
   sn_note_both:{fr:"Ensemble, le contraste se voit : l'air zigzague d'une année sur l'autre, l'océan monte presque sans rupture — un seul recul, en 2016, après le grand El Niño.",
         en:"Together, the contrast shows: the air zigzags from year to year, the ocean climbs with almost no break — a single step back, in 2016, after the big El Niño."},
   sn_note_noise:{fr:"Seul, le bruit annuel de l'air se prête à toutes les lectures — « il a fait plus frais, donc… ». C'est là que naissent les malentendus.",

@@ -12,10 +12,11 @@ section sur les limites physiologiques.
 ## 1. L'accélération du réchauffement — appui revu par les pairs
 
 ### Le résultat
-> **Vérifié sur la source primaire le 27 août 2026.** Trois éléments de la
-> première rédaction de cette note étaient faux ou approximatifs ; ils venaient de
-> l'agrégateur, pas de l'article. Ils sont corrigés ci-dessous. Ce qui reste est
-> confirmé mot pour mot par le résumé publié.
+> **Vérifié sur le texte intégral le 27 août 2026** (PDF libre accès, dépôt PIK).
+> Une seule erreur au bout du compte : la date. Les chiffres de la première
+> rédaction étaient bons ; c'est une vérification intermédiaire, faite sur le seul
+> résumé, qui avait cru devoir les corriger — à tort. Le détail de cet aller-retour
+> est conservé ci-dessous, parce qu'il porte la vraie subtilité de l'article.
 
 Foster & Rahmstorf (*Geophysical Research Letters*, **6 mars 2026** — et non
 août 2026 : cette date était celle de l'agrégateur) établissent que le rythme du
@@ -23,22 +24,37 @@ réchauffement de fond, une fois les fluctuations naturelles retirées, s'est ac
 et que la dernière décennie se réchauffe plus vite que n'importe quelle décennie
 antérieure du relevé instrumental.
 
-**⚠ Le taux récent n'est pas un chiffre unique.** L'article en publie deux, selon le
-modèle d'ajustement retenu — et donner « 0,35 °C par décennie » comme *le* chiffre,
-comme le faisait cette note, choisit en silence un modèle parmi deux :
-- **0,27 °C par décennie** avec le modèle quadratique ;
-- **0,34 à 0,42 °C par décennie** avec le modèle à point de rupture (PLF), la valeur
-  dépendant du jeu de données.
+**Les deux chiffres de départ sont confirmés, et il faut savoir pourquoi.**
+L'article publie bien **deux** estimations du rythme actuel, selon le modèle
+statistique — et le piège serait de croire qu'il faut donner les deux à égalité.
+Le tableau 1 les donne pour les cinq jeux de données :
 
-→ Sur le site, écrire la fourchette ou nommer le modèle. Un chiffre nu, ici, serait
-une fausse précision — et la section « Signal contre bruit » est le dernier endroit
-du site où on peut se le permettre.
+| Jeu de données | Modèle quadratique | Modèle à point de rupture (PLF) | Rupture |
+|---|---|---|---|
+| NASA (GISTEMP) | 0,27 | **0,36** | avr. 2013 |
+| NOAA | 0,27 | **0,36** | févr. 2013 |
+| HadCRUT | 0,25 | **0,34** | janv. 2014 |
+| Berkeley Earth | 0,25 | **0,36** | févr. 2014 |
+| ERA5 | 0,29 | **0,42** | févr. 2014 |
 
-*(Le « environ 0,2 °C par décennie sur 1970-2015 » qui servait de point de départ à
-cette note n'est pas cadré ainsi par l'article, dont la comparaison porte sur
-1895-2015 et sur « n'importe quelle décennie antérieure ». La valeur ~0,2 °C/décennie
-est le taux multidécennal usuel, mais ne pas l'attribuer à cet article sans avoir lu
-le texte intégral.)*
+*(°C par décennie ; erreurs types de 0,03 à 0,05 selon les cas.)*
+
+**Les auteurs tranchent eux-mêmes entre les deux modèles**, et c'est le point à ne
+pas manquer : ils écrivent que les deux estimations du rythme récent sont
+« *incompatible* », que la régression sur fenêtre glissante de 10 ans s'accorde
+nettement mieux avec le modèle à point de rupture, et donc que le modèle quadratique,
+« *while a good choice to test for acceleration, is (in this case) a poor choice to
+estimate the present warming rate* ».
+
+→ **Le rythme actuel à citer est donc bien « environ 0,35 °C par décennie »** (0,34
+à 0,36 pour quatre jeux sur cinq ; ERA5 seul monte à 0,42). Le 0,25-0,29 du modèle
+quadratique ne doit pas être présenté comme une estimation concurrente du rythme
+actuel : les auteurs l'écartent explicitement pour cet usage. Il sert à *tester*
+l'accélération, pas à la *chiffrer*.
+
+*(Le « environ 0,2 °C par décennie » est lui aussi dans l'article — dès
+l'introduction : « *rising at an average rate of about 0.2°C/decade* » depuis les
+années 1970. Il est donc citable comme point de comparaison.)*
 
 **Ce qui rend le résultat solide — et c'est le point à exploiter :**
 - Analyse de **cinq jeux de données majeurs** : GISTEMP (NASA), GlobalTemp (NOAA),
@@ -50,11 +66,26 @@ le texte intégral.)*
   c'est le retrait du bruit qui fait apparaître le résultat. Ce détail est le cœur de
   l'intérêt de l'article pour la section.
 - Accélération confirmée avec **plus de 98 % de certitude statistique** ; point de
-  rupture daté de **2013-2014** (et non 2013-2015) avec **plus de 99 % de certitude**
-  dans les cinq jeux de données.
-- L'analyse **inclut 2023 et 2024** (les deux années les plus chaudes mesurées) :
-  l'accélération persiste donc après prise en compte de l'effet El Niño de ces
-  années atypiques. C'est la réponse à l'objection évidente.
+  rupture statistique daté de **février 2013 à février 2014** selon le jeu de
+  données, avec **plus de 99 % de certitude** dans les cinq. *(L'article résume
+  lui-même ce résultat par « depuis environ 2015 » dans son abrégé grand public et
+  sa conclusion : les deux formulations coexistent chez les auteurs. Le « 2013-2015 »
+  de la première rédaction de cette note n'était donc pas faux, juste flou. Préférer
+  « au milieu des années 2010 » sur le site.)*
+- L'analyse **inclut 2023 et 2024** (les deux années les plus chaudes mesurées), et
+  les auteurs répondent frontalement à l'objection : l'ajustement **abaisse** la
+  température de 2024 et légèrement celle de 2023, et en retirant purement et
+  simplement ces deux années, NASA et NOAA restent significatives à 95 %. Ils
+  concluent : « *the evidence is thus strong that the statistical significance of
+  warming acceleration is not due to outlier years in 2023 and 2024* ».
+- **Les données et le code R sont déposés sur Zenodo** (DOI 10.5281/zenodo.15608929
+  pour le code, 10.5281/zenodo.15591644 pour les séries ajustées et brutes). Un
+  lecteur peut refaire le calcul. Pour un site qui affiche ses données brutes sous
+  son propre graphique, c'est un argument à mentionner.
+- **La limite, énoncée par les auteurs eux-mêmes :** le retrait des trois facteurs est
+  « *empirically based, but approximate and imperfect* », et « *it is possible that
+  the effect of El Niño on the 2023 and 2024 temperature is not completely removed* ».
+  À reprendre : c'est la réserve des auteurs, pas une faiblesse qu'on leur oppose.
 
 ### Pourquoi c'est de l'or pour la section « Signal contre bruit »
 La méthode de l'étude **est exactement ce que la section enseigne** : retirer le
@@ -78,8 +109,18 @@ l'accélération est mesurée, et que ses causes sont encore discutées.
 écrivent qu'ils « *do not analyze the possible causes* », tout en rappelant qu'une
 part d'accélération est attendue dans les scénarios standards du GIEC et que
 l'hypothèse principale reste la baisse du refroidissement par les aérosols
-(0,1 à 0,3 W/m² depuis 2000-2011). Le site n'a donc pas à s'inventer une réserve :
-il reprend celle des auteurs.
+(recul estimé de 0,1 à 0,3 W/m² depuis 2000-2011 ; forçage radiatif effectif
+anthropique en hausse de 50 % depuis 2000, de 0,4 à 0,6 W/m² par décennie). Leur
+formule exacte sur ce point est le modèle à suivre : une accélération pour cette
+raison est « *likely but not settled* ». Le site n'a donc pas à s'inventer une
+réserve : il reprend celle des auteurs.
+
+**⚠ Ce que le site ne doit pas reprendre :** l'abrégé grand public et la conclusion
+de l'article portent un jugement politique explicite — les efforts au titre de
+l'Accord de Paris sont « *insufficient* », et « *stopping this trend is in our
+hands* ». C'est le droit des auteurs. Ce n'est pas le registre du site, qui montre
+l'écart entre savoir et agir sans le commenter. Prendre le résultat, laisser
+l'exhortation.
 
 ### Référence — vérifiée sur Crossref et chez l'éditeur, 27 août 2026
 Foster, G. & Rahmstorf, S. « Global Warming Has Accelerated Significantly. »
@@ -261,8 +302,11 @@ prêcher.
       1,1-1,7 °C ajoutées au §1. Le budget de 130 Gt vient du portail officiel, pas
       encore du texte de la section 9.
 - [x] Vérifier Kong et al. 2026 — **fait** : référence complète au §3.
-- [ ] Lire les textes intégraux de Foster & Rahmstorf et de Kong et al. (les deux
-      sont en libre accès) avant d'écrire une ligne pour le site.
+- [x] Lire le texte intégral de Foster & Rahmstorf — **fait le 27 août 2026**
+      (PDF libre accès du dépôt PIK). Le §1 est désormais adossé au tableau 1 et aux
+      formulations exactes des auteurs, plus au résumé.
+- [ ] Lire le texte intégral de Kong et al. (libre accès) avant d'écrire la section
+      corps humain, et y vérifier les deux chiffres du §3.
 - [ ] Enrichir la section « Signal contre bruit » — **prochaine tâche de contenu.**
       Proposer plan et texte français avant toute implémentation.
 - [ ] Intégrer Kong et al. 2026 à la section corps humain.

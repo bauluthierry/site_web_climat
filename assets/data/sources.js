@@ -100,6 +100,17 @@ window.SOURCES = {
     publication: "Nature Communications", volume: "16", year: 2025,
     doi: "10.1038/s41467-025-66143-7"
   },
+  foster2026: {
+    type: "article", access: "open",
+    authors: "Foster, G. & Rahmstorf, S.",
+    title: "Global Warming Has Accelerated Significantly",
+    publication: "Geophysical Research Letters", volume: "53", pages: "e2025GL118804", year: 2026,
+    doi: "10.1029/2025GL118804",
+    note: {
+      fr: "Libre accès. Les séries ajustées et le code R permettant de refaire le calcul sont déposés sur Zenodo (10.5281/zenodo.15591644 et 10.5281/zenodo.15608929).",
+      en: "Open access. The adjusted series and the R code needed to reproduce the calculation are deposited on Zenodo (10.5281/zenodo.15591644 and 10.5281/zenodo.15608929)."
+    }
+  },
   levitus2012: {
     type: "article", access: "paywall",
     authors: "Levitus, S., Antonov, J. I., Boyer, T. P., Baranova, O. K., Garcia, H. E., Locarnini, R. A., Mishonov, A. V., Reagan, J. R., Seidov, D., Yarosh, E. S. & Zweng, M. M.",
