@@ -162,7 +162,7 @@ JS ne s'exécute pas.
 Règle à suivre : **toute chaîne visible ajoutée doit avoir une entrée `fr` et `en` dans
 `I18N`**, jamais de texte en dur dans le HTML (sauf contenu généré dynamiquement comme le
 registre ou la timeline, qui vivent dans leurs propres objets de données bilingues :
-`TL`, `LEDGER`).
+`TL`, `LEDGER`, `REVISIONS`).
 
 ### Sections de la page (dans l'ordre, ancrées par id)
 
@@ -181,7 +181,8 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 13. `s-body` — le corps humain : plafond thermique, CO₂ et nutrition
 14. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
 15. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
-16. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit)
+16. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit), qui
+    contient aussi le **journal des révisions**
 
 Les numéros affichés dans les `eyebrow` (01 à 14, le hero et `s-sources` n'en portant
 pas) suivent cet ordre : **insérer une section oblige à renuméroter toutes les suivantes**, en plus de
@@ -286,6 +287,15 @@ chaque `applyLang()` : ils restent donc en ordre de lecture dans les deux langue
 
 Points à respecter :
 
+- **Le registre ne doit contenir que ce que la page cite.** `renderSourcesView()`
+  affiche **toutes** les entrées de `window.SOURCES`, y compris celles qu'aucune
+  section ne cite : elles apparaissent alors sans numéro, avec un point, comme des
+  références orphelines. Ajouter une entrée « pour plus tard » abîme donc la
+  bibliographie. Vérification rapide dans la console :
+  `[...document.querySelectorAll('#sourcesList .src-n')].filter(n=>n.textContent.trim()==='·').length`
+  doit valoir **0**. C'est ce point qui a fait écarter `hansen2026` le 28 août 2026 :
+  une source qu'on ne cite pas n'a pas sa place au registre.
+
 - **Le genre compte.** `type` distingue `article` (revu par les pairs),
   `commentary` (commentaire scientifique — rendu « commentaire »), `advocacy`
   (argumentaire d'organisation — rendu « plaidoyer »), `media`, `report`,
@@ -334,6 +344,25 @@ français des nombres est traité au cas par cas dans `drawChart()` via `num()`.
 Plus aucune mention « à vérifier » ou « à recouper » ne subsiste dans `index.html` —
 c'était le critère de « fait » de P0.2. Si une nouvelle affirmation entre sans source
 complète, la marquer de nouveau explicitement plutôt que de la laisser passer.
+
+## Le journal des révisions
+
+`s-sources` porte, avant la bibliographie, un bloc « Ce que nous avons corrigé » :
+la liste datée des affirmations que la page a dû changer. Il vit dans l'objet
+`REVISIONS` (entrées `{fr:{d,t}, en:{d,t}}`, la date étant elle-même bilingue) et
+`renderRevisions()` le redessine à chaque `applyLang()`.
+
+Il est né du §5 de `NOTES-acceleration.md` : sur un site dont la thèse est que le
+savoir précédait l'action, montrer qu'on révise quand la donnée change vaut mieux
+que de le proclamer. Deux règles d'usage :
+
+- **Y inscrire les corrections d'affirmations, pas les ajouts.** Publier une
+  nouvelle section n'est pas une révision. Corriger un chiffre, retirer une source,
+  remettre une phrase au conditionnel, en est une.
+- **Y inscrire aussi ce qui dérange.** L'entrée la plus utile du journal est celle
+  qui écarte James Hansen, dont le témoignage de 1988 figure au registre historique
+  de la page. Un journal qui ne contiendrait que des corrections flatteuses ne
+  démontrerait rien.
 
 ## Licence
 

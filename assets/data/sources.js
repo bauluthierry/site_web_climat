@@ -111,6 +111,17 @@ window.SOURCES = {
       en: "Open access. The adjusted series and the R code needed to reproduce the calculation are deposited on Zenodo (10.5281/zenodo.15591644 and 10.5281/zenodo.15608929)."
     }
   },
+  forster_igcc2026: {
+    type: "article", access: "open",
+    authors: "Forster, P. M., Walsh, T., Smith, C., Lamb, W. F., Lamboll, R., Cassou, C., Hauser, M., Hausfather, Z., Lee, J.-Y., Palmer, M. D., von Schuckmann, K., Slangen, A. B. A., Szopa, S., Trewin, B., Yun, J. et al.",
+    title: "Indicators of Global Climate Change 2025: annual update of key indicators of the state of the climate system and human influence",
+    publication: "Earth System Science Data", volume: "18", issue: "6", pages: "3889-3933", year: 2026,
+    doi: "10.5194/essd-18-3889-2026",
+    note: {
+      fr: "Mise à jour annuelle revue par les pairs, produite par plus de 70 chercheurs de 56 institutions : rangée en article et non en rapport, parce qu'elle en est un. Le budget carbone de 130 Gt vient de son tableau 8 (probabilité d'évitement de 50 %, à partir du début 2026), et sa probabilité ne couvre que l'incertitude de la réponse immédiate de la Terre au CO₂. À ne pas confondre avec Foster & Rahmstorf : Forster et Foster sont deux auteurs différents.",
+      en: "A peer-reviewed annual update produced by more than 70 researchers from 56 institutions: filed as an article rather than a report, because that is what it is. The 130 Gt carbon budget comes from its Table 8 (50% avoidance probability, from the start of 2026), and that probability covers only the uncertainty in the Earth's immediate response to CO₂. Not to be confused with Foster & Rahmstorf: Forster and Foster are two different authors."
+    }
+  },
   levitus2012: {
     type: "article", access: "paywall",
     authors: "Levitus, S., Antonov, J. I., Boyer, T. P., Baranova, O. K., Garcia, H. E., Locarnini, R. A., Mishonov, A. V., Reagan, J. R., Seidov, D., Yarosh, E. S. & Zweng, M. M.",

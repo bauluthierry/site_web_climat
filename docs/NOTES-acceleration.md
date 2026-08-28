@@ -166,14 +166,28 @@ DOI : 10.5194/essd-18-3889-2026 — **libre accès, CC BY 4.0.** Plus de 70 cher
 
 ## 2. Hansen 2026 — la nuance sur la métrique d'El Niño
 
-Source : James Hansen, Kharecha, Morgan & Vest, « Super-Duper El Niño and the
-Bigger Problem », *Climate Uncensored* (Substack), 21 août 2026.
+Source : James Hansen, Pushker Kharecha, Dylan Morgan & Jasen Vest,
+« Super-Duper El Nino and the Bigger Problem », 21 août 2026.
+Texte intégral (5 pages, figures et notes) :
+<https://www.columbia.edu/~jeh1/mailings/2026/The.Bigger.Problem.2026.08.21.pdf>
+Repris sur <https://jimehansen.substack.com/>.
+
+> **Vérifié sur le texte intégral le 28 août 2026.** Le fond de cette section est
+> exact ; trois précisions et un retrait s'imposent, tous consignés ci-dessous.
+> **Conclusion de la vérification : ne pas mettre Hansen sur le site.** Voir le
+> §2 bis en fin de section.
 
 ### La nuance méthodologique (excellente pour la section signal/bruit)
-Hansen préfère mesurer l'**anomalie de chaleur des 300 premiers mètres du
-Pacifique équatorial** plutôt que l'indice Niño 3.4 classique, parce que la
-température de peau de l'océan est **davantage contaminée par le réchauffement
-global lui-même**.
+Hansen appelle « *our preferred metric* » l'**anomalie de chaleur des 300 premiers
+mètres du Pacifique équatorial**, plutôt que l'indice Niño 3.4 classique, parce que
+la température de peau de l'océan « *is affected more by global warming than the
+300 m heat is* ».
+
+⚠ **Nuance à ne pas perdre** : il n'écarte pas Niño 3.4 pour autant. Il écrit que
+les deux jouent sur la force d'El Niño par des mécanismes différents — exhalation
+de chaleur pour le contenu thermique, rétroaction de Bjerknes pour la température
+de peau — et que « *both are relevant metrics* ». La première rédaction de cette
+note opposait les deux mesures ; l'auteur, lui, les additionne.
 
 → C'est le même problème que la distinction ONI / RONI déjà notée dans
 `NOTES-2026-08-12.md` §2d. Ici, un chercheur de premier plan l'explique et montre
@@ -196,8 +210,15 @@ anomalies croissantes relèvent du réchauffement accéléré, pas de l'oscillat
 - Température **terrestre** : +2,4 °C par rapport à 1880-1920 pendant l'El Niño
   de 2023-24 ; possiblement ~+2,7 °C en 2027. (La terre se réchauffe deux fois
   plus vite que l'océan — utile et peu connu.)
-- Plus de **25 000 décès excédentaires en Europe** cet été (chiffre de presse, à
-  recouper).
+- ❌ **Les 25 000 décès en Europe : à retirer, pas à recouper.** Hansen ne les
+  mesure pas et ne cite aucune source : il écrit « *numerous news reports today
+  have the excess deaths in Europe this summer already over 25,000 and rising* ».
+  C'est de la presse citée par un commentaire — deux crans de distance à la
+  donnée. Inutilisable en l'état sur ce site.
+- ℹ️ **Les chiffres de Kong dans ce texte ne sont pas de Hansen** : les 22 % et le
+  « un mois de chaleur intolérable pour un milliard de personnes par degré » y sont
+  explicitement attribués à Kong et al. 2026, que le site cite désormais
+  directement. Hansen n'apporte rien de plus sur ce point.
 - Fermeture d'espoir, très « sagienne », à citer : il reste faisable de changer
   cette situation et les perspectives des jeunes d'aujourd'hui.
 
@@ -206,11 +227,53 @@ anomalies croissantes relèvent du réchauffement accéléré, pas de l'oscillat
   et références le sont). Citer comme commentaire d'auteur, `type: commentary`.
 - Hansen défend deux positions **réellement débattues** : accélération marquée
   (désormais appuyée par Foster & Rahmstorf) et **sensibilité climatique plus
-  élevée que la meilleure estimation du GIEC** (toujours contestée).
+  élevée que la meilleure estimation du GIEC** (toujours contestée) — « *climate
+  sensitivity is significantly higher than the best estimate of IPCC* ».
+- ⚠ **Divergence directe avec la source que le site utilise déjà.** Hansen écrit
+  que l'accélération « *is well-established and its cause is known* », et l'impute
+  au doublement du déséquilibre énergétique de la Terre. Foster & Rahmstorf, eux,
+  écrivent qu'ils n'analysent pas les causes, et l'hypothèse des aérosols y est
+  « probable mais pas établie ». Les deux textes ne disent pas la même chose sur
+  le point le plus sensible. La section 07 suit Foster & Rahmstorf ; y ajouter
+  Hansen ferait tenir au site deux discours contradictoires sur l'attribution.
 - Formuler « Hansen soutient que… », jamais « la science établit que… ».
   D'autant plus important que Hansen est un **personnage du registre historique
   du site** (témoignage de 1988) : le lecteur doit voir qu'on ne lui accorde pas
   un traitement de faveur.
+
+---
+
+## 2 bis. Décision : Hansen n'entre pas sur le site
+
+Vérification faite, il n'y a pas lieu de l'ajouter au registre. Quatre raisons,
+dans l'ordre de poids :
+
+1. **Ses deux affirmations les plus citables sont les deux plus contestées** — la
+   sensibilité climatique supérieure à l'estimation du GIEC, et la cause de
+   l'accélération présentée comme connue. Sur ce second point il **contredit
+   frontalement** Foster & Rahmstorf, que la section 07 cite déjà pour le même
+   phénomène.
+2. **Ses chiffres les plus frappants ne sont pas les siens.** Les 22 % et le
+   milliard par degré viennent de Kong et al., déjà cités directement.
+3. **Le chiffre des 25 000 décès est de la presse citée sans référence.**
+4. **Ce qui resterait — la nuance sur la métrique d'El Niño — est réel et
+   intéressant**, mais demanderait tout l'appareil de précautions (auto-publié,
+   positions contestées, « Hansen soutient que… ») pour une seule nuance de
+   méthode. Le rapport entre le coût rédactionnel et l'apport ne le justifie pas.
+
+**Contrainte technique qui tranche la question** : `renderSourcesView()` affiche
+**toutes** les entrées du registre, y compris celles qui ne sont citées nulle
+part — elles apparaissent alors sans numéro, avec un point. Ajouter `hansen2026`
+sans le citer mettrait donc une référence orpheline dans la bibliographie du
+site. Le registre ne doit contenir que ce que la page cite.
+
+**Ce qui reste vrai malgré cette décision** : Hansen est un personnage du registre
+historique (`hansen1988`, son témoignage au Sénat). Le lecteur doit pouvoir
+constater qu'on ne lui fait pas de faveur — c'est précisément ce que cette
+décision démontre, et c'est une bonne entrée pour le journal des corrections.
+
+À rouvrir si un jour la section El Niño est développée : la nuance
+« un record dépend de l'instrument choisi » y trouverait sa place.
 
 ---
 
@@ -313,10 +376,20 @@ prêcher.
       Proposer plan et texte français avant toute implémentation.
 - [x] Intégrer Kong et al. 2026 à la section corps humain — **fait le
       28 août 2026** (bloc « L'âge entre dans le calcul »).
-- [ ] Ajouter au registre `assets/data/sources.js` : reste `hansen2026`
-      (commentary) et `forster_igcc2026` (report). `foster2026` et `kong2026`
-      sont faits.
-- [ ] Décider si un « journal des corrections » est ajouté au site.
-- [ ] Recouper le chiffre des 25 000 décès en Europe (presse) avant tout usage.
-- [ ] Non vérifié à ce jour : le billet Substack de Hansen (§2). Tout ce que la note
-      lui attribue reste à confirmer sur le texte lui-même.
+- [x] `hansen2026` au registre — **tranché le 28 août 2026 : non.** Voir le
+      §2 bis. Le registre ne doit porter que ce que la page cite.
+- [x] `forster_igcc2026` — **fait le 28 août 2026**, et cité : `s-fork` porte
+      désormais le 1,37 °C [1,1-1,7] et le budget de 130 Gt CO₂. Rangé en `article`
+      et non en `report` : c'est une publication revue par les pairs dans *Earth
+      System Science Data*. Les deux chiffres ont été vérifiés dans le PDF intégral
+      (tableau 8 pour le budget ; « *would be exhausted in a little more than
+      3 years if global CO₂ emissions remain at 2025 levels (42 GtCO₂ yr⁻¹)* »).
+      La réserve des auteurs est reprise dans le texte : épuiser le budget ne
+      revient pas à franchir 1,5 °C ce jour-là.
+- [x] Le « journal des corrections » — **fait le 28 août 2026**. Bloc « Ce que
+      nous avons corrigé » en tête de `s-sources`, objet `REVISIONS`, sept entrées
+      d'amorce reprises de l'historique du dépôt et de ces sessions. Voir
+      `CLAUDE.md`, section « Le journal des révisions », pour les règles d'usage.
+- [x] Les 25 000 décès en Europe — **écartés**, et non « à recouper » : Hansen les
+      attribue à des « numerous news reports » sans référence.
+- [x] Vérifier le texte de Hansen — **fait le 28 août 2026** sur le PDF intégral.

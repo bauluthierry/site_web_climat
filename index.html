@@ -1066,6 +1066,9 @@
   <div class="eyebrow reveal"><span class="num">14</span>&nbsp;&nbsp;<span data-t="f_eyebrow">Le point de départ</span></div>
   <h2 class="reveal" data-t="f_title">Le futur n'est pas encore écrit</h2>
   <p class="body reveal" data-t="f_p1">Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.</p>
+  <p class="body reveal" data-t="f_igcc">Où en est-on, précisément ? Le réchauffement d'origine humaine atteignait 1,37 °C en 2025 par rapport à la période 1850-1900 — dans une fourchette allant de 1,1 à 1,7 °C. Pour garder une chance sur deux de rester sous 1,5 °C, il restait au début de 2026 environ 130 milliards de tonnes de CO₂ à émettre : un peu plus de trois ans au rythme de 2025, quarante-deux milliards de tonnes par an.</p>
+  <p class="body reveal dim" style="margin-top:22px; font-size:0.92rem" data-t="f_igcc2">Les auteurs de ce bilan précisent aussitôt ce que ce calcul n'est pas. Épuiser ce budget ne signifie pas franchir 1,5 °C ce jour-là : une part du réchauffement déjà engagé, et l'effet des gaz et des aérosols autres que le CO₂, en décalent le moment. C'est une arithmétique d'émissions, pas un compte à rebours.</p>
+
   <div class="fork reveal">
     <div class="fork-card">
       <div class="temp">+1,5 °C</div>
@@ -1077,7 +1080,7 @@
     </div>
   </div>
   <p class="body reveal dim" style="margin-top:40px" data-t="f_p2">Entre ces deux mondes, il y a des choix. Regarder les choses telles qu'elles sont, sans détourner le regard et sans en rajouter : c'est là que commence tout le reste.</p>
-  <div class="sec-sources reveal" data-src-list="ipcc_sr15,ipcc_ar6_syr"></div>
+  <div class="sec-sources reveal" data-src-list="forster_igcc2026,ipcc_sr15,ipcc_ar6_syr"></div>
   <div class="credit reveal"><em data-t="f_credit">Point de départ</em> — <span data-t="f_credit2">une maquette, dans l'esprit du point bleu pâle</span></div>
 </section>
 
@@ -1086,6 +1089,12 @@
   <div class="eyebrow reveal"><span class="num">◦</span>&nbsp;&nbsp;<span data-t="src_eyebrow">L'appareil documentaire</span></div>
   <h2 class="reveal" data-t="src_title">Sources</h2>
   <p class="body reveal" data-t="src_intro">Sur un site dont la thèse est que le savoir existait, la traçabilité n'est pas une question de forme : c'est la démonstration du propos. Chaque source est listée une fois, avec son genre et son statut d'accès — un plaidoyer d'organisation n'a pas le même poids qu'un article revu par les pairs, et le lecteur doit pouvoir en juger lui-même. Les numéros suivent l'ordre d'apparition dans la page.</p>
+  <div class="src-group reveal" id="revisions">
+    <h3 data-t="rev_h">Ce que nous avons corrigé</h3>
+    <p class="ledger-caption" style="margin-top:0" data-t="rev_intro">Ce site est daté. Ce qu'il affirme dépend de ce qui était établi quand la phrase a été écrite, et plusieurs de ces phrases ont dû changer. Les voici, avec leur date.</p>
+    <div id="revisionsList"></div>
+  </div>
+
   <div id="sourcesList" class="reveal"></div>
   <p class="ledger-caption reveal" data-t="src_note">Les métadonnées bibliographiques ne sont pas traduites : un titre d'article est ce qu'il est. Seules les remarques et les étiquettes d'interface changent de langue. Les crédits des visuels restent affichés au point d'usage, sous chaque image — ce registre les double, il ne les remplace pas.</p>
 </section>
@@ -1170,6 +1179,35 @@ const CAL_FINAL = [
   { yearsAgo:0, clock:{fr:"Minuit",en:"Midnight"}, what:{fr:"Aujourd'hui.",en:"Today."} },
 ];
 
+const REVISIONS = [
+  { fr:{d:"18 août 2026",t:"Le site écrivait à l'indicatif passé qu'un El Niño d'une intensité inédite s'était développé dans le Pacifique. Le bulletin de la NOAA disait autre chose : c'était une prévision. La section est repassée au conditionnel, avec les mesures et les probabilités publiées. Le site enfreignait sa propre règle sur l'affirmation la plus facile à vérifier de toute la page."},
+    en:{d:"18 August 2026",t:"The site stated, in the past indicative, that an El Niño of unprecedented intensity had developed in the Pacific. NOAA's bulletin said otherwise: it was a forecast. The section was returned to the conditional, with the published measurements and probabilities. The site was breaking its own rule on the single easiest claim on the page to check."} },
+  { fr:{d:"18 août 2026",t:"La section sur l'eau annonçait une perte souterraine d'« une fois et demie le volume du lac Mead ». C'était une surestimation de moitié : les communiqués écrivent « presque de quoi remplir le lac Mead », et la mesure porte sur la Central Valley et la Sierra Nevada réunies. Corrigé, avec l'article primaire pour source."},
+    en:{d:"18 August 2026",t:"The water section claimed a groundwater loss of “one and a half times the volume of Lake Mead”. That overstated it by half: the releases say “almost enough to fill Lake Mead”, and the measurement covers the Central Valley and the Sierra Nevada together. Corrected, with the primary paper as its source."} },
+  { fr:{d:"18 août 2026",t:"La section sur les points de bascule ne retenait de l'étude sur l'AMOC que sa moitié inquiétante. Elle dit maintenant aussi ce que cette étude trouve dans l'autre sens : sous un forçage lent, la circulation tient jusqu'à +5,5 °C. Ne garder que la moitié qui arrange exposait à un reproche fondé de tri sélectif."},
+    en:{d:"18 August 2026",t:"The tipping-points section kept only the worrying half of the AMOC study. It now also says what that study finds in the other direction: under slow forcing, the circulation holds up to +5.5 °C. Keeping only the convenient half laid the section open to a fair charge of cherry-picking."} },
+  { fr:{d:"18 août 2026",t:"La section sur les infrastructures présentait le nucléaire comme « sans émissions de gaz à effet de serre » quinze lignes après l'avoir dit bas-carbone. C'est faux au sens strict — extraction, construction, enrichissement — et contradictoire. Devenu « très bas en carbone sans l'être à zéro »."},
+    en:{d:"18 August 2026",t:"The infrastructure section described nuclear power as “without greenhouse gas emissions” fifteen lines after calling it low-carbon. That is false in the strict sense — mining, construction, enrichment — and self-contradictory. It now reads “very low in carbon without being zero”."} },
+  { fr:{d:"27 août 2026",t:"Une référence de cette page a d'abord été datée d'août 2026 sur la foi d'un site d'agrégation ; l'article est paru le 6 mars. Corrigé avant mise en ligne, en allant au texte primaire. C'est le genre d'erreur qui ne se voit qu'en remontant à la source."},
+    en:{d:"27 August 2026",t:"A reference on this page was first dated August 2026 on the strength of an aggregator site; the paper appeared on 6 March. Corrected before publication, by going to the primary text. It is the kind of error that only shows up when you go back to the source."} },
+  { fr:{d:"28 août 2026",t:"Un texte de James Hansen, dont le témoignage de 1988 figure au registre de cette page, a été écarté après lecture. Il présente comme connue la cause de l'accélération du réchauffement, là où l'article revu par les pairs que nous citons dit explicitement ne pas l'analyser. Le même tri s'applique à ceux dont nous racontons l'histoire."},
+    en:{d:"28 August 2026",t:"A text by James Hansen, whose 1988 testimony appears in this page's ledger, was set aside after reading. It presents the cause of the warming acceleration as known, where the peer-reviewed paper we cite explicitly says it does not analyse it. The same sorting applies to those whose story we tell."} },
+  { fr:{d:"28 août 2026",t:"L'accélération du réchauffement était tenue ici pour une question encore discutée. Elle est désormais mesurée, à plus de 98 % de confiance sur cinq relevés indépendants. La section « Signal contre bruit » a été révisée en conséquence : c'est la donnée qui a changé."},
+    en:{d:"28 August 2026",t:"The acceleration of warming was treated here as a still-debated question. It is now measured, at better than 98% confidence across five independent records. The “Signal versus noise” section was revised accordingly: it is the data that changed."} }
+];
+
+/* Journal des revisions : ce que la page a du corriger, et quand. Bilingue comme
+ * TL et LEDGER, rendu a chaque applyLang() pour suivre la langue. */
+function renderRevisions(){
+  const box = document.getElementById('revisionsList');
+  if(!box) return;
+  box.innerHTML = REVISIONS.map(r=>{
+    const e = r[LANG] || r.fr;
+    return `<div class="src-entry"><div class="src-body">`
+         + `<span class="src-meta">${e.d}</span><br>${e.t}</div></div>`;
+  }).join('');
+}
+
 const LEDGER = [
   { y:"−240", link:"https://youtu.be/G8cbIWMv0rI",
              fr:{a:"Ératosthène",b:"mesure la circonférence de la Terre avec presque rien — deux bâtons, deux villes, et un raisonnement rigoureux."},
@@ -1236,6 +1274,9 @@ const I18N = {
   src_title:{fr:"Sources",en:"Sources"},
   src_intro:{fr:"Sur un site dont la thèse est que le savoir existait, la traçabilité n'est pas une question de forme : c'est la démonstration du propos. Chaque source est listée une fois, avec son genre et son statut d'accès — un plaidoyer d'organisation n'a pas le même poids qu'un article revu par les pairs, et le lecteur doit pouvoir en juger lui-même. Les numéros suivent l'ordre d'apparition dans la page.",
         en:"On a site whose thesis is that the knowledge existed, traceability is not a matter of form: it is the demonstration of the argument. Each source is listed once, with its genre and its access status — an organisation's advocacy piece does not carry the weight of a peer-reviewed article, and the reader should be able to judge that directly. The numbers follow the order of appearance in the page."},
+  rev_h:{fr:"Ce que nous avons corrigé",en:"What we have corrected"},
+  rev_intro:{fr:"Ce site est daté. Ce qu'il affirme dépend de ce qui était établi quand la phrase a été écrite, et plusieurs de ces phrases ont dû changer. Les voici, avec leur date.",
+        en:"This site is dated. What it asserts depends on what was established when the sentence was written, and several of those sentences have had to change. Here they are, with their dates."},
   src_note:{fr:"Les métadonnées bibliographiques ne sont pas traduites : un titre d'article est ce qu'il est. Seules les remarques et les étiquettes d'interface changent de langue. Les crédits des visuels restent affichés au point d'usage, sous chaque image — ce registre les double, il ne les remplace pas.",
         en:"Bibliographic metadata is not translated: an article title is what it is. Only the notes and interface labels change language. Credits for visuals remain displayed at the point of use, under each image — this registry doubles them, it does not replace them."},
   src_type_article:{fr:"article",en:"article"},
@@ -1407,6 +1448,10 @@ const I18N = {
   f_title:{fr:"Le futur n'est pas encore écrit",en:"The future is not yet written"},
   f_p1:{fr:"Le monde déjà réchauffé est acquis — cela, le carbone émis le garantit. Mais l'écart entre les futurs possibles reste large, et il se décide maintenant, du vivant de ceux qui héritent de ce monde.",
         en:"The already-warmed world is locked in — the carbon emitted guarantees that. But the gap between possible futures stays wide, and it is being decided now, within the lifetime of those who inherit this world."},
+  f_igcc:{fr:"Où en est-on, précisément ? Le réchauffement d'origine humaine atteignait 1,37 °C en 2025 par rapport à la période 1850-1900 — dans une fourchette allant de 1,1 à 1,7 °C. Pour garder une chance sur deux de rester sous 1,5 °C, il restait au début de 2026 environ 130 milliards de tonnes de CO₂ à émettre : un peu plus de trois ans au rythme de 2025, quarante-deux milliards de tonnes par an.",
+        en:"Where do things stand, exactly? Human-induced warming reached 1.37 °C in 2025 relative to 1850-1900 — within a range of 1.1 to 1.7 °C. To keep a one-in-two chance of staying below 1.5 °C, about 130 billion tonnes of CO₂ remained to be emitted as of the start of 2026: a little over three years at the 2025 rate of forty-two billion tonnes a year."},
+  f_igcc2:{fr:"Les auteurs de ce bilan précisent aussitôt ce que ce calcul n'est pas. Épuiser ce budget ne signifie pas franchir 1,5 °C ce jour-là : une part du réchauffement déjà engagé, et l'effet des gaz et des aérosols autres que le CO₂, en décalent le moment. C'est une arithmétique d'émissions, pas un compte à rebours.",
+        en:"The authors of that assessment immediately set out what the calculation is not. Exhausting the budget does not mean crossing 1.5 °C on that day: part of the warming already committed, and the effect of gases and aerosols other than CO₂, shift the moment. It is an arithmetic of emissions, not a countdown."},
   f_low:{fr:"Difficile, mais gérable. Des étés plus durs, une adaptation coûteuse mais possible.",
         en:"Hard, but manageable. Harsher summers, costly but possible adaptation."},
   f_high:{fr:"Vraiment dangereux. Des systèmes qui basculent, des changements qui se verrouillent.",
@@ -1673,7 +1718,7 @@ function applyLang(){
   setMeta('meta[property="og:locale"]', LANG === 'fr' ? 'fr_FR' : 'en_US');
   setMeta('meta[property="og:locale:alternate"]', LANG === 'fr' ? 'en_US' : 'fr_FR');
   renderOriginTimeline(); renderHoloceneTimeline(); buildCalendar(); buildCalFinal(); updateCalFigure(); buildLedger(); drawChart(currentView); updateNote(); renderMethod();
-  renderSecSources(); renderSourcesView();
+  renderSecSources(); renderSourcesView(); renderRevisions();
 }
 
 /* Timeline (factory: one instance per section) */

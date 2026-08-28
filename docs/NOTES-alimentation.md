@@ -219,6 +219,10 @@ Hongrie (crédit : Márton Bussay) — vérifier la licence séparément.
 - [~] Consulter 2 ou 3 bulletins successifs — juillet et août **faits** (voir le
       tableau au §4.5). **Septembre reste à faire**, et c'est la seule chose qui
       transformerait ces deux points en tendance.
+      **Date confirmée le 28 août 2026 sur le calendrier de publication du JRC :
+      le prochain bulletin « Crop monitoring in Europe » paraît le 28 septembre
+      2026** (puis 26 octobre, 23 novembre). Rien à faire d'ici là : ce point
+      n'est pas en retard, il est en attente.
 - [x] Ajouter au registre `assets/data/sources.js` — **fait** : `jrc_mars_2026_07`
       et `jrc_mars_2026_08`, tous deux `report` / `open`, avec leurs DOI
       (10.2760/5926801 et 10.2760/8251836).
