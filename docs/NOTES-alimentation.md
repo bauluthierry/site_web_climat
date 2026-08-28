@@ -121,6 +121,19 @@ sont prévues, mais trop tard pour compenser les pertes déjà subies.
    signalées en juillet**, et l'accumulation des bulletins successifs est ce qui
    compte. Pour un usage solide, citer plusieurs éditions plutôt qu'une seule.
 
+   > **Fait le 28 août 2026.** Le bulletin de juillet a été récupéré et vérifié, et
+   > la section en ligne cite les deux éditions. La dégradation d'un mois sur
+   > l'autre est ainsi documentée, pas seulement affirmée :
+   >
+   > | | Cultures d'été | Céréales d'hiver |
+   > |---|---|---|
+   > | **27 juillet 2026** (Vol. 34 No 6) | −6 à −7 % pour le maïs grain et le tournesol ; « *hot and dry conditions are forecast to persist in western Europe, increasing the likelihood of further yield reductions* » | prévisions abaissées de 1 à 4 %, total céréales à 1 % sous la moyenne quinquennale |
+   > | **24 août 2026** (Vol. 34 No 7) | jusqu'à −14 % sous la moyenne quinquennale, pertes totales probables localement | confirmées autour de la moyenne quinquennale, récolte achevée |
+   >
+   > Le texte du site s'en tient malgré tout à « deux bulletins n'y suffisent pas ».
+   > Deux points font une pente, pas une tendance : continuer à suivre les éditions
+   > suivantes (septembre et au-delà) reste la seule façon d'en faire un signal.
+
 ---
 
 ## 5. Articulation avec les autres sections
@@ -191,16 +204,31 @@ Hongrie (crédit : Márton Bussay) — vérifier la licence séparément.
 
 - [x] Décider : section autonome ou extension ? — **tranché le 27 août 2026 :
       extension de `s-body`** (voir l'encadré en tête de note).
-- [ ] Rédiger dans la voix de l'auteur.
-- [ ] **Respecter la nuance d'attribution** (§4.4) — c'est le point où la section
-      peut se faire démonter.
+- [x] Rédiger dans la voix de l'auteur — **fait le 28 août 2026** : sous-section
+      « Ce qui pousse dans les champs » dans `s-body`, trois paragraphes plus une
+      note en retrait. Pas d'encadré : la section en portait déjà quatre.
+- [x] **Respecter la nuance d'attribution** (§4.4) — **fait** : la note en retrait
+      dit explicitement que le JRC n'attribue pas ces pertes au changement
+      climatique et qu'établir le lien demanderait une étude d'attribution. La
+      formulation retenue est celle du §4.4 : « une saison conforme à ce que les
+      projections décrivent ».
 - [ ] Vérifier la licence exacte des cartes JRC et la mention d'attribution.
-- [ ] Consulter 2 ou 3 bulletins successifs (juillet, août, septembre) pour
-      documenter la répétition plutôt qu'une saison isolée.
-- [ ] Ajouter au registre `assets/data/sources.js` : JRC MARS Bulletin
-      (type `report`, access `open`).
-- [ ] Renvois croisés : eau (irrigation), corps humain (qualité), El Niño (ASAP).
-- [ ] Version EN.
+      **Sans objet pour l'instant : aucune carte n'a été reprise.** La sous-section
+      est en texte seul, ce qui évite la question des droits tant qu'elle n'est pas
+      tranchée. À rouvrir seulement si un visuel est ajouté.
+- [~] Consulter 2 ou 3 bulletins successifs — juillet et août **faits** (voir le
+      tableau au §4.5). **Septembre reste à faire**, et c'est la seule chose qui
+      transformerait ces deux points en tendance.
+- [x] Ajouter au registre `assets/data/sources.js` — **fait** : `jrc_mars_2026_07`
+      et `jrc_mars_2026_08`, tous deux `report` / `open`, avec leurs DOI
+      (10.2760/5926801 et 10.2760/8251836).
+- [x] Renvoi croisé vers l'eau — **fait** : les restrictions d'irrigation y sont
+      présentées comme la boucle refermée, « le tampon qui protège de la chaleur est
+      celui-là même qu'on avait déjà entamé ».
+- [x] Renvoi vers le pilier qualité — **fait** : la sous-section s'ouvre sur la
+      distinction entre ce que contient une récolte et ce qu'il y a à récolter.
+- [ ] Renvoi vers El Niño et ASAP, pour la dimension hors d'Europe. Non fait.
+- [x] Version EN — **faite**, cinq clés `I18N` bilingues.
 
 ---
 

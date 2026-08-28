@@ -329,6 +329,30 @@ window.SOURCES = {
     }
   },
 
+  jrc_mars_2026_07: {
+    type: "report", access: "open",
+    authors: "Commission européenne, Joint Research Centre",
+    title: "JRC MARS Bulletin — Crop monitoring in Europe, July 2026",
+    publication: "Vol. 34 No 6", year: 2026,
+    doi: "10.2760/5926801",
+    url: "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/heatwaves-impact-summer-and-winter-crops-2026-07-27_en",
+    note: {
+      fr: "Le bulletin de juillet, cité à côté de celui d'août : une saison isolée serait de la météo, c'est la suite des bulletins qui documente une dégradation. Système officiel de suivi des cultures de l'Union, publié chaque mois.",
+      en: "The July bulletin, cited alongside the August one: a single season would be weather; it is the succession of bulletins that documents a deterioration. The EU's official monthly crop monitoring system."
+    }
+  },
+  jrc_mars_2026_08: {
+    type: "report", access: "open",
+    authors: "Commission européenne, Joint Research Centre",
+    title: "JRC MARS Bulletin — Crop monitoring in Europe, August 2026",
+    publication: "Vol. 34 No 7", year: 2026,
+    doi: "10.2760/8251836",
+    url: "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/exceptionally-dry-and-hot-weather-threatens-summer-crops-2026-08-24_en",
+    note: {
+      fr: "Le bulletin ne rattache pas ces pertes au changement climatique : il rapporte une météo et des rendements. Le site s'en tient à ce qu'il dit. Le « jusqu'à 14 % » est le pire cas des cultures d'été, pas une moyenne, et les céréales d'hiver y sont autour de leur moyenne quinquennale.",
+      en: "The bulletin does not attribute these losses to climate change: it reports weather and yields. The site keeps to what it says. The \"up to 14%\" is the worst case for summer crops, not an average, and winter cereals are around their five-year average in it."
+    }
+  },
   ipcc_sr15: {
     type: "report", access: "open",
     authors: "GIEC / IPCC",
