@@ -235,9 +235,10 @@ concurrente — c'est la même équipe qui passe de la chambre à la projection.
 de Penn State (Vecellio), mais en **projection mondiale**, et avec la **dimension
 de l'âge** — un facteur que les études précédentes négligeaient.
 
-**Deux chiffres qui portent** — ⚠ repris de Hansen citant l'étude, **pas encore lus
-dans l'article** ; l'article étant en libre accès, les vérifier y est immédiat et doit
-être fait avant tout usage :
+**Deux chiffres qui portent** — ✅ **vérifiés dans le texte intégral le
+28 août 2026 : tous les deux exacts**, y compris la conversion « 180 heures ≈ un
+mois », qui est celle des auteurs et non une reformulation de presse. Le détail
+complet est désormais dans `NOTES-corps-humain.md` §2 bis, qui fait référence.
 - Environ **22 % des personnes de plus de 60 ans** dans le monde sont déjà
   exposées à des niveaux de température dangereux **au moins un mois par an**, au
   niveau actuel d'environ +1,5 °C.
@@ -305,12 +306,16 @@ prêcher.
 - [x] Lire le texte intégral de Foster & Rahmstorf — **fait le 27 août 2026**
       (PDF libre accès du dépôt PIK). Le §1 est désormais adossé au tableau 1 et aux
       formulations exactes des auteurs, plus au résumé.
-- [ ] Lire le texte intégral de Kong et al. (libre accès) avant d'écrire la section
-      corps humain, et y vérifier les deux chiffres du §3.
+- [x] Lire le texte intégral de Kong et al. — **fait le 28 août 2026**. Les deux
+      chiffres du §3 sont confirmés. Le matériau complet est passé dans
+      `NOTES-corps-humain.md` §2 bis ; la section `s-body` est en ligne.
 - [ ] Enrichir la section « Signal contre bruit » — **prochaine tâche de contenu.**
       Proposer plan et texte français avant toute implémentation.
-- [ ] Intégrer Kong et al. 2026 à la section corps humain.
-- [ ] Ajouter les quatre références au registre `assets/data/sources.js`.
+- [x] Intégrer Kong et al. 2026 à la section corps humain — **fait le
+      28 août 2026** (bloc « L'âge entre dans le calcul »).
+- [ ] Ajouter au registre `assets/data/sources.js` : reste `hansen2026`
+      (commentary) et `forster_igcc2026` (report). `foster2026` et `kong2026`
+      sont faits.
 - [ ] Décider si un « journal des corrections » est ajouté au site.
 - [ ] Recouper le chiffre des 25 000 décès en Europe (presse) avant tout usage.
 - [ ] Non vérifié à ce jour : le billet Substack de Hansen (§2). Tout ce que la note

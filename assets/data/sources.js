@@ -156,6 +156,17 @@ window.SOURCES = {
       en: "A commentary by the same team, not an independent review — a good entry point, but to be read as such. Full text readable on PubMed Central."
     }
   },
+  kong2026: {
+    type: "article", access: "open",
+    authors: "Kong, Q., Vecellio, D. J., Huber, M., Cottle, R. M., Wolf, S. T., Leach, O. K., Fisher, K. G., Bendavid, E. & Kenney, W. L.",
+    title: "Exceeding human heat tolerance in a warming, ageing world: a global projection modelling study",
+    publication: "The Lancet Planetary Health", pages: "101494", year: 2026,
+    doi: "10.1016/j.lanplh.2026.101494",
+    note: {
+      fr: "Prolonge les travaux de chambre climatique de la même équipe en projection mondiale, en y ajoutant l'âge. Les auteurs précisent que le scénario d'émissions SSP5-8.5 n'a servi qu'à maximiser le signal : leurs résultats sont organisés par paliers de réchauffement et ne dépendent donc pas de ce scénario. Données et carnets de calcul déposés sur Zenodo.",
+      en: "Extends the same team's climate-chamber work into a global projection, adding age. The authors note that the SSP5-8.5 emission scenario served only to maximise the warming signal: their results are organised by warming level and so do not depend on that scenario. Data and analysis notebooks deposited on Zenodo."
+    }
+  },
   myers2014: {
     type: "article", access: "paywall",
     authors: "Myers, S. S., Zanobetti, A., Kloog, I., Huybers, P., Leakey, A. D. B., Bloom, A. J. et al.",

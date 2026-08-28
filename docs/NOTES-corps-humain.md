@@ -61,12 +61,94 @@ contourner la thermodynamique.
   Pennsylvanie, climat tempéré). C'est une limite reconnue de l'étude : des
   populations habituées à la chaleur pourraient tolérer un peu plus. À dire.
 - **Les personnes âgées ont probablement des seuils plus bas encore** — les
-  auteurs l'annoncent comme suite de leurs travaux.
+  auteurs l'annoncent comme suite de leurs travaux. **Cette suite est parue :**
+  voir le §2 bis ci-dessous. Elle est en ligne dans la section depuis le
+  28 août 2026.
 - **Ne pas confondre « inconfortable » et « incompensable ».** Le seuil dont on
   parle est celui où la température interne monte sans retour possible, pas
   celui où il fait chaud.
 - Les estimations de la littérature vont de ~24 à ~34,6 °C selon les protocoles.
   Donner une fourchette et une source, pas un chiffre nu.
+
+### §2 bis — L'âge, mesuré (Kong et al. 2026)
+
+**Texte intégral lu le 28 août 2026.** *(Le site du Lancet renvoie un 403 aux
+outils automatiques alors que l'article est en CC BY : c'est un blocage
+anti-robot, pas un péage. Il s'ouvre normalement dans un navigateur. À retenir
+pour les prochaines vérifications.)*
+
+Kong, Q., Vecellio, D. J., Huber, M., Cottle, R. M., Wolf, S. T., Leach, O. K.,
+Fisher, K. G., Bendavid, E. & Kenney, W. L. « Exceeding human heat tolerance in a
+warming, ageing world: a global projection modelling study. » *The Lancet
+Planetary Health*, art. 101494 (17 août 2026). DOI : 10.1016/j.lanplh.2026.101494
+— **libre accès, CC BY 4.0.**
+
+Même équipe que les travaux de chambre climatique (Vecellio, Kenney, Cottle,
+Wolf), passée de la chambre à la projection mondiale, avec l'âge comme variable.
+
+**Méthode :** seuils expérimentaux pour trois tranches d'âge (18-39, 40-59,
+60 et plus, issus de 52 sujets jeunes et 55 âgés testés de 2020 à 2025 par le
+projet PSU HEAT), croisés avec 14 modèles CMIP6 corrigés de biais et des
+projections de population stratifiées par âge, pour des paliers de +1 à +4 °C.
+
+⚠ **Ne pas signaler SSP5-8.5 comme une réserve.** Les auteurs écrivent que le
+scénario n'a servi qu'à maximiser le signal (« *SSP5-8.5 was selected only to
+maximise the warming signal* ») et que le jeu de données, organisé par paliers de
+réchauffement, rend les estimations **indépendantes du scénario d'émissions**.
+
+**Chiffres vérifiés dans le texte intégral :**
+- À +1,5 °C, **22 %** des plus de 60 ans (0,29 des 1,33 milliard) dépassent
+  **180 h** par an ; à +4 °C, **17,4 %** des jeunes adultes (0,49 des
+  2,8 milliards). Les aînés à +1,5 °C sont donc plus exposés que les jeunes
+  à +4 °C.
+- **180 h ≈ un mois**, et c'est **la conversion des auteurs** : « *Assuming 6 h
+  of exceedance per day, 180 h correspond to approximately one month of
+  exposure.* » Ce n'était donc pas une dérive de presse.
+- **Environ un milliard de personnes de plus par degré** supplémentaire.
+- À +1,5 °C, les plus de 60 ans forment **78,5 %** des exposés, **3,7 fois** leur
+  part dans la population.
+- Passer de seuils uniques à des seuils par âge multiplie la population exposée
+  par **8,2 à +1,5 °C** et par **2 à +4 °C**.
+- À +3 °C : **2 milliards** d'exposés (23,8 %) ; à +4 °C : **3 milliards**
+  (35,6 %).
+- Asie du Sud et Golfe Persique : exposition **jour et nuit, trois mois d'affilée**
+  à partir de +3 °C. Delhi, Lahore et Dubaï approchent ou dépassent **1 000 h/an**
+  pour les aînés **dès +1,5 °C**.
+- **13 pays** à +3 °C cumulent plus de 50 % de pauvreté et une exposition massive
+  de leurs aînés ; **Inde, Pakistan, Bangladesh, Myanmar, Niger** dépassent les
+  deux seuils (10 millions d'aînés *et* 80 % des aînés).
+
+**Limites énoncées par les auteurs — dans les deux sens, à garder ensemble :**
+- *Surestimation possible* : seuils mesurés sur des sujets **non acclimatés** des
+  latitudes moyennes. Un test de sensibilité (±0,5 °C selon le régime climatique)
+  ramène l'exposition mondiale à **68,8-87,6 %** de l'estimation principale — elle
+  baisse, elle ne disparaît pas.
+- *Sous-estimation possible* : les modèles ne voient ni les îlots de chaleur
+  urbains, ni les quartiers informels (Tw intérieure jusqu'à **+2 °C** au-dessus de
+  la station voisine ; **plus d'un milliard** d'habitants aujourd'hui, deux
+  milliards de plus attendus en trente ans), ni le travail en plein soleil. Les
+  seuils supposent des **activités minimales en intérieur**.
+- Les seuils marquent le début de la montée de la température interne ; or
+  l'essentiel de la mortalité de canicule passe par les comorbidités
+  cardiovasculaires, rénales et respiratoires, et la contrainte cardiaque
+  **précède** cette montée.
+
+⚠ **Ne pas reprendre les recommandations des auteurs** (plans canicule, accès à
+la climatisation, centres de rafraîchissement, infrastructure énergétique). Même
+règle que pour Foster & Rahmstorf : le résultat, pas la prescription.
+
+**→ Passerelle vers `NOTES-alimentation.md` :** l'article note que dans la plaine
+indo-gangétique, ces mois d'exposition continue coïncident avec la **saison de
+culture kharif**, et que le travail agricole en plein air y deviendrait
+impraticable, y compris de nuit — « *putting food security at serious risk* ».
+C'est le raccord direct avec le pilier « rendements » du JRC prévu pour la même
+section : la chaleur ne pèse pas seulement sur les cultures, elle pèse sur ceux
+qui les récoltent.
+
+**Données et carnets de calcul** déposés sur Zenodo ; jeux CMIP6 corrigés et
+projections de population sur l'archive Purdue Fortress.
+
+---
 
 ### Projection (au conditionnel)
 Une analyse de suivi (Vecellio et al., PNAS 2023) estime qu'au-delà de +2 °C de
@@ -208,8 +290,9 @@ besoin d'une source faible.
 - [ ] Rédiger dans la voix de l'auteur.
 - [ ] Décider si la mention de l'étude sanguine 2026 est incluse (en piste
       émergente étiquetée) ou écartée.
-- [ ] Ajouter au registre : Vecellio et al. 2022 & 2023 ; Myers et al. 2014 ;
-      synthèse *Temperature* 2024 (accès libre).
+- [x] Ajouter au registre : Vecellio et al. 2022 & 2023 ; Myers et al. 2014 ;
+      synthèse *Temperature* 2024 — **fait**, ainsi que `kong2026` le
+      28 août 2026.
 - [ ] Vérifier les chiffres de carences (2 milliards, 63 millions d'années de
       vie) contre la source primaire OMS/Nature avant publication.
 - [ ] Envisager un visuel : diagramme simple température/humidité montrant la
