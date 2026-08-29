@@ -22,14 +22,16 @@
 
 <!-- Share card. The FR values below are what link-preview crawlers read: most of
      them do not run JavaScript, so applyLang() only keeps the tags consistent for
-     a human reading the tab. og:url and og:image MUST become absolute URLs the day
-     the production domain is fixed — relative paths are not resolved by most
-     crawlers. -->
+     a human reading the tab. og:url and og:image are absolute because most
+     crawlers do not resolve relative paths — they both hard-code the GitHub Pages
+     origin, so BOTH must change together if the site ever moves (Netlify is the
+     documented candidate; see CLAUDE.md). -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Point de départ">
 <meta property="og:title" content="Point de départ">
 <meta property="og:description" content="L'histoire longue de la Terre, la place de l'humain dedans, et ce que les données disent réellement du climat. Chaque affirmation sourcée, sans dramatisation ni déni.">
-<meta property="og:image" content="assets/climate-spiral-nasa.jpg">
+<meta property="og:url" content="https://bauluthierry.github.io/site_web_climat/">
+<meta property="og:image" content="https://bauluthierry.github.io/site_web_climat/assets/climate-spiral-nasa.jpg">
 <meta property="og:image:alt" content="La spirale climatique de la NASA : les mois disposés en cercle, une boucle par année de 1880 à 2026.">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
@@ -714,7 +716,7 @@
 
   <figure class="cal-figure reveal">
     <button class="zoom-btn" data-full="assets/cosmic-calendar-sagan-large.png" data-t-aria="cal_zoom" aria-label="Agrandir le calendrier cosmique">
-      <img id="calFigImg" src="assets/cosmic-calendar-sagan.png" width="960" height="836" loading="lazy" alt="">
+      <img id="calFigImg" src="assets/cosmic-calendar-sagan.png" width="960" height="836" loading="lazy" data-t-alt="cal_img_alt" alt="Calendrier cosmique de Carl Sagan (étendu par « The Final Second »), compressant les 13,8 milliards d'années de l'univers en une année.">
     </button>
     <figcaption id="calFigCaption"></figcaption>
   </figure>
@@ -809,7 +811,7 @@
 
   <figure class="figure reveal">
     <button class="zoom-btn" data-full="assets/poland-san-joaquin-subsidence.jpg" data-t-aria="w_zoom" aria-label="Agrandir la photographie de l'affaissement">
-      <img id="waterPhotoImg" src="assets/poland-san-joaquin-subsidence.jpg" width="426" height="1039" loading="lazy" data-t-alt="w_photo_alt" alt="">
+      <img id="waterPhotoImg" src="assets/poland-san-joaquin-subsidence.jpg" width="426" height="1039" loading="lazy" data-t-alt="w_photo_alt" alt="Le Dr Joseph F. Poland debout près d'un poteau téléphonique au sud-ouest de Mendota, en Californie : deux marques peintes sur le poteau indiquent où était le sol en 1925 et en 1955, neuf mètres plus haut que celui de 1977 où il se tient.">
     </button>
     <figcaption><span data-t="w_photo_note"></span><br>Photo: Richard Ireland, U.S. Geological Survey — public domain. <a class="src-link" href="https://www.usgs.gov/media/images/location-maximum-land-subsidence-us-levels-1925-and-1977" target="_blank" rel="noopener">usgs.gov</a></figcaption>
   </figure>
@@ -928,7 +930,7 @@
 
   <figure class="figure reveal">
     <button class="zoom-btn" data-full="assets/climate-spiral-nasa.jpg" data-t-aria="sp_zoom" aria-label="Agrandir la spirale climatique">
-      <img id="spiralImg" src="assets/climate-spiral-nasa.jpg" width="1080" height="1080" loading="lazy" data-t-alt="sp_img_alt" alt="">
+      <img id="spiralImg" src="assets/climate-spiral-nasa.jpg" width="1080" height="1080" loading="lazy" data-t-alt="sp_img_alt" alt="La spirale climatique : les mois disposés en cercle, une boucle par an de 1880 à aujourd'hui, les courbes s'écartant du centre à mesure que la planète se réchauffe.">
     </button>
     <figcaption><span data-t="sp_img_note"></span><br>NASA Scientific Visualization Studio — Mark SubbaRao (NASA/GSFC) &amp; Ed Hawkins (NCAS, University of Reading). <a class="src-link" href="https://svs.gsfc.nasa.gov/5190/" target="_blank" rel="noopener">svs.gsfc.nasa.gov</a></figcaption>
   </figure>
@@ -977,7 +979,7 @@
 
   <div class="case reveal">
     <h4 data-t="b_age_h">L'âge entre dans le calcul</h4>
-    <p data-t="b_age_p1">Ces limites avaient été mesurées sur de jeunes adultes, et la lacune était connue de ceux-là mêmes qui les avaient établies. La même équipe l'a comblée : des seuils déterminés séparément pour trois tranches d'âge — dix-huit à trente-neuf ans, quarante à cinquante-neuf, soixante et plus — croisés avec quatorze modèles de climat et la répartition projetée des populations. Le vieillissement pèse ici autant que le réchauffement : le nombre de personnes de plus de soixante ans doit doubler d'ici le milieu du siècle.</p>
+    <p data-t="b_age_p1">Ces limites avaient été mesurées sur de jeunes adultes, et la lacune était connue de ceux-là mêmes qui les avaient établies. La même équipe l'a comblée : des seuils déterminés séparément pour trois tranches d'âge — dix-huit à trente-neuf ans, quarante à cinquante-neuf, soixante et plus — croisés avec quatorze modèles de climat et la répartition projetée des populations. Le vieillissement pèse ici autant que le réchauffement : le nombre de personnes de plus de soixante ans devrait doubler d'ici le milieu du siècle.</p>
     <p data-t="b_age_p2">La comparaison qui en sort est la plus parlante. Dans un monde à un degré et demi, 22 % des plus de soixante ans franchiraient leur limite au moins cent quatre-vingts heures par an — l'équivalent d'un mois, à raison de six heures par jour. C'est davantage que les jeunes adultes dans un monde à quatre degrés, qui seraient 17,4 %. À un degré et demi, les plus de soixante ans formeraient près de quatre exposés sur cinq, soit près de quatre fois leur part dans la population. Chaque degré supplémentaire ajoute environ un milliard de personnes à ce compte.</p>
     <p data-t="b_age_p3">Les auteurs croisent enfin leurs cartes avec la pauvreté. À trois degrés, treize pays cumulent un taux de pauvreté supérieur à la moitié de leur population et une exposition massive de leurs aînés ; cinq d'entre eux — l'Inde, le Pakistan, le Bangladesh, le Myanmar et le Niger — dépassent à la fois le seuil en nombre et celui en proportion.</p>
   </div>
@@ -1293,6 +1295,8 @@ const I18N = {
 
   /* Interface labels that are not section content. */
   /* Enlarge buttons: one label each, so three identical buttons do not read alike. */
+  cal_img_alt:{fr:"Calendrier cosmique de Carl Sagan (étendu par « The Final Second »), compressant les 13,8 milliards d'années de l'univers en une année.",
+        en:"Carl Sagan's cosmic calendar (extended by “The Final Second”), compressing the 13.8 billion years of the universe into a single year."},
   cal_zoom:{fr:"Agrandir le calendrier cosmique",en:"Enlarge the cosmic calendar"},
   w_zoom:{fr:"Agrandir la photographie de l'affaissement",en:"Enlarge the subsidence photograph"},
   sp_zoom:{fr:"Agrandir la spirale climatique",en:"Enlarge the climate spiral"},
@@ -1602,8 +1606,8 @@ const I18N = {
         en:"These are projections, in the conditional. But the gap between those levels is the most actionable thing on this whole page."},
   b_age_h:{fr:"L'âge entre dans le calcul",
         en:"Age enters the calculation"},
-  b_age_p1:{fr:"Ces limites avaient été mesurées sur de jeunes adultes, et la lacune était connue de ceux-là mêmes qui les avaient établies. La même équipe l'a comblée : des seuils déterminés séparément pour trois tranches d'âge — dix-huit à trente-neuf ans, quarante à cinquante-neuf, soixante et plus — croisés avec quatorze modèles de climat et la répartition projetée des populations. Le vieillissement pèse ici autant que le réchauffement : le nombre de personnes de plus de soixante ans doit doubler d'ici le milieu du siècle.",
-        en:"Those limits had been measured on young adults, and the gap was known to the very people who had established them. The same team closed it: thresholds determined separately for three age brackets — eighteen to thirty-nine, forty to fifty-nine, sixty and over — crossed with fourteen climate models and projected population distributions. Ageing weighs as much here as warming does: the number of people over sixty is set to double by mid-century."},
+  b_age_p1:{fr:"Ces limites avaient été mesurées sur de jeunes adultes, et la lacune était connue de ceux-là mêmes qui les avaient établies. La même équipe l'a comblée : des seuils déterminés séparément pour trois tranches d'âge — dix-huit à trente-neuf ans, quarante à cinquante-neuf, soixante et plus — croisés avec quatorze modèles de climat et la répartition projetée des populations. Le vieillissement pèse ici autant que le réchauffement : le nombre de personnes de plus de soixante ans devrait doubler d'ici le milieu du siècle.",
+        en:"Those limits had been measured on young adults, and the gap was known to the very people who had established them. The same team closed it: thresholds determined separately for three age brackets — eighteen to thirty-nine, forty to fifty-nine, sixty and over — crossed with fourteen climate models and projected population distributions. Ageing weighs as much here as warming does: the number of people over sixty is projected to double by mid-century."},
   b_age_p2:{fr:"La comparaison qui en sort est la plus parlante. Dans un monde à un degré et demi, 22 % des plus de soixante ans franchiraient leur limite au moins cent quatre-vingts heures par an — l'équivalent d'un mois, à raison de six heures par jour. C'est davantage que les jeunes adultes dans un monde à quatre degrés, qui seraient 17,4 %. À un degré et demi, les plus de soixante ans formeraient près de quatre exposés sur cinq, soit près de quatre fois leur part dans la population. Chaque degré supplémentaire ajoute environ un milliard de personnes à ce compte.",
         en:"The comparison that comes out of it is the telling one. In a world one and a half degrees warmer, 22% of people over sixty would cross their limit for at least a hundred and eighty hours a year — the equivalent of a month, at six hours a day. That is more than young adults in a world four degrees warmer, who would be 17.4%. At one and a half degrees, people over sixty would make up nearly four of every five people exposed, close to four times their share of the population. Each additional degree adds roughly a billion people to that count."},
   b_age_p3:{fr:"Les auteurs croisent enfin leurs cartes avec la pauvreté. À trois degrés, treize pays cumulent un taux de pauvreté supérieur à la moitié de leur population et une exposition massive de leurs aînés ; cinq d'entre eux — l'Inde, le Pakistan, le Bangladesh, le Myanmar et le Niger — dépassent à la fois le seuil en nombre et celui en proportion.",

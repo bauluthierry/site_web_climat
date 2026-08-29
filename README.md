@@ -23,26 +23,38 @@ l'appareil documentaire complet.
 **Tout le contenu prévu est écrit.** Le graphique « signal contre bruit » affiche
 de vraies séries sourcées (NASA GISTEMP v4 pour l'air, NOAA NCEI 0-2000 m pour
 l'océan, années civiles 2005-2025), et toute la bibliographie vit dans un registre
-unifié — `assets/data/sources.js`, 48 entrées, chacune avec son genre et son
+unifié — `assets/data/sources.js`, 64 entrées, chacune avec son genre et son
 statut d'accès. Chaque section liste ses sources en pied ; la section « Sources »
-les regroupe par genre.
+les regroupe par genre et porte, en tête, le **journal des révisions** : la liste
+datée de ce que la page a dû corriger.
 
-Ce qui reste, par ordre d'importance :
+Les trois chantiers que ce paragraphe listait au 18 août 2026 sont soldés : les
+chiffres de la section sur l'eau sont rattachés à leurs sources primaires,
+l'Optimum médiéval et le Petit Âge glaciaire sont traités dans la section
+paléoclimat, et le registre savoir/action héberge lui-même la meilleure objection
+qu'on puisse lui opposer.
 
-- **la section sur l'eau** : une dizaine de chiffres (Mexico, Ogallala, Jakarta,
-  Central Valley) doivent être rattachés à leurs sources primaires ;
-- **deux objections classiques non traitées** : l'Optimum médiéval et le Petit Âge
-  glaciaire, absents du site ; et le meilleur contre-argument à la thèse du
-  registre savoir/action, à savoir que Foote en 1856 ne constituait pas encore une
-  base d'action ;
-- **deux dettes techniques** connues et documentées dans `CLAUDE.md` : trois
-  chaînes bilingues encore en conditionnelles dans le JS, et le formatage français
-  des nombres traité au cas par cas.
+Restent **deux dettes techniques** connues et documentées dans `CLAUDE.md` : trois
+chaînes bilingues encore en conditionnelles dans le JS, et le formatage français
+des nombres traité au cas par cas.
 
-`docs/CHECKLIST-qualite.md` doit être passée intégralement avant tout lancement.
-Son état au 18 août 2026 : intégrité éditoriale, bilinguisme, accessibilité et
-droits des visuels sont traités ; restent la longueur du parcours à arbitrer et
-les chiffres de la section sur l'eau.
+### État de `docs/CHECKLIST-qualite.md` au 28 août 2026
+
+Passée intégralement. Intégrité éditoriale, bilinguisme, droits et attribution,
+accessibilité et hygiène du dépôt sont conformes. Trois points restent ouverts, et
+un seul demande un arbitrage :
+
+- **La longueur du parcours** — environ 13 900 mots, une heure de lecture, et
+  73 000 pixels de défilement sur mobile. La checklist prévoit d'envisager un
+  sommaire d'entrée ou un découpage en pages au-delà d'un certain seuil. Décision
+  éditoriale, non tranchée.
+- **Le poids des images** — 3,3 Mo au total, non optimisés à dessein : le
+  calendrier cosmique est en CC BY-SA 3.0 et le recompresser produirait une œuvre
+  dérivée soumise au partage à l'identique. Arbitrage assumé, documenté dans
+  `CLAUDE.md`.
+- **Un lien source en panne côté serveur** — la page NOAA NCEI du contenu
+  thermique océanique renvoie un 503 « maintenance downtime or capacity problems ».
+  L'URL est la bonne ; la panne est chez eux. À retester avant lancement.
 
 ## Structure
 
