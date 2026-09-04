@@ -180,7 +180,7 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 12. `s-spiral` — la spirale climatique (image NASA SVS + liens)
 13. `s-body` — le corps humain : plafond thermique, CO₂ et nutrition
 14. `s-nature` — l'optimisme exigeant (solutions fondées sur la nature)
-15. `s-fork` — les futurs possibles (+1,5 °C vs +3 °C), conclusion
+15. `s-fork` — les futurs possibles (pic à 1,8 °C vs ≈ 2,6 °C), conclusion
 16. `s-sources` — l'appareil documentaire complet (pas de numéro, hors récit), qui
     contient aussi le **journal des révisions**
 
@@ -363,6 +363,10 @@ que de le proclamer. Deux règles d'usage :
   qui écarte James Hansen, dont le témoignage de 1988 figure au registre historique
   de la page. Un journal qui ne contiendrait que des corrections flatteuses ne
   démontrerait rien.
+- **Ordre chronologique croissant**, la dernière entrée en bas. Ajouter une
+  révision, c'est l'écrire à la fin du tableau `REVISIONS`, pas au début. *(À
+  rediscuter si la liste s'allonge : l'ordre inverse est la convention des
+  journaux de modifications, et sert mieux un lecteur qui revient.)*
 
 ## Licence
 

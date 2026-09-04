@@ -364,6 +364,17 @@ window.SOURCES = {
       en: "The bulletin does not attribute these losses to climate change: it reports weather and yields. The site keeps to what it says. The \"up to 14%\" is the worst case for summer crops, not an average, and winter cereals are around their five-year average in it."
     }
   },
+  unep_overshoot2026: {
+    type: "report", access: "open",
+    authors: "Programme des Nations unies pour l'environnement (PNUE / UNEP)",
+    title: "Limiting Overshoot: Navigating exceedance of 1.5°C and pathways towards return",
+    publication: "UN Environment Programme, Nairobi", year: 2026,
+    url: "https://wedocs.unep.org/items/156d074c-ab1d-4833-acf8-6343589ede9b",
+    note: {
+      fr: "Premier rapport du PNUE consacré au dépassement de 1,5 °C, publié le 2 septembre 2026 ; 139 pages. Il cite Forster et al. 2026 pour le réchauffement d'origine humaine et Foster & Rahmstorf 2026 pour l'accélération — les deux articles que ce site cite par ailleurs, et qu'il prend soin de distinguer. Les fourchettes accompagnant 1,8 °C (1,7-2,2) et 2,6 °C (1,9-3,6) sont les siennes.",
+      en: "UNEP's first report devoted to exceeding 1.5 °C, published 2 September 2026; 139 pages. It cites Forster et al. 2026 for human-induced warming and Foster & Rahmstorf 2026 for the acceleration — the two papers this site cites elsewhere, and which it is careful to keep apart. The ranges accompanying 1.8 °C (1.7-2.2) and 2.6 °C (1.9-3.6) are its own."
+    }
+  },
   ipcc_sr15: {
     type: "report", access: "open",
     authors: "GIEC / IPCC",
