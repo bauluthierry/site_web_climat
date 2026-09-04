@@ -172,7 +172,9 @@ registre ou la timeline, qui vivent dans leurs propres objets de données biling
 4. `s-holocene` — la fenêtre climatique stable (+ timeline interactive `TL`)
 5. `s-calendar` — le calendrier cosmique (4,54 Ga en un an, image + lightbox)
 6. `s-accel` — la Grande Accélération (~1950)
-7. `s-ledger` — le registre savoir/action (+ liste `LEDGER`, cœur de la thèse éditoriale)
+7. `s-ledger` — le registre savoir/action (+ liste `LEDGER`, cœur de la thèse éditoriale).
+   Il court d'Ératosthène au rapport du PNUE de 2026 : la dernière ligne n'ajoute pas un
+   savoir de plus, elle porte le résultat — le seuil fixé en 2015 sera franchi.
 8. `s-signal` — graphique signal vs bruit (air vs océan), interactif via `drawChart()`
 9. `s-water` — flux vs stock de l'eau (photo Poland/USGS)
 10. `s-tipping` — points de bascule (AMOC, régime shift)
@@ -335,11 +337,16 @@ aussi. **Tout le contenu prévu est écrit ; il ne reste que du P2 :** passer
 chaque visuel (P2.2), et relire la longueur des citations de Sagan (P2.3). Le P3 liste
 des évolutions souhaitables, pas des dettes.
 
-Deux points de dette connus, laissés de côté à dessein pour ne pas mêler du code qui
-marche à un correctif : trois chaînes visibles bilingues vivent encore en conditionnelles
-`LANG==='fr' ? … : …` dans le JS (libellés « voir l'extrait » et « voir le témoignage »
-du registre, noms de mois du calendrier) au lieu d'être dans `I18N` ; et le formatage
-français des nombres est traité au cas par cas dans `drawChart()` via `num()`.
+Dette restante, réduite le 4 septembre 2026 : deux chaînes visibles vivent encore en
+conditionnelles `LANG==='fr' ? … : …` dans le JS — le libellé « voir l'extrait » de la
+timeline et les noms de mois du calendrier — au lieu d'être dans `I18N` ; et le
+formatage français des nombres est traité au cas par cas dans `drawChart()` via `num()`.
+
+Le libellé de lien du registre `LEDGER`, lui, est soldé. Il valait « voir le témoignage »
+pour **toutes** les entrées, ce qui annonçait un témoignage devant un article de 1856 et
+devant un rapport de 139 pages. Chaque entrée porte maintenant un champ `kind`
+(`"watch"` ou `"read"`) et le libellé vient de `I18N` (`l_link_watch`, `l_link_read`).
+Une entrée sans `kind` est traitée comme un document.
 
 Plus aucune mention « à vérifier » ou « à recouper » ne subsiste dans `index.html` —
 c'était le critère de « fait » de P0.2. Si une nouvelle affirmation entre sans source

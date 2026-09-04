@@ -218,7 +218,12 @@ médianes assorties de fourchettes**, pas des certitudes.
 ## À faire
 
 - [x] Récupérer le rapport complet — **fait le 4 septembre 2026**, 139 pages lues.
-- [ ] Ajouter 2026 comme dernière ligne du registre « Ce qu'on savait ».
+- [x] Ajouter 2026 comme dernière ligne du registre — **fait le 4 septembre 2026.**
+      Formulation retenue : le PNUE « consacre son premier rapport au dépassement du
+      seuil de 1,5 °C fixé à Paris en 2015, et écrit qu'il est désormais largement
+      tenu pour inévitable ». La ligne ne dit pas « le seuil est manqué » : elle dit
+      ce que le rapport dit, et laisse la légende du registre — « le blocage n'a
+      jamais été un manque de savoir » — faire le reste.
 - [ ] Appuyer la section DAC sur la formulation CDR du PNUE (§2a).
 - [ ] Établir les renvois croisés irréversibilité : PNUE ↔ AMOC ↔ regime shift.
 - [x] Reformuler la section de clôture selon §5 — **fait le 4 septembre 2026**.

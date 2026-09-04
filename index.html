@@ -761,7 +761,7 @@
     <p data-t="l_obj_p6">Ce registre ne prétend donc pas que 1856 obligeait à agir. Il montre quelque chose de plus difficile à écarter : à chaque étape, le savoir a été suffisant pour la décision qui se posait alors, et la décision n'a pas suivi. C'est vrai de 1896, où le savoir était mince et l'échéance lointaine. C'est vrai de 1990, où il était établi et l'échéance immédiate.</p>
   </div>
 
-  <div class="sec-sources reveal" data-src-list="eratosthene,foote1856,arrhenius1896,rotwkg1912,sagan1985,hansen1988,arrhenius1908,charney1979,ipcc_ar6_syr,supran2023"></div>
+  <div class="sec-sources reveal" data-src-list="eratosthene,foote1856,arrhenius1896,rotwkg1912,sagan1985,hansen1988,arrhenius1908,charney1979,ipcc_ar6_syr,supran2023,unep_overshoot2026"></div>
 </section>
 
 <!-- SIGNAL VS NOISE -->
@@ -1216,24 +1216,27 @@ function renderRevisions(){
 }
 
 const LEDGER = [
-  { y:"−240", link:"https://youtu.be/G8cbIWMv0rI",
+  { y:"−240", kind:"watch", link:"https://youtu.be/G8cbIWMv0rI",
              fr:{a:"Ératosthène",b:"mesure la circonférence de la Terre avec presque rien — deux bâtons, deux villes, et un raisonnement rigoureux."},
              en:{a:"Eratosthenes",b:"measures Earth's circumference with almost nothing — two sticks, two cities, and rigorous reasoning."} },
-  { y:"1856", link:"https://publicdomainreview.org/collection/first-paper-to-link-co2-and-global-warming-by-eunice-foote-1856/",
+  { y:"1856", kind:"read", link:"https://publicdomainreview.org/collection/first-paper-to-link-co2-and-global-warming-by-eunice-foote-1856/",
              fr:{a:"Eunice Foote",b:"montre en laboratoire que l'air chargé de CO₂ piège davantage la chaleur du Soleil."},
              en:{a:"Eunice Foote",b:"shows in the lab that CO₂-rich air traps more of the Sun's heat."} },
-  { y:"1896", link:"https://en.wikisource.org/wiki/On_the_Influence_of_Carbonic_Acid_in_the_Air_upon_the_Temperature_of_the_Ground",
+  { y:"1896", kind:"read", link:"https://en.wikisource.org/wiki/On_the_Influence_of_Carbonic_Acid_in_the_Air_upon_the_Temperature_of_the_Ground",
              fr:{a:"Svante Arrhenius",b:"calcule que brûler du charbon réchaufferait le climat — avec un ordre de grandeur proche des estimations modernes."},
              en:{a:"Svante Arrhenius",b:"calculates that burning coal would warm the climate — with a magnitude close to modern estimates."} },
-  { y:"1912", link:"https://paperspast.natlib.govt.nz/newspapers/ROTWKG19120814.2.56.5",
+  { y:"1912", kind:"read", link:"https://paperspast.natlib.govt.nz/newspapers/ROTWKG19120814.2.56.5",
              fr:{a:"La presse grand public",b:"explique déjà que la combustion du charbon ajoute du CO₂ à l'air et pourrait, à terme, réchauffer la planète."},
              en:{a:"The popular press",b:"already explains that burning coal adds CO₂ to the air and could, in time, warm the planet."} },
-  { y:"1985", link:"https://youtu.be/Wp-WiNXH6hI",
+  { y:"1985", kind:"watch", link:"https://youtu.be/Wp-WiNXH6hI",
              fr:{a:"Carl Sagan",b:"témoigne devant le Congrès américain, expliquant l'effet de serre avec une clarté limpide, sans dramatisation."},
              en:{a:"Carl Sagan",b:"testifies before the U.S. Congress, explaining the greenhouse effect with lucid clarity, without dramatization."} },
-  { y:"1988", link:"https://pulitzercenter.org/sites/default/files/june_23_1988_senate_hearing_1.pdf",
+  { y:"1988", kind:"read", link:"https://pulitzercenter.org/sites/default/files/june_23_1988_senate_hearing_1.pdf",
              fr:{a:"James Hansen",b:"déclare devant le Sénat que le réchauffement est déjà là. Le sujet entre pleinement dans le débat public."},
              en:{a:"James Hansen",b:"tells the Senate that warming is already here. The subject fully enters public debate."} },
+  { y:"2026", kind:"read", link:"https://wedocs.unep.org/items/156d074c-ab1d-4833-acf8-6343589ede9b",
+             fr:{a:"Le Programme des Nations unies pour l'environnement",b:"consacre son premier rapport au d\u00e9passement du seuil de 1,5 \u00b0C fix\u00e9 \u00e0 Paris en 2015, et \u00e9crit qu'il est d\u00e9sormais largement tenu pour in\u00e9vitable."},
+             en:{a:"The United Nations Environment Programme",b:"devotes its first report to exceeding the 1.5 \u00b0C threshold set in Paris in 2015, writing that it is now widely assessed as unavoidable."} },
 ];
 
 /* Series read from assets/data/signal-bruit.js — a frozen, versioned data file,
@@ -1430,6 +1433,8 @@ const I18N = {
         en:"And that the gap was not a shortage of knowledge can be checked, rather than inferred. In 2023, Geoffrey Supran, Stefan Rahmstorf and Naomi Oreskes compared ExxonMobil's internal projections, from the late 1970s to 2003, with those of academic and government laboratories of the same period. They were accurate, and observations have borne them out since. Over those same years, the company's public messaging sustained doubt. Knowledge and action diverged inside a single organisation, working from the same numbers."},
   l_obj_p6:{fr:"Ce registre ne prétend donc pas que 1856 obligeait à agir. Il montre quelque chose de plus difficile à écarter : à chaque étape, le savoir a été suffisant pour la décision qui se posait alors, et la décision n'a pas suivi. C'est vrai de 1896, où le savoir était mince et l'échéance lointaine. C'est vrai de 1990, où il était établi et l'échéance immédiate.",
         en:"So this ledger does not claim that 1856 obliged anyone to act. It shows something harder to set aside: at every stage, the knowledge was sufficient for the decision then on the table, and the decision did not follow. That is true of 1896, when the knowledge was thin and the reckoning distant. It is true of 1990, when it was established and the reckoning immediate."},
+  l_link_watch:{fr:"voir la vid\u00e9o",en:"watch the video"},
+  l_link_read:{fr:"lire le document",en:"read the document"},
   l_caption:{fr:"Le blocage n'a jamais été un manque de savoir. Il a été l'écart entre savoir et agir — un écart politique et économique, pas scientifique. C'est la leçon la plus dure : le même savoir clair, aujourd'hui, ne suffit pas à lui seul.",
         en:"The blockage was never a lack of knowledge. It was the gap between knowing and acting — a political and economic gap, not a scientific one. That is the hardest lesson: the same clear knowledge, today, is not enough on its own."},
   sn_eyebrow:{fr:"Lire les données honnêtement",en:"Reading the data honestly"},
@@ -1768,8 +1773,12 @@ function buildLedger(){
     row.className = 'ledger-row' + (d.link ? ' has-link' : '');
     if(d.link){ row.href = d.link; row.target = '_blank'; row.rel = 'noopener'; }
     const o = d[LANG];
-    const watchLabel = LANG==='fr' ? 'voir le témoignage' : 'watch the testimony';
-    const linkMark = d.link ? `<span class="ledger-watch">▸ ${watchLabel}</span>` : '';
+    /* Le libelle depend de ce qu'il y a au bout du lien : une video ou un
+       document. Il etait ecrit en dur pour tout le monde, ce qui annoncait
+       « voir le temoignage » devant un article de 1856 et un rapport de 139 pages. */
+    const linkMark = d.link
+      ? `<span class="ledger-watch">▸ ${t(d.kind === 'watch' ? 'l_link_watch' : 'l_link_read')}</span>`
+      : '';
     row.innerHTML = `<div class="ledger-year">${d.y}</div>
       <div class="ledger-what"><strong>${o.a}</strong> ${o.b}${linkMark}</div>`;
     box.appendChild(row);
