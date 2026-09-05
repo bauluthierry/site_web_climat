@@ -9,9 +9,31 @@ prudente.
 
 ## 1. L'étude
 
-**Cole, J. E. et al.** *Science* (2026). DOI : 10.1126/science.ady2660
-Publiée le 25 août 2026. Reconstruction de mille ans de températures de surface
-du Pacifique oriental à partir de squelettes de coraux des **Galápagos**.
+**Cole, J. E., Thompson, D. M., Dyez, K. A., Tripp, C. J., Tudhope, A. W.,
+Lofverstrom, M., Stevenson, S., Okun, J. M., Lawman, A. E., Conroy, J. L.,
+Overpeck, J. T., Jimenez, G. & Edwards, R. L.** « Recent strengthening of eastern
+Pacific ENSO in the last millennium paleorecord. » *Science*, art. eady2660
+(**27 août 2026**). DOI : 10.1126/science.ady2660 — **sous péage.**
+
+> **Vérifié le 4 septembre 2026** : métadonnées Crossref, résumé public sur
+> science.org, dépêche AFP du 27 août et couverture du *Smithsonian Magazine* du
+> même jour. Quatre corrections à cette note :
+>
+> 1. **Date : 27 août, pas 25.**
+> 2. **Le titre et les treize auteurs** manquaient ; les voici.
+> 3. **Méthode :** le proxy de température est le **rapport strontium/calcium
+>    autant que les isotopes de l'oxygène**, la note ne citait que les seconds.
+>    Résolution : les coraux poussent de 1 à 2 cm par an et sont échantillonnés
+>    au millimètre, d'où un relevé **mensuel** sur mille ans.
+> 4. **Le chiffre qui manquait, et qui nuance tout :** les 36 % valent par rapport
+>    à **l'an mille-1850**. Par rapport à **1851-1982**, l'écart n'est que
+>    d'environ **16 %**. Donner le premier sans le second exagérerait la rupture.
+>    C'est un régime qui dérive, pas un régime qui bascule.
+>
+> ⚠ **Les pourcentages ne sont pas dans le résumé public.** Ils viennent de la
+> dépêche AFP et du Smithsonian. Le site cite donc **deux sources** : l'article
+> pour le résultat, la dépêche pour les chiffres. C'est la règle « une affirmation
+> chiffrée = une citation » appliquée à la lettre.
 
 ### Le résultat principal
 - Les oscillations de température enregistrées se sont intensifiées de **36 % au
@@ -40,11 +62,29 @@ Site idéalement placé pour mesurer « le cœur d'El Niño » — même si peu 
 y poussent, à cause des conditions extrêmes. C'est ce qui rend l'archive rare et
 précieuse.
 
-### Citations utilisables
-- Julia Cole (autrice principale, paléoclimatologue) : « Ça ne ressemble pas à un
-  hasard. »
-- Kim Cobb (Brown University, non impliquée dans l'étude) : une pièce essentielle
-  du casse-tête.
+### Citations vérifiées
+- Julia Cole, dans *Nature* : « *It doesn't look like a fluke* » — d'où le « ça ne
+  ressemble pas à un hasard » de la première rédaction.
+- Julia Cole, toujours dans *Nature*, **la meilleure du dossier et celle retenue
+  pour le site** : « *Corals give us a time machine to look into the past. They
+  don't give us a time machine to look into the future.* »
+- Julia Cole, dans le *Smithsonian* : « *We are looking at a system that has been
+  perturbed. We can see that it's not behaving the way it used to.* »
+- **Mark Cane** (Columbia), qui a construit les premiers modèles d'El Niño et
+  n'a pas participé à l'étude : « *the evidence is better than 50-50 that climate
+  change is affecting El Niño* ». **Retenu pour le site** : c'est l'état réel du
+  débat, dit par quelqu'un dont le scepticisme sur ce point a du poids.
+- Kim Cobb (Brown University) juge le résultat « *timely and important* » tout en
+  reconnaissant l'incertitude persistante.
+- Image de vulgarisation, de Julien Emile-Geay (USC) : mesurer El Niño dans le
+  Pacifique central plutôt qu'oriental, c'est prendre le pouls de quelqu'un en
+  posant le stéthoscope sur sa cheville.
+
+### ⚠ Une réserve que la note n'avait pas
+Le résumé et la dépêche AFP le disent : l'étude **ne propose aucun mécanisme
+physique** pour expliquer la hausse. Elle établit qu'elle dépasse la variabilité
+naturelle simulée, rien de plus. Même posture que Foster & Rahmstorf sur
+l'accélération — et le site doit la reprendre telle quelle.
 
 ---
 
@@ -159,22 +199,44 @@ El Niño. C'est le genre de récit court qui reste en mémoire.
   https://www.nature.com/articles/d41586-026-02717-9
 - Couverture : *Science* (AAAS), « Climate change is strengthening El Niño, coral
   records suggest » (2026).
-- Antécédent : Cobb, K. et al., reconstruction corallienne de Kiritimati (2019) —
-  hausse de 25 % de la variabilité ENSO. **Retrouver la référence exacte.**
-- Antécédent plus ancien : Cobb et al., *Science* (2013) — reconstruction sur
-  7 000 ans, où la variabilité du XXᵉ siècle dépassait la moyenne des sept
-  millénaires précédents. **Retrouver la référence exacte** (utile pour l'angle
-  humain du §5).
+- Antécédent de Kiritimati — **référence retrouvée, et l'attribution de cette note
+  était fausse.** Ce n'est pas « Cobb et al. 2019 » : c'est
+  **Grothe, P. R., Cobb, K. M. et al.**, « Enhanced El Niño–Southern Oscillation
+  Variability in Recent Decades », *Geophysical Research Letters* **47** (2020).
+  DOI : 10.1029/2019GL083906. Premier auteur Grothe, paru en 2020 — le « 2019 »
+  venait du numéro de manuscrit. Résultat : variabilité ENSO des cinq dernières
+  décennies environ **25 % plus forte** qu'à l'époque préindustrielle.
+- Antécédent plus ancien — **référence retrouvée** : Cobb, K. M., Westphal, N.,
+  Sayani, H. R. et al., « Highly Variable El Niño–Southern Oscillation Throughout
+  the Holocene », *Science* **339**, 67-70 (2013). DOI : 10.1126/science.1228246.
+  ⚠ **Sa conclusion est plus prudente que ce que le §5 en tire** : la variance du
+  XXᵉ siècle y est significativement supérieure à la moyenne des coraux fossiles,
+  **mais « pas sans précédent »**, et l'étude ne trouve aucune tendance
+  systématique sur les sept millénaires. À ne pas citer sans cette réserve.
 
 ---
 
 ## À faire
 
+*Mise à jour du 4 septembre 2026.*
+
+- [x] Retrouver les références exactes de Cobb — **fait**, et l'une des deux
+      attributions était fausse (voir §6).
+- [x] Ajouter au registre — **fait** : `cole2026` (article, sous péage) et
+      `afp_coraux2026` (média), la dépêche portant les chiffres.
+- [x] Écrire la section — **fait** : deux paragraphes dans l'encadré El Niño de
+      `s-tipping`, dont une réserve en retrait. Le millénaire y donne la
+      profondeur de champ qui manquait, et le « meilleures que cinquante-cinquante »
+      de Mark Cane y tient le débat ouvert.
 - [ ] Mettre à jour `NOTES-2026-08-12.md` §2c avec la nuance du §3 ci-dessus.
-- [ ] Ajouter les coraux à `NOTES-paleoclimat.md` §3 (archives climatiques).
-- [ ] Retrouver les références exactes de Cobb 2013 et 2019.
-- [ ] Ajouter au registre de sources : `cole2026` (type `article`).
-- [ ] Décider où placer l'encadré « treize ans de patience » (§5).
+- [ ] Ajouter les coraux à `NOTES-paleoclimat.md` §3 (archives climatiques) —
+      **non fait, et à arbitrer** : le site fait déjà 13 900 mots, et l'essentiel
+      du matériau est passé dans `s-tipping`. Une mention dans le paléoclimat
+      ferait redite pour un gain faible.
+- [ ] Décider du sort de l'encadré « treize ans de patience » (§5) — **non fait.**
+      La citation de Mark Cane rend une partie du service visé, en montrant un
+      chercheur qui calibre son incertitude au lieu de conclure. L'encadré
+      raconterait l'histoire longue ; il coûterait 150 mots de plus.
 - [ ] Envisager un visuel : coupe de corail montrant les bandes de croissance.
       Chercher une image libre de droits (NOAA en produit).
 - [ ] Version EN.

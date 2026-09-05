@@ -93,6 +93,28 @@ window.SOURCES = {
     publication: "Science", volume: "377", year: 2022,
     doi: "10.1126/science.abn7950"
   },
+  cole2026: {
+    type: "article", access: "paywall",
+    authors: "Cole, J. E., Thompson, D. M., Dyez, K. A., Tripp, C. J., Tudhope, A. W., Lofverstrom, M., Stevenson, S., Okun, J. M., Lawman, A. E., Conroy, J. L., Overpeck, J. T., Jimenez, G. & Edwards, R. L.",
+    title: "Recent strengthening of eastern Pacific ENSO in the last millennium paleorecord",
+    publication: "Science", pages: "eady2660", year: 2026,
+    doi: "10.1126/science.ady2660",
+    note: {
+      fr: "Le r\u00e9sum\u00e9 public \u00e9tablit la hausse de variabilit\u00e9 et son d\u00e9passement de la variabilit\u00e9 naturelle simul\u00e9e, mais ne porte aucun pourcentage : les 36 % et les 16 % viennent de la couverture de l'AFP et du Smithsonian, cit\u00e9e s\u00e9par\u00e9ment. L'article lui-m\u00eame est sous p\u00e9age.",
+      en: "The public abstract establishes the rise in variability and that it exceeds simulated natural variability, but carries no percentages: the 36% and 16% figures come from the AFP and Smithsonian coverage, cited separately. The paper itself is paywalled."
+    }
+  },
+  afp_coraux2026: {
+    type: "media", access: "open",
+    authors: "AFP",
+    title: "Corals show El Nino intensifying as planet warms: study",
+    year: 2026,
+    url: "https://www.france24.com/en/live-news/20260827-corals-show-el-nino-intensifying-as-planet-warms-study",
+    note: {
+      fr: "D\u00e9p\u00eache du 27 ao\u00fbt 2026, source des pourcentages et des citations de Julia Cole. Le \u00ab meilleures que cinquante-cinquante \u00bb de Mark Cane vient de la couverture du Smithsonian Magazine, du m\u00eame jour.",
+      en: "Wire story of 27 August 2026, source of the percentages and of Julia Cole's quotes. Mark Cane's \u201cbetter than 50-50\u201d comes from Smithsonian Magazine's coverage, the same day."
+    }
+  },
   xue2025: {
     type: "article", access: "open",
     authors: "Xue, A., Geng, X., Jin, F.-F., Shin, Y., Sung, M. & Kug, J.-S.",
