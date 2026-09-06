@@ -93,6 +93,28 @@ window.SOURCES = {
     publication: "Science", volume: "377", year: 2022,
     doi: "10.1126/science.abn7950"
   },
+  wmo_enso_2026_09: {
+    type: "report", access: "open",
+    authors: "Organisation m\u00e9t\u00e9orologique mondiale (OMM / WMO)",
+    title: "El Ni\u00f1o/La Ni\u00f1a Update",
+    publication: "World Meteorological Organization, Gen\u00e8ve", year: 2026,
+    url: "https://public.wmo.int/publication-series/el-ninola-nina-updates",
+    note: {
+      fr: "Bulletin pr\u00e9sent\u00e9 en conf\u00e9rence de presse \u00e0 Gen\u00e8ve le 3 septembre 2026. Le num\u00e9ro lui-m\u00eame n'\u00e9tait pas encore en ligne \u00e0 la date de r\u00e9daction : les chiffres cit\u00e9s viennent de la couverture de cette conf\u00e9rence, r\u00e9f\u00e9renc\u00e9e s\u00e9par\u00e9ment.",
+      en: "Update presented at a Geneva press conference on 3 September 2026. The issue itself was not yet online at the time of writing: the figures cited come from coverage of that conference, referenced separately."
+    }
+  },
+  aljazeera_elnino2026: {
+    type: "media", access: "open",
+    authors: "Al Jazeera",
+    title: "UN warns El Nino could be 'off the charts', strongest in decades",
+    year: 2026,
+    url: "https://www.aljazeera.com/news/2026/9/3/un-warns-el-nino-could-be-off-the-charts-strongest-in-decades",
+    note: {
+      fr: "Source des anomalies du Pacifique tropical (1,5 \u00b0C en moyenne mai-juillet ; 2,2 \u00e0 2,6 \u00b0C en relev\u00e9s hebdomadaires fin juillet \u2013 mi-ao\u00fbt) et de la citation de Celeste Saulo, rapport\u00e9es de la conf\u00e9rence de presse de l'OMM.",
+      en: "Source of the tropical Pacific anomalies (1.5 \u00b0C on average May-July; 2.2 to 2.6 \u00b0C in weekly values from late July to mid-August) and of Celeste Saulo's quote, reported from the WMO press conference."
+    }
+  },
   cole2026: {
     type: "article", access: "paywall",
     authors: "Cole, J. E., Thompson, D. M., Dyez, K. A., Tripp, C. J., Tudhope, A. W., Lofverstrom, M., Stevenson, S., Okun, J. M., Lawman, A. E., Conroy, J. L., Overpeck, J. T., Jimenez, G. & Edwards, R. L.",

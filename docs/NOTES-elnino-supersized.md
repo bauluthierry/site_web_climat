@@ -12,6 +12,32 @@ de l'OMM à Genève.
 Genève, 3 septembre 2026. Celeste Saulo (secrétaire générale) et Wilfran
 Moufouma-Okia (chef de la section prévision climatique).
 
+> **Vérifié le 6 septembre 2026.** Le contenu de cette note est confirmé, avec
+> deux précisions et une réserve de méthode.
+>
+> ⚠ **Le bulletin de septembre n'est pas en ligne** sur wmo.int : seules les
+> éditions antérieures y figurent, et les pages OMM atteignables datent du
+> 3 juillet. Les chiffres cités viennent donc de la couverture de la conférence
+> de presse — Al Jazeera, vérifiée et citée au registre à ce titre. Le site cite
+> les deux : l'OMM comme origine institutionnelle, Al Jazeera comme source des
+> chiffres. À remplacer par le bulletin lui-même dès qu'il paraît.
+>
+> **Le « 1,5 à 2,6 °C » se décompose :** 1,5 °C est la **moyenne mai-juillet**,
+> et 2,2 à 2,6 °C la fourchette des **relevés hebdomadaires de fin juillet à
+> mi-août**. Écrire « passées de 1,5 à 2,6 » suggère une progression continue
+> d'un même indicateur ; ce sont deux mesures de nature différente.
+>
+> **Deux éléments neufs, non présents dans la note :** la probabilité voisine de
+> 100 % de persistance jusqu'en février 2027 est « *the strongest level of
+> certainty the WMO has ever expressed in an El Niño/La Niña update* » ; et les
+> anomalies **sous la surface** ont dépassé 8 °C par endroits en juillet-début
+> août.
+>
+> **La citation de Saulo est bornée, et c'est pour ça qu'elle est reprise :**
+> « *If this trajectory continues, it may be stronger than anything since our
+> monitoring began – so literally off the charts we have used for the past four
+> decades.* » Conditionnel, échelle nommée, durée nommée. Un modèle du genre.
+
 - El Niño s'intensifie en un phénomène « **supersized** » qui **persistera
   jusqu'en février 2027**, avec risque accru d'inondations, sécheresses et
   chaleur extrême.
@@ -187,8 +213,15 @@ répond en creux à l'accusation que les scientifiques exagéreraient.
 - **OMM / WMO**, conférence de presse sur El Niño, Genève, 3 septembre 2026.
   → **Récupérer le communiqué officiel sur wmo.int** avant citation.
 - *Wired*, « The 2026 El Niño Is Being "Supersized" as Impacts Worsen »
-  (septembre 2026) — source de la citation Swain. **Accès bloqué aux robots :
-  vérifier la citation sur l'original.**
+  (septembre 2026) — source de la citation Swain.
+  ⚠ **Non vérifiable par nos moyens, et donc non publiée.** wired.com refuse
+  explicitement l'agent de recherche utilisé ici. Une reprise indirecte donne
+  « *probably one of the larger, if not the largest, climate events… that anybody
+  alive is potentially ever experiencing* », mais **sans la parenthèse sur le
+  réchauffement de long terme**, qui est précisément le passage que le §6 déclare
+  impératif. Publier la citation amputée ferait exactement ce que ce paragraphe
+  interdit. Deux issues : l'auteur du site vérifie lui-même sur l'original, ou la
+  citation est abandonnée.
 - World Resources Institute, « 2026 Super El Niño Impacts, Explained », mis à
   jour le 28 août 2026. https://www.wri.org/insights/super-el-nino-impacts-explained
 - NOAA Climate Prediction Center — probabilités ENSO, août 2026.
@@ -200,18 +233,32 @@ répond en creux à l'accusation que les scientifiques exagéreraient.
 
 ## À faire
 
-- [ ] Mettre à jour la section El Niño avec la confirmation OMM et le 2,6 °C.
-- [ ] Reformuler « les modèles se valident » selon §2 — distinction prévision
-      saisonnière / projection séculaire.
-- [ ] Ajouter la cascade de l'anchois péruvien à la section alimentation
-      (vérifier les chiffres d'abord).
-- [ ] Créer l'encadré comparatif Swain vs sensationnalisme (§6) dans la section
-      « lire les données honnêtement ».
-- [ ] Vérifier la citation Swain sur l'original *Wired* avant publication.
-- [ ] Distinguer explicitement les deux « 2,6 °C » si les deux figurent (§7).
-- [ ] Ajouter la nuance du décalage d'un an (§5).
-- [ ] Ajouter au registre : `wmo2026`, `wri-elnino2026`, `wired-swain2026`.
-- [ ] Version EN.
+*Mise à jour du 6 septembre 2026.*
+
+- [x] Mettre à jour la section El Niño — **fait** : la prévision s'est vérifiée
+      étape par étape, avec les anomalies, la probabilité de près de 100 % et la
+      citation bornée de Saulo.
+- [x] Reformuler « les modèles se valident » selon §2 — **fait**, et c'est la
+      première des trois précautions du nouveau paragraphe : ce sont les prévisions
+      saisonnières qui se sont vérifiées, pas « les modèles climatiques ».
+- [x] Distinguer les deux « 2,6 °C » (§7) — **fait**, et c'était devenu nécessaire :
+      depuis le 4 septembre, `s-fork` porte les 2,6 °C du PNUE sur une carte.
+- [x] Ajouter la nuance du décalage d'un an (§5) — **fait**, avec sa conséquence
+      dite explicitement : un hiver moins spectaculaire que prévu ne démentirait rien.
+- [x] Ajouter au registre — **fait** : `wmo_enso_2026_09` (report) et
+      `aljazeera_elnino2026` (média). Pas de `wired-swain2026`, voir §8.
+- [x] Version EN — **faite.**
+- [ ] Vérifier la citation Swain sur l'original *Wired* — **impossible par nos
+      moyens** (voir §8). Demande une lecture humaine, ou l'abandon.
+- [ ] Créer l'encadré comparatif Swain vs sensationnalisme (§6) — **suspendu** à
+      la vérification ci-dessus.
+- [ ] Ajouter la cascade de l'anchois péruvien à la section alimentation.
+      **Non fait, et à arbitrer.** Le WRI confirme l'essentiel — « *Peru's
+      anchoveta fishery, the world's largest fishery* », perturbation des marchés
+      mondiaux de farine de poisson. Mais la section `s-body` fait déjà plus de
+      2 000 mots et la page 14 100 : c'est une décision de longueur, pas de fond.
+- [ ] Remplacer la source Al Jazeera par le bulletin OMM de septembre dès qu'il
+      est publié.
 
 ---
 
