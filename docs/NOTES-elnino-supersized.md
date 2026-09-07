@@ -108,16 +108,41 @@ Impacts déjà documentés, reliant directement `NOTES-alimentation.md` :
 - **Pérou** : la pêche à l'**anchois** a reçu un coup dévastateur.
 
 ### L'anchois péruvien — le meilleur exemple concret du dossier
-L'anchois du Pérou sert d'**aliment pour le bétail à l'échelle mondiale**.
-Mécanisme : El Niño réchauffe le courant de Humboldt → l'upwelling froid et
-nutritif s'interrompt → l'anchois disparaît ou fuit en profondeur →
+L'anchois du Pérou, transformé en farine, nourrit les élevages du monde entier.
+Mécanisme : les eaux chaudes interrompent la remontée d'eaux froides et
+nutritives du courant de Humboldt → l'anchois se raréfie ou fuit en profondeur →
 l'alimentation animale mondiale se renchérit.
 
 → **Cascade concrète, peu connue, qui rend « impact planétaire » tangible sans
-exagération.** Un phénomène océanique local qui atteint le prix de la viande à
-l'autre bout du monde. Excellent matériau de vulgarisation.
-→ **À vérifier avant publication :** part réelle du Pérou dans la farine de
-poisson mondiale, et ampleur des restrictions de pêche 2026.
+exagération.** Un phénomène océanique local qui atteint le prix de l'alimentation
+animale à l'autre bout du monde.
+
+> **Vérifié le 7 septembre 2026, et deux formulations de cette note étaient
+> inexactes.**
+>
+> ⚠ **« Aliment pour le bétail » est trop large.** La farine de poisson nourrit
+> surtout l'**aquaculture**, accessoirement porcs et volailles. Écrire « le
+> bétail » évoque des bovins, qui n'en consomment presque pas.
+>
+> ⚠⚠ **Et surtout : ce n'est pas l'El Niño du Pacifique équatorial.** L'IMARPE
+> attribue les intrusions d'eaux chaudes de 2026 au **« Niño côtier » (FEN)**, un
+> phénomène régional apparenté mais distinct. Faire porter la cascade par l'El
+> Niño dont parle le reste du site serait une erreur d'attribution — celle-là
+> même qu'un lecteur attentif relèverait. La section en ligne le dit
+> explicitement.
+>
+> **Chiffres vérifiés :**
+> - Le Pérou fournit **environ 20 %** de la farine et de l'huile de poisson
+>   mondiales une année ordinaire (IFFO — à lire comme la source professionnelle
+>   du secteur qu'elle est).
+> - Quota 2026 : **1 914 049 tonnes**, contre 3 millions en 2025, soit −36 %.
+> - Suspensions du **12 mai** puis du **27 mai** (juvéniles au-delà de 50 %, puis
+>   intrusions d'eaux chaudes).
+> - **451 000 tonnes** pêchées au 27 mai, soit 23,6 % du quota.
+> - Production mondiale de farine de poisson : **−28 % au premier trimestre 2026**
+>   (−38 % sur le seul mois de mars).
+> - Prix au comptant à **2 500 $/t** en mai, présenté comme un record. *(Non
+>   repris sur le site : un prix se démode plus vite qu'un volume.)*
 
 ---
 
@@ -252,11 +277,10 @@ répond en creux à l'accusation que les scientifiques exagéreraient.
       moyens** (voir §8). Demande une lecture humaine, ou l'abandon.
 - [ ] Créer l'encadré comparatif Swain vs sensationnalisme (§6) — **suspendu** à
       la vérification ci-dessus.
-- [ ] Ajouter la cascade de l'anchois péruvien à la section alimentation.
-      **Non fait, et à arbitrer.** Le WRI confirme l'essentiel — « *Peru's
-      anchoveta fishery, the world's largest fishery* », perturbation des marchés
-      mondiaux de farine de poisson. Mais la section `s-body` fait déjà plus de
-      2 000 mots et la page 14 100 : c'est une décision de longueur, pas de fond.
+- [x] Ajouter la cascade de l'anchois péruvien — **fait le 7 septembre 2026**,
+      en fin du pilier « Ce qui pousse dans les champs », avec sa réserve
+      d'attribution sur le Niño côtier. Trois sources ajoutées au registre :
+      `wri_elnino2026`, `iffo2026`, `aquaculturemag2026`.
 - [ ] Remplacer la source Al Jazeera par le bulletin OMM de septembre dès qu'il
       est publié.
 

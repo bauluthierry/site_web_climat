@@ -233,6 +233,39 @@ window.SOURCES = {
       en: "Measured in open-field conditions. The two figures the site uses — two billion people deficient, 63 million life-years lost annually — are those of the abstract. Corrigendum in Nature 574, E14 (2019)."
     }
   },
+  iffo2026: {
+    type: "report", access: "open",
+    authors: "IFFO \u2014 The Marine Ingredients Organisation",
+    title: "IFFO's estimates for 2024's fishmeal and fish oil production",
+    publication: "IFFO", year: 2026,
+    url: "https://www.iffo.com/iffos-estimates-2024s-fishmeal-and-fish-oil-production",
+    note: {
+      fr: "Source du \u00ab environ un cinqui\u00e8me \u00bb : \u00ab in an average year, Peru accounts for roughly 20% of global fishmeal and fish oil production \u00bb. \u00c0 lire pour ce qu'elle est \u2014 l'organisation professionnelle du secteur, dont les statistiques viennent de ses propres adh\u00e9rents.",
+      en: "Source of the \u201cabout a fifth\u201d: \u201cin an average year, Peru accounts for roughly 20% of global fishmeal and fish oil production\u201d. To be read for what it is \u2014 the sector's own trade body, whose statistics come from its members."
+    }
+  },
+  wri_elnino2026: {
+    type: "report", access: "open",
+    authors: "World Resources Institute",
+    title: "2026 Super El Ni\u00f1o Impacts, Explained",
+    publication: "World Resources Institute", year: 2026,
+    url: "https://www.wri.org/insights/super-el-nino-impacts-explained",
+    note: {
+      fr: "Rang\u00e9e en rapport et non en plaidoyer, contrairement \u00e0 la tribune de Dasgupta cit\u00e9e ailleurs : c'est une analyse, pas un argumentaire. Source de \u00ab la plus grande p\u00eacherie du monde \u00bb et du d\u00e9calage d'environ un an des impacts sur les incendies.",
+      en: "Filed as a report rather than advocacy, unlike the Dasgupta op-ed cited elsewhere: this is analysis, not argument. Source of \u201cthe world's largest fishery\u201d and of the roughly one-year lag in wildfire impacts."
+    }
+  },
+  aquaculturemag2026: {
+    type: "media", access: "open",
+    authors: "Aquaculture Magazine",
+    title: "Peru's Anchovy Fishery Crisis: A Systemic Alert for the Global Industry",
+    year: 2026,
+    url: "https://aquaculturemag.com/2026/08/31/perus-anchovy-fishery-crisis-a-systemic-alert-for-the-global-industry/",
+    note: {
+      fr: "Source des chiffres de la saison 2026 : quota de 1 914 049 tonnes contre 3 millions en 2025, suspensions des 12 et 27 mai, 451 000 tonnes p\u00each\u00e9es au 27 mai, production mondiale de farine en recul de 28 % au premier trimestre. C'est l'IMARPE qui attribue les intrusions d'eaux chaudes au Ni\u00f1o c\u00f4tier.",
+      en: "Source of the 2026 season figures: a 1,914,049-tonne quota against 3 million in 2025, the 12 and 27 May suspensions, 451,000 tonnes landed by 27 May, and global fishmeal output down 28% in the first quarter. It is IMARPE that attributes the warm-water intrusions to the coastal El Ni\u00f1o."
+    }
+  },
   larcombe2026: {
     type: "article", access: "open",
     authors: "Larcombe, A. N. & Bierwirth, P. N.",
