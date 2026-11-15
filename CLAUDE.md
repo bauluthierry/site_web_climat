@@ -73,6 +73,34 @@ le site, et chaque note porte ses propres garde-fous, à respecter.
   faiblesse méthodologique — un exemple de la méthode de tri du projet, utile
   au-delà de cette seule section.
 
+#### Notes importées le 14 novembre 2026 — pas encore exploitées
+
+Treize notes rédigées entre fin septembre et mi-novembre 2026, versées depuis
+`point-de-depart-notes-2026-11-14.zip`. Aucune n'est encore au backlog. Classées
+selon ce qu'elles alimentent :
+
+- **Nouvelles sections proposées** — `NOTES-ocean.md` (« Ce qui a encaissé les
+  coups », section transversale), `NOTES-politiques.md` (« Pourquoi ça ne bouge
+  pas », exigence de neutralité renforcée), `NOTES-nordhaus.md` (taux
+  d'actualisation, troisième mécanisme de l'écart savoir-agir),
+  `NOTES-cop31-ostrom.md` (Ostrom et les communs, + COP31 comme communiqué à lire
+  de façon critique), `NOTES-reactions.md` (« Pendant ce temps », la réponse
+  sociale — garde-fous §6 à lire avant d'écrire), `NOTES-cryosphere-sos.md`
+  (Science, 12 nov. 2026 ; accès limité à l'article, voir §7).
+- **Compléments de sections existantes** — `NOTES-copernicus-osr10.md` et
+  `NOTES-wmo-eei.md` (chiffres primaires pour `s-signal` et la section océan),
+  `NOTES-bruce-power.md` (`s-infra`, cas canadien), `NOTES-atlantique-calme.md`
+  et `NOTES-polo-intensification.md` (section El Niño ; Polo était un événement en
+  cours, chiffres à reprendre), `NOTES-methane-ghgsat.md` (chiffres datant
+  probablement de la COP30, à revérifier §6).
+- **Composant interactif** — `NOTES-emissions-par-pays.md`, notes et spec à la
+  fois : total, par habitant et cumulé, trois classements du même monde (EDGAR
+  2026).
+
+Plusieurs de ces notes se renvoient l'une à l'autre (océan ↔ OSR10 ↔ OMM ;
+politiques ↔ réactions ↔ méthane ; Nordhaus ↔ cryosphère ↔ Ostrom) : les lire
+par grappe plutôt qu'isolément.
+
 ## Le projet
 
 Un site de vulgarisation scientifique dans l'esprit du *pale blue dot* de Carl Sagan :
