@@ -15,46 +15,46 @@ sourcés, sans biais ni dramatisation.
 
 En ligne sur GitHub Pages — <https://bauluthierry.github.io/site_web_climat/> — mais
 délibérément tenu **hors des moteurs de recherche** par une balise `noindex`, tant que
-`docs/CHECKLIST-qualite.md` n'est pas passée intégralement. Le lien fonctionne pour qui
+`docs/CHECKLIST-qualite.md` n'est pas soldée. Le lien fonctionne pour qui
 le reçoit ; le site ne se trouve pas par une recherche. Une seule page autonome, bilingue (FR/EN),
 quatorze sections numérotées allant du point bleu pâle aux futurs possibles, plus
 l'appareil documentaire complet.
 
-**Tout le contenu prévu est écrit.** Le graphique « signal contre bruit » affiche
-de vraies séries sourcées (NASA GISTEMP v4 pour l'air, NOAA NCEI 0-2000 m pour
-l'océan, années civiles 2005-2025), et toute la bibliographie vit dans un registre
-unifié — `assets/data/sources.js`, 64 entrées, chacune avec son genre et son
-statut d'accès. Chaque section liste ses sources en pied ; la section « Sources »
-les regroupe par genre et porte, en tête, le **journal des révisions** : la liste
-datée de ce que la page a dû corriger.
+Le graphique « signal contre bruit » affiche de vraies séries sourcées (NASA
+GISTEMP v4 pour l'air, NOAA NCEI 0-2000 m pour l'océan, années civiles 2005-2025),
+et toute la bibliographie vit dans un registre unifié — `assets/data/sources.js`,
+72 entrées, chacune avec son genre et son statut d'accès. Chaque section liste ses
+sources en pied ; la section « Sources » les regroupe par genre et porte, en tête,
+le **journal des révisions** : la liste datée de ce que la page a dû corriger.
 
-Les trois chantiers que ce paragraphe listait au 18 août 2026 sont soldés : les
-chiffres de la section sur l'eau sont rattachés à leurs sources primaires,
-l'Optimum médiéval et le Petit Âge glaciaire sont traités dans la section
-paléoclimat, et le registre savoir/action héberge lui-même la meilleure objection
-qu'on puisse lui opposer.
+Le contenu prévu à l'origine est écrit. Treize notes de session versées le
+14 novembre 2026 en apportent de nouveau ; elles sont au backlog
+(`docs/BACKLOG.md`, P1.3 à P1.8 et P3), à écrire **après** le lancement.
 
-Restent **deux dettes techniques** connues et documentées dans `CLAUDE.md` : trois
+Restent **deux dettes techniques** connues et documentées dans `CLAUDE.md` : deux
 chaînes bilingues encore en conditionnelles dans le JS, et le formatage français
 des nombres traité au cas par cas.
 
-### État de `docs/CHECKLIST-qualite.md` au 28 août 2026
+### État de `docs/CHECKLIST-qualite.md` au 15 novembre 2026
 
-Passée intégralement. Intégrité éditoriale, bilinguisme, droits et attribution,
-accessibilité et hygiène du dépôt sont conformes. Trois points restent ouverts, et
-un seul demande un arbitrage :
+Passée intégralement le 28 août, puis repassée le 15 novembre sur ce qui a changé
+depuis. Registre, bilinguisme, console, affichage mobile et liens sont conformes ;
+la panne NOAA du 28 août est résolue. Avant de retirer `noindex`, restent des
+décisions de l'auteur :
 
-- **La longueur du parcours** — environ 13 900 mots, une heure de lecture, et
-  73 000 pixels de défilement sur mobile. La checklist prévoit d'envisager un
-  sommaire d'entrée ou un découpage en pages au-delà d'un certain seuil. Décision
-  éditoriale, non tranchée.
-- **Le poids des images** — 3,3 Mo au total, non optimisés à dessein : le
-  calendrier cosmique est en CC BY-SA 3.0 et le recompresser produirait une œuvre
-  dérivée soumise au partage à l'identique. Arbitrage assumé, documenté dans
-  `CLAUDE.md`.
-- **Un lien source en panne côté serveur** — la page NOAA NCEI du contenu
-  thermique océanique renvoie un 503 « maintenance downtime or capacity problems ».
-  L'URL est la bonne ; la panne est chez eux. À retester avant lancement.
+- **Le futur à l'indicatif de la clôture** — « le seuil de 1,5 °C sera franchi »,
+  attribué au PNUE. Garder, ou ajouter « selon le PNUE ».
+- **Un superlatif à resserrer** — « la plus grande pêcherie du monde », à préciser
+  en « monospécifique ».
+- **La longueur du parcours** — environ 15 500 mots et 83 500 pixels de défilement
+  sur mobile. La checklist prévoit d'envisager un sommaire d'entrée ou un découpage
+  en pages. Décision éditoriale, non tranchée.
+- **Les notes internes dans le dépôt public** — dont certaines touchent à la vie
+  privée de l'auteur. Non tranché.
+
+Le poids des images (3,3 Mo, non optimisés) reste un arbitrage assumé : le
+calendrier cosmique est en CC BY-SA 3.0, et le recompresser produirait une œuvre
+dérivée soumise au partage à l'identique.
 
 ## Structure
 

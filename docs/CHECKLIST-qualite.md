@@ -5,6 +5,76 @@ vérifiable : soit c'est fait, soit ça ne l'est pas.
 
 ---
 
+## Second passage, 15 novembre 2026 — sur ce qui a changé depuis
+
+Cinq commits de contenu ont suivi le passage du 28 août : la refonte de la clôture
+après le rapport du PNUE (`4192697`), la fermeture du registre sur 2026 et ses
+libellés de liens (`85edda0`), les coraux des Galápagos (`4766c0b`), la prévision
+El Niño vérifiée (`e82abcf`), la cascade de l'anchois (`0a82894`). Seules les
+lignes que ces changements touchent ont été repassées ; les autres tiennent.
+
+**Ce qui passe, mesuré :**
+
+- **Registre** — 72 entrées, toutes citées : zéro orpheline, en FR comme en EN.
+  Aucune entrée en `a-verifier`, aucune mention « à vérifier » dans le texte.
+- **Bilinguisme** — 246 clés utilisées dans le HTML, toutes présentes en `fr` et
+  `en`. En EN : `lang="en"`, titre « Starting Point », aucune ligne française
+  résiduelle détectée, les huit nouvelles clés rendues en anglais.
+- **Libellés du registre** — « voir la vidéo » / « lire le document » selon
+  `kind`, et leurs équivalents anglais : la correction de `85edda0` tient.
+- **Renvois croisés nouveaux** — trois, vérifiés : l'El Niño « plus haut dans
+  cette page » (depuis `s-body`), les 2,6 °C « qu'on lira en fin de page »
+  (depuis `s-tipping`), le « bulletin européen » qui précède bien `b_fish2`.
+- **Console** — aucun message au chargement.
+- **Mobile, 375 px** — aucun défilement horizontal ; le même élément décoratif
+  (`plate-beam`) déborde sans provoquer de défilement, comme le 28 août.
+- **Titres** — un `h1`, 15 `h2`, 31 `h3`, 5 `h4`.
+- **Liens** — 76 testés. Les 15 DOI sont enregistrés (vérifiés par l'API de
+  doi.org ; le 403 vient des éditeurs, qui refusent les robots). Les pages GIEC
+  s'ouvrent dans un vrai navigateur. **La page NOAA NCEI, en 503 le 28 août,
+  répond de nouveau** : ce point ouvert est soldé.
+- **Images** — aucune nouvelle ; CSS inchangée, donc contrastes inchangés.
+
+**Ce qui reste ouvert ou demande un arbitrage :**
+
+1. **Le futur à l'indicatif de la clôture** (A, observé/projeté). `f_igcc` écrit
+   « le seuil de 1,5 °C sera franchi », et la dernière ligne du registre le porte
+   aussi. C'est une projection, et la règle du site veut le conditionnel — mais
+   la phrase l'attribue aussitôt au PNUE, qui le tient pour « largement
+   inévitable », et c'est la chute voulue du registre. **Arbitrage de l'auteur :**
+   garder, ou écrire « sera franchi, selon le PNUE ».
+2. **Un superlatif à resserrer** (A). « la plus grande pêcherie du monde »
+   (`b_fish`) est sourcé (WRI) mais nu ; la formule exacte est « la plus grande
+   pêcherie monospécifique du monde ». Correction proposée, non appliquée.
+3. **Une phrase qui va périmer** (A). « Le pic, lui, reste devant » (`t_enso_p`)
+   était vrai en septembre ; la fenêtre d'octobre-décembre est en cours. À
+   repasser à l'indicatif passé une fois le pic relevé par la NOAA, sans doute en
+   janvier 2027. Le bulletin OMM du 3 septembre, « pas encore en ligne » selon sa
+   note au registre, l'est peut-être désormais : il remplacerait alors la source
+   secondaire (Al Jazeera).
+4. **Un lien refusé** (E). Gutenberg (`arrhenius1908`) renvoie 403, aux outils
+   comme dans un vrai navigateur, alors que la page répondait le 28 août. Le
+   blocage semble viser le réseau, pas l'URL. À retester depuis un autre réseau
+   avant de conclure.
+5. **La longueur du parcours** (F) — **l'arbitrage s'alourdit.** Environ
+   15 500 mots en FR (13 900 le 28 août), dont 4 800 pour l'appareil documentaire,
+   et 83 500 px de défilement sur mobile (73 000). Le backlog prévoit en plus deux
+   sections nouvelles. Décision éditoriale toujours non tranchée.
+6. **Les notes internes dans le dépôt public** (G) — **l'arbitrage s'alourdit
+   aussi.** Les treize notes de novembre y sont entrées le 14 novembre, et
+   certaines touchent à la vie privée de l'auteur (`NOTES-nordhaus.md` §5, sur sa
+   petite-fille ; le backlog reprend la question). Décision toujours non
+   tranchée, et plus urgente.
+7. **README périmé** (G) — il annonçait 64 entrées, « tout le contenu prévu
+   écrit », trois chaînes en conditionnelles et le 503 de la NOAA. Corrigé le
+   15 novembre 2026.
+
+**Retrait de `noindex` : pas encore.** Les points 1, 5 et 6 sont des décisions de
+l'auteur ; le point 2 attend son accord. Une fois tranchés, rien d'autre ne
+s'oppose au lancement.
+
+---
+
 ## Passage du 28 août 2026
 
 **Les 43 lignes ont été passées.** Chacune porte ci-dessous le résultat de son

@@ -244,6 +244,11 @@ touchent** — sources, bilinguisme, conditionnel/indicatif, registre sans
 orpheline — puis retirer `<meta name="robots" content="noindex">`.
 **Fait quand :** chaque ligne concernée porte le résultat de son nouveau
 contrôle, daté.
+**État au 15 novembre 2026 :** repassée — voir « Second passage » en tête de la
+checklist. Tout ce qui se mesure passe. Restent quatre décisions de l'auteur (le
+« sera franchi » de la clôture, un superlatif, la longueur, les notes publiques)
+et deux points à suivre (le pic d'El Niño à repasser au passé, le lien Gutenberg à
+retester). `noindex` reste en place jusque-là.
 
 ### P2.2 · Droits d'images
 Vérifier la licence de chaque visuel. Rappel : les photos de l'article WRI sont
