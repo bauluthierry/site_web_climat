@@ -73,11 +73,12 @@ le site, et chaque note porte ses propres garde-fous, à respecter.
   faiblesse méthodologique — un exemple de la méthode de tri du projet, utile
   au-delà de cette seule section.
 
-#### Notes importées le 14 novembre 2026 — pas encore exploitées
+#### Notes importées le 14 novembre 2026 — au backlog, pas encore exploitées
 
 Treize notes rédigées entre fin septembre et mi-novembre 2026, versées depuis
-`point-de-depart-notes-2026-11-14.zip`. Aucune n'est encore au backlog. Classées
-selon ce qu'elles alimentent :
+`point-de-depart-notes-2026-11-14.zip`. **Inscrites au backlog le 15 novembre
+2026** (P1.3 à P1.8, P3.1 à P3.6) : c'est là que se trouvent leur priorité, leurs
+garde-fous et ce qui bloque chacune. Classées ici selon ce qu'elles alimentent :
 
 - **Nouvelles sections proposées** — `NOTES-ocean.md` (« Ce qui a encaissé les
   coups », section transversale), `NOTES-politiques.md` (« Pourquoi ça ne bouge
@@ -90,9 +91,13 @@ selon ce qu'elles alimentent :
 - **Compléments de sections existantes** — `NOTES-copernicus-osr10.md` et
   `NOTES-wmo-eei.md` (chiffres primaires pour `s-signal` et la section océan),
   `NOTES-bruce-power.md` (`s-infra`, cas canadien), `NOTES-atlantique-calme.md`
-  et `NOTES-polo-intensification.md` (section El Niño ; Polo était un événement en
-  cours, chiffres à reprendre), `NOTES-methane-ghgsat.md` (chiffres datant
-  probablement de la COP30, à revérifier §6).
+  et `NOTES-polo-intensification.md` (bloc El Niño de `s-tipping` — il n'y a pas
+  de section El Niño à part ; Polo était un événement en cours, chiffres à
+  reprendre).
+- **Sans point d'ancrage sur le site** — `NOTES-methane-ghgsat.md` se présente
+  comme une mise à jour de « la section méthane », mais le site n'en a aucune : le
+  mot n'apparaît pas dans la page. Il faut d'abord lui trouver une place
+  (BACKLOG P3.1). Chiffres datant probablement de la COP30, à revérifier §6.
 - **Composant interactif** — `NOTES-emissions-par-pays.md`, notes et spec à la
   fois : total, par habitant et cumulé, trois classements du même monde (EDGAR
   2026).
@@ -356,14 +361,14 @@ place et testé pour ça.
 
 **`docs/BACKLOG.md` est la liste qui fait foi.** Ne pas maintenir ici une seconde
 liste concurrente. En résumé, à la date de la dernière mise à jour de ce fichier :
-**Tout le P0 est fait** — P0.1 (graphique signal/bruit), P0.2 (références « à vérifier »)
-et P0.3 (audit du bilinguisme). Les libellés correspondants du backlog, qui parlent
-encore de « valeurs inventées » et de « trois dettes documentaires », sont périmés.
-P1.1 (paléoclimat), P1.2 (registre de sources) et la section « corps humain » sont faits
-aussi. **Tout le contenu prévu est écrit ; il ne reste que du P2 :** passer
-`CHECKLIST-qualite.md` intégralement avant lancement (P2.1), vérifier les droits de
-chaque visuel (P2.2), et relire la longueur des citations de Sagan (P2.3). Le P3 liste
-des évolutions souhaitables, pas des dettes.
+**Tout le P0 est fait**, ainsi que P1.1 (paléoclimat), P1.2 (registre de sources) et la
+section « corps humain » : le backlog les range dans sa section « Fait ».
+**Ordre retenu le 15 novembre 2026 : lancer d'abord, écrire ensuite.** Le P2 passe donc
+avant les nouveaux P1 : repasser `CHECKLIST-qualite.md` sur ce qui a changé depuis son
+passage du 28 août (P2.1), vérifier les droits de chaque visuel (P2.2), relire la
+longueur des citations de Sagan (P2.3). Viennent ensuite les P1.3 à P1.8 issus des notes
+de novembre, en tête desquels la section « Pourquoi ça ne bouge pas ». Le P3 liste des
+évolutions souhaitables ou bloquées, pas des dettes.
 
 Dette restante, réduite le 4 septembre 2026 : deux chaînes visibles vivent encore en
 conditionnelles `LANG==='fr' ? … : …` dans le JS — le libellé « voir l'extrait » de la
