@@ -56,6 +56,35 @@ ci-dessous) :
 Vérifié en navigateur après correction : nouvelles formulations rendues en FR et
 en EN, neuf entrées au journal, zéro orpheline au registre, console vide.
 
+**P2.2 et P2.3 (droits d'images, citations de Sagan), vérifiés le même jour :**
+
+- **Calendrier cosmique** — Wikimedia Commons, Efbrazil, CC BY-SA 3.0 Unported,
+  confirmé sur la page du fichier. Les deux fichiers du dépôt (960 × 836 et
+  1920 × 1671) sont des rendus réduits servis par Commons, dont l'original fait
+  4 048 × 3 524 : aucune modification de notre part. Le `figcaption` affiche
+  auteur, lien vers le fichier et lien vers la licence. Conforme.
+- **Spirale** — NASA SVS 5190. La page demande le crédit « NASA's Scientific
+  Visualization Studio » ; la FAQ du SVS met tout son contenu au domaine public
+  « sauf mention contraire », l'exception nommée étant la musique de certaines
+  vidéos, absente ici. Aucune mention contraire pour la contribution d'Ed
+  Hawkins. Le `figcaption` crédite le SVS et les deux visualiseurs. Conforme.
+- **Photo de l'affaissement** — domaine public, confirmé (« Public Domain »).
+  **Mais l'attribution est contradictoire chez l'USGS même.** La page que nous
+  lions donne pour photographe « Dr. Joseph F. Poland », qui est aussi l'homme
+  photographié ; une autre page USGS
+  (<https://www.usgs.gov/media/images/land-subsidence-san-joaquin-valley>,
+  même poteau, « July 1977 (approx.) ») écrit « Photograph by Richard Ireland,
+  U.S. Geological Survey ». Le crédit Ireland, posé le 18 août (`b9badd8`), vient
+  de cette seconde page : il est plus vraisemblable (Poland pose dans l'image)
+  mais le lecteur qui clique trouve Poland. Non tranché : soit lier la seconde
+  page, soit dire dans la note du registre que l'USGS crédite les deux.
+- **Plaque Voyager** — dessinée en CSS, aucune image importée : rien à vérifier.
+- **Sagan** — deux fragments, 18 mots en anglais, attribués (auteur, œuvre,
+  année) et liés au registre. La longueur tient. **Point ouvert :** la provenance
+  de la version française n'est écrite nulle part. Si c'est la traduction publiée
+  du livre, son traducteur et son édition doivent être cités ; si c'est la
+  nôtre, l'attribution devrait le dire (« trad. libre »).
+
 **Ce qui reste ouvert ou demande un arbitrage :**
 
 1. **Le futur à l'indicatif de la clôture** (A, observé/projeté). `f_igcc` écrit
@@ -90,9 +119,10 @@ en EN, neuf entrées au journal, zéro orpheline au registre, console vide.
    écrit », trois chaînes en conditionnelles et le 503 de la NOAA. Corrigé le
    15 novembre 2026.
 
-**Retrait de `noindex` : après P2.2 et P2.3.** Les arbitrages de ce passage sont
-rendus ; les points 3 et 4 sont à suivre et ne bloquent pas le lancement. Restent,
-au backlog, les droits d'images et la longueur des citations de Sagan.
+**Retrait de `noindex` : après deux arbitrages.** Les droits sont vérifiés ;
+restent l'attribution de la photo USGS et la provenance de la traduction de
+Sagan. Les points 3 et 4 ci-dessous sont à suivre et ne bloquent pas le
+lancement.
 
 ---
 
