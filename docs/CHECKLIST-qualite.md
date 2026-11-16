@@ -35,6 +35,27 @@ lignes que ces changements touchent ont été repassées ; les autres tiennent.
   répond de nouveau** : ce point ouvert est soldé.
 - **Images** — aucune nouvelle ; CSS inchangée, donc contrastes inchangés.
 
+**Arbitrages rendus par l'auteur le 15 novembre 2026** (points 1, 2, 5 et 6
+ci-dessous) :
+
+- **Point 1** — « selon le PNUE » : la clôture écrit désormais « le seuil de
+  1,5 °C sera franchi, selon le Programme des Nations unies pour
+  l'environnement ». La ligne 2026 du registre avait déjà le PNUE pour sujet ;
+  elle reste telle quelle. Lecture de la COP31 en cours faite avant de trancher :
+  la présidence de la conférence tient elle-même le dépassement pour acquis, et la
+  contestation du rapport porte sur son admissibilité dans la décision finale, pas
+  sur ses conclusions. Rien qui change la phrase ; le matériau va à P1.3.
+- **Point 2** — « monospécifique » appliqué, en FR et en EN (« single-species »).
+- Les deux corrections sont inscrites au journal des révisions (15 novembre 2026).
+- **Point 5** — pas de sommaire pour l'instant. À reconsidérer quand les sections
+  du P1 entreront.
+- **Point 6** — les notes restent publiques. La petite-fille de l'auteur peut y
+  figurer, et figurera sur le site, sans aucune autre information (ni prénom, ni
+  âge, ni détail identifiant) ; aucune note n'en contient aujourd'hui.
+
+Vérifié en navigateur après correction : nouvelles formulations rendues en FR et
+en EN, neuf entrées au journal, zéro orpheline au registre, console vide.
+
 **Ce qui reste ouvert ou demande un arbitrage :**
 
 1. **Le futur à l'indicatif de la clôture** (A, observé/projeté). `f_igcc` écrit
@@ -69,9 +90,9 @@ lignes que ces changements touchent ont été repassées ; les autres tiennent.
    écrit », trois chaînes en conditionnelles et le 503 de la NOAA. Corrigé le
    15 novembre 2026.
 
-**Retrait de `noindex` : pas encore.** Les points 1, 5 et 6 sont des décisions de
-l'auteur ; le point 2 attend son accord. Une fois tranchés, rien d'autre ne
-s'oppose au lancement.
+**Retrait de `noindex` : après P2.2 et P2.3.** Les arbitrages de ce passage sont
+rendus ; les points 3 et 4 sont à suivre et ne bloquent pas le lancement. Restent,
+au backlog, les droits d'images et la longueur des citations de Sagan.
 
 ---
 

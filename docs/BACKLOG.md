@@ -110,8 +110,26 @@ les recouper sur les versions de DICE, dont les paramètres ont changé.
 - « Communs / commons », « polycentrique / polycentric » : termes techniques, ne
   pas les paraphraser en EN.
 
-**Décision réservée à l'auteur :** nommer ou non sa petite-fille (Nordhaus §5),
-ou garder « les gens qui ne sont pas encore nés ».
+**Décision de l'auteur (15 novembre 2026) :** la petite-fille figure dans le
+texte (Nordhaus §5), comme « ma petite-fille » et rien de plus : ni prénom, ni âge,
+ni aucun détail qui permette de l'identifier.
+
+**Matériau COP31 à reprendre une fois la conférence close (20 novembre 2026) :**
+la COP elle-même donne la meilleure illustration du mécanisme « par la
+procédure ». Le président de la COP31, le ministre turc Murat Kurum, a ouvert la
+conférence en disant qu'il est clair, au-delà de tout doute raisonnable, que le
+monde dépassera 1,5 °C (AP, 9 novembre 2026). Dans le même temps, selon Climate
+Home News (14 novembre 2026, sources anonymes), le groupe arabe mené par l'Arabie
+saoudite a contesté la rigueur du rapport du PNUE sur le dépassement — au motif
+qu'il ne serait pas revu par les pairs — pour le tenir hors de la décision
+politique finale ; ses auteurs répondent que la relecture a suivi la pratique du
+GIEC, à l'examen par les gouvernements près. Le savoir n'est donc pas contesté
+sur le fond, mais sur son admissibilité dans le texte. Garde-fous : l'objection
+saoudienne n'est connue que par des sources anonymes, la rapporter comme telle ;
+attendre le texte final adopté, qui seul dira si le rapport y est cité ; ne rien
+en tirer pour `f_igcc`, qui reste attribuée au PNUE.
+Sources : <https://www.pbs.org/newshour/science/cop31-climate-summit-begins-after-disastrous-year-of-extreme-weather>,
+<https://www.climatechangenews.com/2026/11/14/scientists-defend-un-overshoot-report-after-saudi-led-push-to-sideline-it-at-cop31/>.
 
 **Fait quand :** la section existe en FR + EN, numérotée et dans le `.rail` ;
 chacun des mécanismes cite sa source primaire lue ; la nuance de Kuehl et la
@@ -245,10 +263,12 @@ orpheline — puis retirer `<meta name="robots" content="noindex">`.
 **Fait quand :** chaque ligne concernée porte le résultat de son nouveau
 contrôle, daté.
 **État au 15 novembre 2026 :** repassée — voir « Second passage » en tête de la
-checklist. Tout ce qui se mesure passe. Restent quatre décisions de l'auteur (le
-« sera franchi » de la clôture, un superlatif, la longueur, les notes publiques)
-et deux points à suivre (le pic d'El Niño à repasser au passé, le lien Gutenberg à
-retester). `noindex` reste en place jusque-là.
+checklist. Tout ce qui se mesure passe, et les quatre décisions de l'auteur sont
+prises le jour même : « selon le PNUE » dans la clôture, « monospécifique » pour
+la pêcherie (les deux inscrits au journal des révisions), pas de sommaire pour
+l'instant, notes maintenues publiques. Restent deux points à suivre (le pic
+d'El Niño à repasser au passé, le lien Gutenberg à retester), qui ne bloquent pas
+le lancement. **P2.1 est soldé ; `noindex` attend P2.2 et P2.3.**
 
 ### P2.2 · Droits d'images
 Vérifier la licence de chaque visuel. Rappel : les photos de l'article WRI sont

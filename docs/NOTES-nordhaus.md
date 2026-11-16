@@ -205,7 +205,8 @@ seulement que les scientifiques savaient. **Les économistes aussi.**
 - [ ] Vérifier les auteurs et la référence exacte du papier PERI.
 - [ ] Croiser les chiffres (4,25 % / 3,5 °C / 35 $) avec les publications de
       Nordhaus — **les versions de DICE ont changé dans le temps**.
-- [ ] Trancher : nommer la petite-fille ou garder la troisième personne (§5).
+- [x] Trancher : nommer la petite-fille ou garder la troisième personne (§5).
+      Tranché le 15 novembre 2026 : « ma petite-fille », sans autre information.
 - [ ] Ajouter une ligne « années 1970 — l'économie aussi » au registre « Ce qu'on
       savait » (§6).
 - [ ] Renvois croisés : `NOTES-politiques.md`, `NOTES-unep-overshoot.md`,
