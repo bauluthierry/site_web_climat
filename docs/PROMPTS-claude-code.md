@@ -152,6 +152,32 @@ publiable. Commit à chaque étape aboutie.
 
 ---
 
+## Session 7 — Section « Pourquoi ça ne bouge pas » (P1.3, contenu)
+
+> Objectif : écrire la section qui démonte la machinerie de l'écart
+> savoir-agir — par les intérêts, par un paramètre, par la procédure, puis la
+> réponse d'Ostrom.
+>
+> Lis `docs/GENESE.md`, puis le bloc P1.3 de `docs/BACKLOG.md` avec sa section
+> « Ce qui vaut pour tous les blocs issus des notes de novembre », puis
+> `NOTES-politiques.md`, `NOTES-nordhaus.md` et `NOTES-cop31-ostrom.md`, lues
+> ensemble.
+>
+> Avant d'écrire une ligne :
+> 1. Va aux sources primaires que le bloc exige (Mahdavi & Ross 2026,
+>    Stechemesser et al. 2024, conférence Nobel et réponse à Stern de Nordhaus,
+>    conférence Nobel et textes climat d'Ostrom, versions de DICE pour les
+>    taux). Dis-moi ce qui se confirme, ce qui bouge, et ce qui reste
+>    inaccessible.
+> 2. Vérifie le texte final adopté de la COP31 : le rapport du PNUE y est-il
+>    cité ?
+> 3. Propose-moi le plan de la section et le texte français complet.
+>
+> Pas de code tant que je n'ai pas validé le ton. Les garde-fous du bloc sont
+> non négociables : décrire les mécanismes, ne jamais recommander une politique.
+
+---
+
 ## Rappels valables pour toute session
 
 - Les `NOTES-*.md` contiennent des **formulations de départ**, jamais du texte
