@@ -124,9 +124,8 @@ en EN, neuf entrées au journal, zéro orpheline au registre, console vide.
    écrit », trois chaînes en conditionnelles et le 503 de la NOAA. Corrigé le
    15 novembre 2026.
 
-**Retrait de `noindex` : après deux arbitrages.** Les droits sont vérifiés ;
-restent l'attribution de la photo USGS et la provenance de la traduction de
-Sagan. Les points 3 et 4 ci-dessous sont à suivre et ne bloquent pas le
+**Retrait de `noindex` : fait le 28 novembre 2026,** une fois tranchées
+l'attribution de la photo USGS et la provenance de la traduction de Sagan. Les points 3 et 4 ci-dessous sont à suivre et ne bloquent pas le
 lancement.
 
 ---

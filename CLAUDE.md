@@ -158,12 +158,12 @@ points avant d'être ajoutée.
   `<meta name="referrer">` ; les deux autres exigent un serveur qui émette des
   en-têtes, ce que GitHub Pages ne permet pas. Passer sur Netlify les rétablirait.
 
-- **Le site est en ligne et publiquement accessible**, mais tenu **hors des moteurs de
-  recherche** par `<meta name="robots" content="noindex">` tant que
-  `CHECKLIST-qualite.md` n'est pas soldée. Ne pas ajouter de `robots.txt` bloquant :
-  il empêcherait l'exploration sans empêcher l'indexation d'une URL déjà connue, et
-  surtout empêcherait les robots de lire la consigne `noindex`. Retirer la balise
-  suffit à lever le retrait.
+- **Le site est en ligne, publiquement accessible et ouvert aux moteurs de
+  recherche** depuis le 28 novembre 2026 : la balise `noindex` a été retirée une
+  fois `CHECKLIST-qualite.md` soldée. S'il fallait un jour le retirer des moteurs,
+  remettre `<meta name="robots" content="noindex">` — pas un `robots.txt` bloquant,
+  qui empêcherait l'exploration sans empêcher l'indexation d'une URL déjà connue, et
+  surtout empêcherait les robots de lire la consigne `noindex`.
 - `/assets/` contient les images sourcées (calendrier cosmique, photo Poland/USGS,
   spirale NASA). Chaque visuel porte son crédit **au point d'usage**, dans le
   `figcaption` — pas seulement dans une liste de sources.

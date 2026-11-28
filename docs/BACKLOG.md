@@ -268,7 +268,8 @@ prises le jour même : « selon le PNUE » dans la clôture, « monospécifique 
 la pêcherie (les deux inscrits au journal des révisions), pas de sommaire pour
 l'instant, notes maintenues publiques. Restent deux points à suivre (le pic
 d'El Niño à repasser au passé, le lien Gutenberg à retester), qui ne bloquent pas
-le lancement. **P2.1 est soldé ; `noindex` attend P2.2 et P2.3.**
+le lancement. **P2.1 est soldé.** `noindex` retiré le 28 novembre 2026, après
+P2.2 et P2.3 : le site est lancé.
 
 ### P2.2 · Droits d'images
 Vérifier la licence de chaque visuel. Rappel : les photos de l'article WRI sont
