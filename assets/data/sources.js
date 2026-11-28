@@ -529,8 +529,8 @@ window.SOURCES = {
     publication: "U.S. Geological Survey", year: 1975,
     url: "https://pubs.usgs.gov/publication/pp437H",
     note: {
-      fr: "L'étude primaire de l'affaissement de la vallée de San Joaquin, par l'équipe qui l'a mesuré au nivellement, borne par borne. Ireland, qui a pris la photographie de la section, en est coauteur avec Poland, qui y figure.",
-      en: "The primary study of San Joaquin Valley subsidence, by the team that measured it by levelling, benchmark by benchmark. Ireland, who took the photograph used in this section, is a co-author alongside Poland, who appears in it."
+      fr: "L'étude primaire de l'affaissement de la vallée de San Joaquin, par l'équipe qui l'a mesuré au nivellement, borne par borne. Ireland, à qui l'USGS crédite la photographie de la section, en est coauteur avec Poland, qui y figure.",
+      en: "The primary study of San Joaquin Valley subsidence, by the team that measured it by levelling, benchmark by benchmark. Ireland, to whom the USGS credits the photograph used in this section, is a co-author alongside Poland, who appears in it."
     }
   },
   nasa_nisar_mexico2026: {
@@ -759,11 +759,11 @@ window.SOURCES = {
   usgs_poland: {
     type: "media", access: "public-domain",
     authors: "Ireland, R. L. — U.S. Geological Survey",
-    title: "Location of maximum land subsidence in the United States, levels of 1925, 1955 and 1977",
-    url: "https://www.usgs.gov/media/images/location-maximum-land-subsidence-us-levels-1925-and-1977",
+    title: "Land Subsidence in the San Joaquin Valley",
+    url: "https://www.usgs.gov/media/images/land-subsidence-san-joaquin-valley",
     note: {
-      fr: "Domaine public. Environ 9 mètres d'affaissement en une vie humaine, vallée de San Joaquin. La photographie est de Richard Ireland ; le scientifique qui y figure est Joseph F. Poland, dont elle porte souvent le nom à tort.",
-      en: "Public domain. About 9 metres of subsidence within a human lifetime, San Joaquin Valley. The photograph is by Richard Ireland; the scientist shown in it is Joseph F. Poland, whose name is often wrongly attached to it."
+      fr: "Domaine public. Environ 9 mètres d'affaissement en une vie humaine, vallée de San Joaquin. L'USGS crédite cette photographie à deux personnes : à Richard Ireland sur la page liée ici, à Joseph F. Poland sur une autre (« Location of maximum land subsidence in the United States »). Nous retenons Ireland, plus vraisemblable : Poland est l'homme qui pose dans l'image.",
+      en: "Public domain. About 9 metres of subsidence within a human lifetime, San Joaquin Valley. The USGS credits this photograph to two people: to Richard Ireland on the page linked here, to Joseph F. Poland on another (“Location of maximum land subsidence in the United States”). We keep Ireland, the more plausible: Poland is the man posing in the image."
     }
   },
   nasa_svs_spiral: {

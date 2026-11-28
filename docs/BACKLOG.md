@@ -277,8 +277,9 @@ pour Medellín et Kigali si des visuels sont ajoutés.
 **Fait quand :** chaque image a une licence vérifiée et un crédit affiché.
 **État au 15 novembre 2026 :** licences vérifiées sur les pages d'origine — voir
 « P2.2 et P2.3 » dans la checklist. Les trois images sont réutilisables et
-créditées au point d'usage. Reste une question d'attribution (photographe de la
-photo de l'affaissement), à trancher par l'auteur.
+créditées au point d'usage. La question d'attribution de la photo de
+l'affaissement est tranchée le 28 novembre 2026 : on lie la page qui crédite
+Ireland et on signale que l'USGS crédite aussi Poland. **Soldé.**
 
 ### P2.3 · Citation de Sagan en ouverture
 Les extraits de *Pale Blue Dot* sont courts et attribués, ce qui est l'usage
@@ -286,8 +287,8 @@ normal. Vérifier tout de même la longueur totale citée et garder l'attributio
 visible (auteur, œuvre, année). En cas de doute, réduire plutôt qu'étendre.
 **État au 15 novembre 2026 :** 18 mots en anglais, en deux fragments, sur un
 passage de plusieurs paragraphes ; attribution visible et liée au registre. La
-longueur tient. Reste à établir d'où vient la version française (voir la
-checklist).
+longueur tient. La version française est notre traduction, signalée « trad.
+libre » depuis le 28 novembre 2026. **Soldé.**
 
 ---
 

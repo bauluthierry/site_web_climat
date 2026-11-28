@@ -78,12 +78,17 @@ en EN, neuf entrées au journal, zéro orpheline au registre, console vide.
   de cette seconde page : il est plus vraisemblable (Poland pose dans l'image)
   mais le lecteur qui clique trouve Poland. Non tranché : soit lier la seconde
   page, soit dire dans la note du registre que l'USGS crédite les deux.
+  **Tranché le 28 novembre 2026 (auteur) : les deux.** Le `figcaption` et le
+  registre lient désormais la page qui crédite Ireland, et la note du registre
+  dit que l'USGS crédite les deux. Inscrit au journal des révisions.
 - **Plaque Voyager** — dessinée en CSS, aucune image importée : rien à vérifier.
 - **Sagan** — deux fragments, 18 mots en anglais, attribués (auteur, œuvre,
   année) et liés au registre. La longueur tient. **Point ouvert :** la provenance
   de la version française n'est écrite nulle part. Si c'est la traduction publiée
   du livre, son traducteur et son édition doivent être cités ; si c'est la
   nôtre, l'attribution devrait le dire (« trad. libre »).
+  **Tranché le 28 novembre 2026 (auteur) : c'est la nôtre.** L'attribution
+  française porte maintenant « extraits, trad. libre ».
 
 **Ce qui reste ouvert ou demande un arbitrage :**
 
